@@ -1,0 +1,66 @@
+* Post-Layout Simulation of 2-Input CMOS NOR Gate (nor_cmos)
+.include TSMC_180nm.txt
+.option scale=90n
+.param SUPPLY=1.8
+
+* --- Supply & N-Well Tie ---
+Vdd   vdd      0   DC {SUPPLY}
+Vwell w_n6_n6# vdd DC 0
+
+* --- Input Stimulus (All 4 states: 00 -> 01 -> 00 -> 10 -> 11 -> 10) ---
+VA A 0 PULSE(0 {SUPPLY} 20n 0.1n 0.1n 20n 40n)
+VB B 0 PULSE(0 {SUPPLY}  5n 0.1n 0.1n 10n 20n)
+
+* --- Output Load ---
+Cload Y 0 10f
+
+* --- Extracted Netlist from nor_cmos.ext ---
+M1000 Y B a_7_0# w_n6_n6# CMOSP w=100 l=2
++  ad=0.5n pd=0.21m as=0.5n ps=0.21m
+M1001 Y A gnd gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1002 a_7_0# A vdd w_n6_n6# CMOSP w=100 l=2
++  ad=0.5n pd=0.21m as=0.5n ps=0.21m
+M1003 Y B gnd gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+
+* --- Extracted Parasitic Capacitances ---
+C0  A      w_n6_n6# 0.0188f
+C1  a_7_0# A        0.00808f
+C2  Y      w_n6_n6# 0.012f
+C3  Y      a_7_0#   0.51661f
+C4  vdd    A        0.00881f
+C5  a_7_0# w_n6_n6# 0.01198f
+C6  gnd    B        0.00234f
+C7  vdd    w_n6_n6# 0.01202f
+C8  B      A        0
+C9  Y      B        0.10454f
+C10 a_7_0# vdd      0.51661f
+C11 gnd    A        0.03127f
+C12 gnd    Y        0.35377f
+C13 B      w_n6_n6# 0.01962f
+C14 a_7_0# B        0.01999f
+C15 Y      A        0.03129f
+C17 Y      0        0.22228f
+C18 a_7_0# 0        0.01954f
+C19 vdd    0        0.12719f
+C20 B      0        0.20531f
+C21 A      0        0.214f
+C22 w_n6_n6# 0      4.49971f
+
+* --- Transient Analysis & Delay Measurements ---
+.tran 0.01n 40n
+
+.meas tran t_pHL TRIG v(B) VAL={0.5*SUPPLY} TD=2n  RISE=1 TARG v(Y) VAL={0.5*SUPPLY} TD=2n  FALL=1
+.meas tran t_pLH TRIG v(B) VAL={0.5*SUPPLY} TD=12n FALL=1 TARG v(Y) VAL={0.5*SUPPLY} TD=12n RISE=1
+.meas tran t_pd  PARAM='(t_pHL + t_pLH)/2'
+
+.control
+  set color0=white
+  set color1=black
+  run
+  set curplottitle = "RhythmRanjan-2025102057-Q1-5-nor-post"
+  plot v(A)+4 v(B)+2 v(Y)
+.endc
+
+.end

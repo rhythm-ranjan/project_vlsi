@@ -1,0 +1,78 @@
+* Post-Layout Simulation of 4-Input CMOS NOR Gate (Part-I Q5)
+.include TSMC_180nm.txt
+.option scale=90n
+.param SUPPLY=1.8
+.global gnd vdd
+
+VDD   vdd      0   DC {SUPPLY}
+Vwell w_n6_n6# vdd DC 0
+
+VA A 0 PULSE(0 {SUPPLY} 20n 0.1n 0.1n 25n 50n)
+VB B 0 PULSE(0 {SUPPLY} 10n 0.1n 0.1n 10n 20n)
+VC C 0 PULSE(0 {SUPPLY}  5n 0.1n 0.1n  5n 10n)
+VD D 0 PULSE(0 {SUPPLY}  2n 0.1n 0.1n  2n  5n)
+Cload Y 0 10f
+
+M1000 a_23_0# B a_7_0#  w_n6_n6# CMOSP w=200 l=2 ad=1n   pd=0.41m as=1n   ps=0.41m
+M1001 a_39_0# C a_23_0# w_n6_n6# CMOSP w=200 l=2 ad=1n   pd=0.41m as=1n   ps=0.41m
+M1002 Y       D a_39_0# w_n6_n6# CMOSP w=200 l=2 ad=1n   pd=0.41m as=1n   ps=0.41m
+M1003 Y       A gnd     gnd      CMOSN w=20  l=2 ad=100p pd=50u   as=100p ps=50u
+M1004 Y       D gnd     gnd      CMOSN w=20  l=2 ad=100p pd=50u   as=100p ps=50u
+M1005 a_7_0#  A vdd     w_n6_n6# CMOSP w=200 l=2 ad=1n   pd=0.41m as=1n   ps=0.41m
+M1006 Y       C gnd     gnd      CMOSN w=20  l=2 ad=100p pd=50u   as=100p ps=50u
+M1007 Y       B gnd     gnd      CMOSN w=20  l=2 ad=100p pd=50u   as=100p ps=50u
+
+C1  a_39_0#  a_23_0#  1.03322f
+C2  a_39_0#  w_n6_n6# 0.01843f
+C3  C        a_23_0#  0.01616f
+C4  C        w_n6_n6# 0.01952f
+C5  D        a_39_0#  0.01616f
+C6  Y        a_39_0#  1.03322f
+C7  B        a_23_0#  0.01616f
+C8  B        w_n6_n6# 0.01952f
+C9  a_7_0#   B        0.01616f
+C11 C        Y        0.06606f
+C12 a_7_0#   a_23_0#  1.03322f
+C13 w_n6_n6# a_23_0#  0.01843f
+C14 a_7_0#   w_n6_n6# 0.01843f
+C15 gnd      C        0.00315f
+C16 B        Y        0.06606f
+C17 D        w_n6_n6# 0.01952f
+C18 Y        w_n6_n6# 0.01603f
+C19 gnd      B        0.00315f
+C20 a_7_0#   vdd      1.03322f
+C21 vdd      w_n6_n6# 0.01605f
+C23 a_7_0#   A        0.01616f
+C24 A        w_n6_n6# 0.0188f
+C25 D        Y        0.11286f
+C26 gnd      D        0.00234f
+C27 gnd      Y        0.85467f
+C28 C        a_39_0#  0.01616f
+C29 A        Y        0.03129f
+C30 gnd      A        0.03127f
+C31 A        vdd      0.01689f
+C33 Y        0        0.41108f
+C34 a_39_0#  0        0.02344f
+C35 a_23_0#  0        0.02344f
+C36 a_7_0#   0        0.02344f
+C37 vdd      0        0.22497f
+C38 D        0        0.21512f
+C39 C        0        0.21908f
+C40 B        0        0.21908f
+C41 A        0        0.21981f
+C42 w_n6_n6# 0        15.3312f
+
+.tran 0.01n 42n
+
+.meas tran t_pHL TRIG v(D) VAL={0.5*SUPPLY} TD=1n RISE=1 TARG v(Y) VAL={0.5*SUPPLY} TD=1n FALL=1
+.meas tran t_pLH TRIG v(D) VAL={0.5*SUPPLY} TD=3n FALL=1 TARG v(Y) VAL={0.5*SUPPLY} TD=3n RISE=1
+.meas tran t_pd  PARAM='(t_pHL + t_pLH)/2'
+
+.control
+    set color0=white
+    set color1=black
+    run
+    set curplottitle = "RhythmRanjan-2025102057-Q1-5-nor4-post"
+    plot v(A)+8 v(B)+6 v(C)+4 v(D)+2 v(Y)
+.endc
+.end

@@ -1,0 +1,52 @@
+* Post-Layout Simulation of 2-Input CMOS NAND Gate (Part-I Q5)
+.include TSMC_180nm.txt
+
+.option scale=90n
+.param SUPPLY=1.8
+.global gnd vdd
+
+VDD   vdd      0   DC {SUPPLY}
+Vwell w_n6_n6# vdd DC 0
+
+vinA A gnd PULSE(0 {SUPPLY} 12n 0.1n 0.1n 15n 30n)
+vinB B gnd PULSE(0 {SUPPLY}  5n 0.1n 0.1n  5n 10n)
+Cload Y 0 10f
+
+M1000 Y        B vdd      w_n6_n6# CMOSP w=50 l=2
++ ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1001 a_7_n61# A gnd      gnd      CMOSN w=40 l=2
++ ad=0.2n pd=90u as=0.2n ps=90u
+M1002 Y        A vdd      w_n6_n6# CMOSP w=50 l=2
++ ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1003 Y        B a_7_n61# gnd      CMOSN w=40 l=2
++ ad=0.2n pd=90u as=0.2n ps=90u
+
+C0  vdd      Y        0.80265f
+C1  a_7_n61# Y        0.20664f
+C2  vdd      B        0.00477f
+C3  a_7_n61# B        0.03136f
+C4  Y        B        0.10211f
+C5  vdd      A        0.01748f
+C6  a_7_n61# A        0.00323f
+C7  gnd      a_7_n61# 0.20664f
+C8  Y        A        0.03468f
+C10 vdd      w_n6_n6# 0.02365f
+C11 Y        w_n6_n6# 0.02008f
+C12 B        w_n6_n6# 0.0188f
+C13 gnd      A        0.00396f
+C14 A        w_n6_n6# 0.01962f
+
+.tran 0.01n 30n
+
+.measure tran t_pHL   TRIG v(B) VAL={0.5*SUPPLY} TD=13n RISE=1 TARG v(Y) VAL={0.5*SUPPLY} TD=13n FALL=1
+.measure tran t_pLH   TRIG v(B) VAL={0.5*SUPPLY} TD=18n FALL=1 TARG v(Y) VAL={0.5*SUPPLY} TD=18n RISE=1
+.measure tran t_delay PARAM='(t_pHL + t_pLH)/2'
+
+.control
+    set color0=white
+    set color1=black
+    run
+    set curplottitle = "RhythmRanjan-2025102057-Q1-5-nand-post"
+    plot v(A)+4 v(B)+2 v(Y)
+.endc
+.end

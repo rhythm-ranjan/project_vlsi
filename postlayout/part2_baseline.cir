@@ -1,0 +1,75 @@
+* Part-II Q4: Baseline Direct 8-Bit CLA (Post-Layout, 264 MOSFETs)
+.include TSMC_180nm.txt
+.include cla_8bit_baseline_ng.spice
+
+.param SUPPLY=1.8
+
+* Main DUT Supply (for exact 8-bit adder power measurement)
+VDD    vdd    0 DC {SUPPLY}
+* Separate Supply for Standard 20L/10L Output Load Inverters
+VDD_LD vdd_ld 0 DC {SUPPLY}
+
+.subckt load_inv IN OUT vp vn
+    MP OUT IN vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+    MN OUT IN vn vn CMOSN w=10 l=2 ad=50  pd=30 as=50  ps=30
+.ends load_inv
+
+XLD_S0 S0 S0_ld vdd_ld 0 load_inv
+XLD_S1 S1 S1_ld vdd_ld 0 load_inv
+XLD_S2 S2 S2_ld vdd_ld 0 load_inv
+XLD_S3 S3 S3_ld vdd_ld 0 load_inv
+XLD_S4 S4 S4_ld vdd_ld 0 load_inv
+XLD_S5 S5 S5_ld vdd_ld 0 load_inv
+XLD_S6 S6 S6_ld vdd_ld 0 load_inv
+XLD_S7 S7 S7_ld vdd_ld 0 load_inv
+XLD_C8 C8 C8_ld vdd_ld 0 load_inv
+
+* =================================================================
+* Identical Stimulus:
+*   0..9ns  : A=0xFF, B=0x00, CIN0: 0->1 at 2ns (Q4a worst case), B4: 0->1 at 6ns
+*   10..20ns: 10 clock cycles at f_max (T_clk = 1.0ns)
+* =================================================================
+VA0 A0 0 DC 1.8
+VA1 A1 0 DC 1.8
+VA2 A2 0 PULSE(1.8 0 12n 0.05n 0.05n 1.95n 4n)
+VA3 A3 0 DC 1.8
+VA4 A4 0 DC 1.8
+VA5 A5 0 DC 1.8
+VA6 A6 0 PULSE(1.8 0 12n 0.05n 0.05n 1.95n 4n)
+VA7 A7 0 DC 1.8
+
+VB0 B0 0 PULSE(0 1.8 10n 0.05n 0.05n 1.95n 4n)
+VB1 B1 0 DC 0
+VB2 B2 0 DC 0
+VB3 B3 0 DC 0
+VB4 B4 0 PWL(0n 0 5.95n 0 6.00n 1.8 8.95n 1.8 9.00n 0 10.95n 0 11.00n 1.8 12.95n 1.8 13.00n 0 14.95n 0 15.00n 1.8 16.95n 1.8 17.00n 0 18.95n 0 19.00n 1.8)
+VB5 B5 0 DC 0
+VB6 B6 0 DC 0
+VB7 B7 0 DC 0
+
+VCIN0 CIN0 0 PWL(0n 0 1.95n 0 2.00n 1.8 8.95n 1.8 9.00n 0
++ 9.95n 0 10.00n 1.8 10.95n 1.8 11.00n 0
++ 11.95n 0 12.00n 1.8 12.95n 1.8 13.00n 0
++ 13.95n 0 14.00n 1.8 14.95n 1.8 15.00n 0
++ 15.95n 0 16.00n 1.8 16.95n 1.8 17.00n 0
++ 17.95n 0 18.00n 1.8 18.95n 1.8 19.00n 0)
+
+.control
+    set color0=white
+    set color1=black
+    tran 0.01n 21n
+
+    echo "================ BASELINE DIRECT 8-BIT CLA ================"
+    meas tran tpd_base_s3 TRIG v(cin0) VAL=0.9 TD=1.5n RISE=1 TARG v(s3)     VAL=0.9 TD=1.5n FALL=1
+    meas tran tpd_base_c4 TRIG v(cin0) VAL=0.9 TD=1.5n RISE=1 TARG v(c4_int) VAL=0.9 TD=1.5n RISE=1
+    meas tran tpd_base_s7 TRIG v(cin0) VAL=0.9 TD=1.5n RISE=1 TARG v(s7)     VAL=0.9 TD=1.5n FALL=1
+    meas tran tpd_base_c8 TRIG v(cin0) VAL=0.9 TD=1.5n RISE=1 TARG v(c8)     VAL=0.9 TD=1.5n RISE=1
+    meas tran i_avg_base  AVG i(vdd) FROM=10n TO=20n
+    let p_avg_base = -1.8 * i_avg_base
+    let edp_base   = p_avg_base * tpd_base_s7 * tpd_base_s7
+    print p_avg_base edp_base
+
+    set curplottitle = "RhythmRanjan-2025102057-Part2-Baseline-8bit-CLA"
+    plot v(cin0)+8 v(c4_int)+6 v(s3)+4 v(c8)+2 v(s7) xlimit 1.5n 4.5n
+.endc
+.end

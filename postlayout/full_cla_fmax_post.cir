@@ -1,0 +1,59 @@
+* Part-I Q1.10 & Q1.11: Full Registered 4-Bit CLA Adder at 1.0 GHz (Post-Layout)
+.include TSMC_180nm.txt
+.include full_cla_complete_ng.spice
+
+VDD vdd 0 DC 1.8
+VDD_LD vdd_ld 0 DC 1.8
+
+.subckt load_inv IN OUT vp vn
+    MP OUT IN vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+    MN OUT IN vn vn CMOSN w=10 l=2 ad=50  pd=30 as=50  ps=30
+.ends load_inv
+
+XLD_S0 OUT_S0 S0_ld vdd_ld 0 load_inv
+XLD_S1 OUT_S1 S1_ld vdd_ld 0 load_inv
+XLD_S2 OUT_S2 S2_ld vdd_ld 0 load_inv
+XLD_S3 OUT_S3 S3_ld vdd_ld 0 load_inv
+XLD_C4 OUT_C4 C4_ld vdd_ld 0 load_inv
+
+* 1.0 GHz Clock (T = 1.0ns, rising edges: 1, 2, 3, 4, 5, 6, 7 ns)
+* Inputs switch at 1.55, 2.55, 3.55, 4.55, 5.55 ns (after falling edge)
+VCLK CLK 0 PULSE(0 1.8 1.0n 0.05n 0.05n 0.45n 1.0n)
+
+VA0 IN_A0 0 PWL(0n 0 1.50n 0 1.55n 1.8 4.50n 1.8 4.55n 0 5.50n 0 5.55n 1.8)
+VA1 IN_A1 0 PWL(0n 0 2.50n 0 2.55n 1.8)
+VA2 IN_A2 0 PWL(0n 0 1.50n 0 1.55n 1.8 4.50n 1.8 4.55n 0 5.50n 0 5.55n 1.8)
+VA3 IN_A3 0 PWL(0n 0 2.50n 0 2.55n 1.8)
+
+VB0 IN_B0 0 PWL(0n 0 4.50n 0 4.55n 1.8)
+VB1 IN_B1 0 PWL(0n 0 1.50n 0 1.55n 1.8 2.50n 1.8 2.55n 0 4.50n 0 4.55n 1.8)
+VB2 IN_B2 0 PWL(0n 0 4.50n 0 4.55n 1.8)
+VB3 IN_B3 0 PWL(0n 0 5.50n 0 5.55n 1.8)
+
+VC0 IN_C0 0 PWL(0n 0 3.50n 0 3.55n 1.8 4.50n 1.8 4.55n 0 5.50n 0 5.55n 1.8)
+
+.tran 0.005n 8.0n
+
+* Critical-Path Verification at 1.0 GHz (Edge 4 at t = 4.0ns)
+.measure tran tpd_c0_c4_fmax  TRIG v(C0_reg) VAL=0.9 TD=3.9n RISE=1 TARG v(C4_comb) VAL=0.9 TD=3.9n RISE=1
+.measure tran tclk_to_c4_fmax TRIG v(CLK)    VAL=0.9 TD=3.9n RISE=1 TARG v(C4_comb) VAL=0.9 TD=3.9n RISE=1
+
+* Q1.11: Average Power, Critical-Cycle Power, Peak Current & PDP at 1.0 GHz
+.measure tran i_avg_fmax_all  AVG i(VDD) FROM=1.0n TO=7.0n
+.measure tran p_avg_fmax_all  PARAM='-1.8*i_avg_fmax_all'
+.measure tran i_avg_fmax_crit AVG i(VDD) FROM=4.0n TO=5.0n
+.measure tran p_avg_fmax_crit PARAM='-1.8*i_avg_fmax_crit'
+.measure tran i_peak_fmax     MIN i(VDD) FROM=1.0n TO=7.0n
+.measure tran p_peak_fmax     PARAM='-1.8*i_peak_fmax'
+.measure tran pdp_fmax_all    PARAM='p_avg_fmax_all*tpd_c0_c4_fmax'
+.measure tran pdp_fmax_crit   PARAM='p_avg_fmax_crit*tpd_c0_c4_fmax'
+
+.control
+    set color0=white
+    set color1=black
+    run
+
+    set curplottitle = "RhythmRanjan-2025102057-Q1-10-full-cla-1GHz"
+    plot v(CLK)+10 v(OUT_C4)+8 v(OUT_S3)+6 v(OUT_S2)+4 v(OUT_S1)+2 v(OUT_S0) xlimit 0.8n 8.0n
+.endc
+.end

@@ -1,0 +1,44 @@
+.include TSMC_180nm.txt
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={20*LAMBDA}
+.param width_P={2.5*width_N}
+.param length={2*LAMBDA}
+.global gnd vdd
+
+VDD vdd gnd DC {SUPPLY}
+VA A 0 PULSE(0 {SUPPLY} 20n 0.1n 0.1n 25n 50n)
+VB B 0 PULSE(0 {SUPPLY} 10n 0.1n 0.1n 10n 20n)
+VC C 0 PULSE(0 {SUPPLY}  5n 0.1n 0.1n  5n 10n)
+VD D 0 PULSE(0 {SUPPLY}  2n 0.1n 0.1n  2n  5n)
+
+.subckt nand_4_cmos A B C D Y
+    .param wn_nand4={4*width_N}
+    MnA Y A   x gnd CMOSN W={wn_nand4} L={length} AS={5*wn_nand4*LAMBDA} PS={10*LAMBDA+2*wn_nand4} AD={5*wn_nand4*LAMBDA} PD={10*LAMBDA+2*wn_nand4}
+    MnB x B   z gnd CMOSN W={wn_nand4} L={length} AS={5*wn_nand4*LAMBDA} PS={10*LAMBDA+2*wn_nand4} AD={5*wn_nand4*LAMBDA} PD={10*LAMBDA+2*wn_nand4}
+    MnC z C   w gnd CMOSN W={wn_nand4} L={length} AS={5*wn_nand4*LAMBDA} PS={10*LAMBDA+2*wn_nand4} AD={5*wn_nand4*LAMBDA} PD={10*LAMBDA+2*wn_nand4}
+    MnD w D gnd gnd CMOSN W={wn_nand4} L={length} AS={5*wn_nand4*LAMBDA} PS={10*LAMBDA+2*wn_nand4} AD={5*wn_nand4*LAMBDA} PD={10*LAMBDA+2*wn_nand4}
+    MpA Y A vdd vdd CMOSP W={width_P}  L={length} AS={5*width_P*LAMBDA}  PS={10*LAMBDA+2*width_P}  AD={5*width_P*LAMBDA}  PD={10*LAMBDA+2*width_P}
+    MpB Y B vdd vdd CMOSP W={width_P}  L={length} AS={5*width_P*LAMBDA}  PS={10*LAMBDA+2*width_P}  AD={5*width_P*LAMBDA}  PD={10*LAMBDA+2*width_P}
+    MpC Y C vdd vdd CMOSP W={width_P}  L={length} AS={5*width_P*LAMBDA}  PS={10*LAMBDA+2*width_P}  AD={5*width_P*LAMBDA}  PD={10*LAMBDA+2*width_P}
+    MpD Y D vdd vdd CMOSP W={width_P}  L={length} AS={5*width_P*LAMBDA}  PS={10*LAMBDA+2*width_P}  AD={5*width_P*LAMBDA}  PD={10*LAMBDA+2*width_P}
+.ends
+
+Xnand4 A B C D Y nand_4_cmos
+Cload Y 0 10f
+
+.tran 0.01n 42n
+
+.meas tran t_pHL TRIG v(D) VAL={0.5*SUPPLY} TD=36n RISE=1 TARG v(Y) VAL={0.5*SUPPLY} TD=36n FALL=1
+.meas tran t_pLH TRIG v(D) VAL={0.5*SUPPLY} TD=38n FALL=1 TARG v(Y) VAL={0.5*SUPPLY} TD=38n RISE=1
+.meas tran t_pd  PARAM='(t_pHL + t_pLH)/2'
+
+.control
+    set color0=white
+    set color1=black
+    run
+    set curplottitle = "RhythmRanjan-2025102057-Q1-3-nand4"
+    plot v(A)+8 v(B)+6 v(C)+4 v(D)+2 v(Y)
+.endc
+.end

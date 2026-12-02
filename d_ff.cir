@@ -1,0 +1,58 @@
+.include TSMC_180nm.txt
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N_data={12*LAMBDA}
+.param width_P_stage={24*LAMBDA}
+.param width_N_stage={24*LAMBDA}
+.param width_N_out={14*LAMBDA}
+.param width_P_out={28*LAMBDA}
+.param length={2*LAMBDA}
+.global gnd vdd
+
+VDD vdd gnd DC {SUPPLY}
+
+VCLK clk 0 PULSE(0 {SUPPLY} 10n 0.1n 0.1n 9.9n 20n)
+VD   D   0 PULSE(0 {SUPPLY} 20n 0.1n 0.1n 20n 40n)
+
+.subckt load_inv IN OUT
+    MP OUT IN vdd vdd CMOSP W={20*LAMBDA} L={length} AD={100*LAMBDA*LAMBDA} PD={50*LAMBDA} AS={100*LAMBDA*LAMBDA} PS={50*LAMBDA}
+    MN OUT IN gnd gnd CMOSN W={10*LAMBDA} L={length} AD={50*LAMBDA*LAMBDA}  PD={30*LAMBDA} AS={50*LAMBDA*LAMBDA}  PS={30*LAMBDA}
+.ends
+
+.subckt d_ff_tspc D clk Q Qi
+    MpD X1mid D vdd vdd CMOSP W={width_P_stage} L={length} AS={5*width_P_stage*LAMBDA} PS={10*LAMBDA+2*width_P_stage} AD={5*width_P_stage*LAMBDA} PD={10*LAMBDA+2*width_P_stage}
+    MpCLK X1 clk X1mid vdd CMOSP W={width_P_stage} L={length} AS={5*width_P_stage*LAMBDA} PS={10*LAMBDA+2*width_P_stage} AD={5*width_P_stage*LAMBDA} PD={10*LAMBDA+2*width_P_stage}
+    MnD X1 D gnd gnd CMOSN W={width_N_data} L={length} AS={5*width_N_data*LAMBDA} PS={10*LAMBDA+2*width_N_data} AD={5*width_N_data*LAMBDA} PD={10*LAMBDA+2*width_N_data}
+
+    MpPre X2 clk vdd vdd CMOSP W={width_P_stage} L={length} AS={5*width_P_stage*LAMBDA} PS={10*LAMBDA+2*width_P_stage} AD={5*width_P_stage*LAMBDA} PD={10*LAMBDA+2*width_P_stage}
+    MnEval1 X2 X1 X2mid gnd CMOSN W={width_N_stage} L={length} AS={5*width_N_stage*LAMBDA} PS={10*LAMBDA+2*width_N_stage} AD={5*width_N_stage*LAMBDA} PD={10*LAMBDA+2*width_N_stage}
+    MnEval2 X2mid clk gnd gnd CMOSN W={width_N_stage} L={length} AS={5*width_N_stage*LAMBDA} PS={10*LAMBDA+2*width_N_stage} AD={5*width_N_stage*LAMBDA} PD={10*LAMBDA+2*width_N_stage}
+
+    MpLatch Qi X2 vdd vdd CMOSP W={width_P_stage} L={length} AS={5*width_P_stage*LAMBDA} PS={10*LAMBDA+2*width_P_stage} AD={5*width_P_stage*LAMBDA} PD={10*LAMBDA+2*width_P_stage}
+    MnLatch Qi X2 Qimid gnd CMOSN W={width_N_stage} L={length} AS={5*width_N_stage*LAMBDA} PS={10*LAMBDA+2*width_N_stage} AD={5*width_N_stage*LAMBDA} PD={10*LAMBDA+2*width_N_stage}
+    MnLatchCLK Qimid clk gnd gnd CMOSN W={width_N_stage} L={length} AS={5*width_N_stage*LAMBDA} PS={10*LAMBDA+2*width_N_stage} AD={5*width_N_stage*LAMBDA} PD={10*LAMBDA+2*width_N_stage}
+
+    MnOut Q Qi gnd gnd CMOSN W={width_N_out} L={length} AS={5*width_N_out*LAMBDA} PS={10*LAMBDA+2*width_N_out} AD={5*width_N_out*LAMBDA} PD={10*LAMBDA+2*width_N_out}
+    MpOut Q Qi vdd vdd CMOSP W={width_P_out} L={length} AS={5*width_P_out*LAMBDA} PS={10*LAMBDA+2*width_P_out} AD={5*width_P_out*LAMBDA} PD={10*LAMBDA+2*width_P_out}
+.ends
+
+Xdff  D clk Q Qi d_ff_tspc
+Xload Q Q_load load_inv
+
+.ic V(Qi)={SUPPLY} V(Q)=0
+
+.tran 0.01n 90n
+
+.measure tran t_cq_rise TRIG v(clk) VAL={0.5*SUPPLY} TD=25n RISE=1 TARG v(Q) VAL={0.5*SUPPLY} TD=25n RISE=1
+.measure tran t_cq_fall TRIG v(clk) VAL={0.5*SUPPLY} TD=45n RISE=1 TARG v(Q) VAL={0.5*SUPPLY} TD=45n FALL=1
+.measure tran t_cq_avg  PARAM='(t_cq_rise + t_cq_fall)/2'
+
+.control
+    set color0=white
+    set color1=black
+    run
+    set curplottitle = "RhythmRanjan-2025102057-Q1-3-tspc-dff"
+    plot v(clk)+4 v(D)+2 v(Q) v(Qi)-2
+.endc
+.end

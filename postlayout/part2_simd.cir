@@ -1,0 +1,95 @@
+* Part-II Q2, Q3, Q4: SIMD-Reconfigurable 8-Bit CLA (Post-Layout, 272 MOSFETs)
+.include TSMC_180nm.txt
+.include cla_8bit_simd_ng.spice
+
+.param SUPPLY=1.8
+
+VDD    vdd    0 DC {SUPPLY}
+VDD_LD vdd_ld 0 DC {SUPPLY}
+VSIMD  SIMD_MODE 0 DC 0
+
+.subckt load_inv IN OUT vp vn
+    MP OUT IN vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+    MN OUT IN vn vn CMOSN w=10 l=2 ad=50  pd=30 as=50  ps=30
+.ends load_inv
+
+XLD_S0 S0 S0_ld vdd_ld 0 load_inv
+XLD_S1 S1 S1_ld vdd_ld 0 load_inv
+XLD_S2 S2 S2_ld vdd_ld 0 load_inv
+XLD_S3 S3 S3_ld vdd_ld 0 load_inv
+XLD_S4 S4 S4_ld vdd_ld 0 load_inv
+XLD_S5 S5 S5_ld vdd_ld 0 load_inv
+XLD_S6 S6 S6_ld vdd_ld 0 load_inv
+XLD_S7 S7 S7_ld vdd_ld 0 load_inv
+XLD_C8 C8 C8_ld vdd_ld 0 load_inv
+
+* =================================================================
+* Identical Stimulus to Baseline (Bit-for-Bit Match)
+* =================================================================
+VA0 A0 0 DC 1.8
+VA1 A1 0 DC 1.8
+VA2 A2 0 PULSE(1.8 0 12n 0.05n 0.05n 1.95n 4n)
+VA3 A3 0 DC 1.8
+VA4 A4 0 DC 1.8
+VA5 A5 0 DC 1.8
+VA6 A6 0 PULSE(1.8 0 12n 0.05n 0.05n 1.95n 4n)
+VA7 A7 0 DC 1.8
+
+VB0 B0 0 PULSE(0 1.8 10n 0.05n 0.05n 1.95n 4n)
+VB1 B1 0 DC 0
+VB2 B2 0 DC 0
+VB3 B3 0 DC 0
+VB4 B4 0 PWL(0n 0 5.95n 0 6.00n 1.8 8.95n 1.8 9.00n 0 10.95n 0 11.00n 1.8 12.95n 1.8 13.00n 0 14.95n 0 15.00n 1.8 16.95n 1.8 17.00n 0 18.95n 0 19.00n 1.8)
+VB5 B5 0 DC 0
+VB6 B6 0 DC 0
+VB7 B7 0 DC 0
+
+VCIN0 CIN0 0 PWL(0n 0 1.95n 0 2.00n 1.8 8.95n 1.8 9.00n 0
++ 9.95n 0 10.00n 1.8 10.95n 1.8 11.00n 0
++ 11.95n 0 12.00n 1.8 12.95n 1.8 13.00n 0
++ 13.95n 0 14.00n 1.8 14.95n 1.8 15.00n 0
++ 15.95n 0 16.00n 1.8 16.95n 1.8 17.00n 0
++ 17.95n 0 18.00n 1.8 18.95n 1.8 19.00n 0)
+
+.control
+    set color0=white
+    set color1=black
+
+    * --- PASS 1: SIMD_MODE = 0 (Single 8-Bit CLA Mode) ---
+    alter vsimd = 0
+    tran 0.01n 21n
+    echo "================ SIMD_MODE = 0 (8-BIT MODE) ================"
+    meas tran tpd_m0_s3    TRIG v(cin0)   VAL=0.9 TD=1.5n RISE=1 TARG v(s3)     VAL=0.9 TD=1.5n FALL=1
+    meas tran tpd_m0_c4    TRIG v(cin0)   VAL=0.9 TD=1.5n RISE=1 TARG v(c4_int) VAL=0.9 TD=1.5n RISE=1
+    meas tran tpd_cgate    TRIG v(c4_int) VAL=0.9 TD=1.5n RISE=1 TARG v(cin1)   VAL=0.9 TD=1.5n RISE=1
+    meas tran tpd_m0_s7    TRIG v(cin0)   VAL=0.9 TD=1.5n RISE=1 TARG v(s7)     VAL=0.9 TD=1.5n FALL=1
+    meas tran tpd_m0_c8    TRIG v(cin0)   VAL=0.9 TD=1.5n RISE=1 TARG v(c8)     VAL=0.9 TD=1.5n RISE=1
+    meas tran i_avg_m0     AVG i(vdd) FROM=10n TO=20n
+    let p_avg_m0 = -1.8 * i_avg_m0
+    let edp_m0   = p_avg_m0 * tpd_m0_s7 * tpd_m0_s7
+    print p_avg_m0 edp_m0
+
+    * --- PASS 2: SIMD_MODE = 1 (Dual Independent 4-Bit Mode) ---
+    alter vsimd = 1.8
+    tran 0.01n 21n
+    echo "================ SIMD_MODE = 1 (DUAL 4-BIT MODE) ================"
+    meas tran tpd_m1_s3    TRIG v(cin0) VAL=0.9 TD=1.5n RISE=1 TARG v(s3)     VAL=0.9 TD=1.5n FALL=1
+    meas tran tpd_m1_c4    TRIG v(cin0) VAL=0.9 TD=1.5n RISE=1 TARG v(c4_int) VAL=0.9 TD=1.5n RISE=1
+    meas tran v_cin1_blk   FIND v(cin1) AT=4.5n
+    meas tran v_s7_blk     FIND v(s7)   AT=4.5n
+    meas tran tpd_m1_b4_s7 TRIG v(b4)   VAL=0.9 TD=5.5n RISE=1 TARG v(s7)     VAL=0.9 TD=5.5n FALL=1
+    meas tran tpd_m1_b4_c8 TRIG v(b4)   VAL=0.9 TD=5.5n RISE=1 TARG v(c8)     VAL=0.9 TD=5.5n RISE=1
+    meas tran i_avg_m1     AVG i(vdd) FROM=10n TO=20n
+    let p_avg_m1 = -1.8 * i_avg_m1
+    let edp_m1   = p_avg_m1 * tpd_m1_b4_s7 * tpd_m1_b4_s7
+    print p_avg_m1 edp_m1
+
+    * Plot 1: Mode 0 (8-bit carry propagates C4_int -> CIN1 -> S7, C8)
+    set curplottitle = "RhythmRanjan-2025102057-Part2-SIMD-Mode0-8bit"
+    plot tran1.v(cin0)+10 tran1.v(c4_int)+8 tran1.v(cin1)+6 tran1.v(s3)+4 tran1.v(c8)+2 tran1.v(s7) xlimit 1.5n 4.5n
+
+    * Plot 2: Mode 1 (CIN1 stays 0V at 2ns; upper lane operates independently at 6ns via B4)
+    set curplottitle = "RhythmRanjan-2025102057-Part2-SIMD-Mode1-Dual4bit"
+    plot tran2.v(cin0)+12 tran2.v(b4)+10 tran2.v(c4_int)+8 tran2.v(cin1)+6 tran2.v(s3)+4 tran2.v(c8)+2 tran2.v(s7) xlimit 1.5n 8.0n
+.endc
+.end

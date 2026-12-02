@@ -1,0 +1,393 @@
+* Post-Layout NGSPICE Testbench for 4-Bit CMOS CLA Carry Generator (180nm SCMOS)
+
+.include TSMC_180nm.txt
+.option scale=90n
+
+.param VDD=1.8
+
+* ---------------------------------------------------------
+* Extracted Subcircuit from cla_gen_cmos.ext (76 Transistors)
+* ---------------------------------------------------------
+.subckt cla_gen_cmos G0 G1 G2 G3 P0 P1 P2 P3 C0 C1 C2 C3 C4 vdd gnd
+M1000 a_76_182# G0 a_4_176# gnd CMOSN w=36 l=2
++  ad=0.108n pd=42u as=0.216n ps=84u
+M1001 a_84_252# G0 a_76_252# G0 CMOSP w=96 l=2
++  ad=0.288n pd=0.102m as=0.288n ps=0.102m
+M1002 a_44_252# G0 a_36_252# G0 CMOSP w=96 l=2
++  ad=0.288n pd=0.102m as=0.288n ps=0.102m
+M1003 a_282_182# G0 a_274_182# gnd CMOSN w=36 l=2
++  ad=0.108n pd=42u as=0.108n ps=42u
+M1004 a_282_264# G0 a_274_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1005 a_20_182# C0_uq1 a_132_182# gnd CMOSN w=48 l=2
++  ad=0.48n pd=0.116m as=0.144n ps=54u
+M1006 a_242_182# G0 gnd gnd CMOSN w=24 l=2
++  ad=72p pd=30u as=0.144n ps=60u
+M1007 a_378_182# P1_uq1 a_370_182# gnd CMOSN w=60 l=2
++  ad=0.18n pd=66u as=0.18n ps=66u
+M1008 a_28_52# G0 a_20_52# G0 CMOSP w=48 l=2
++  ad=0.144n pd=54u as=0.144n ps=54u
+M1009 a_242_264# G0 a_234_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1010 C3 a_20_182# a_4_176# gnd CMOSN w=16 l=2
++  ad=0.112n pd=46u as=0.112n ps=46u
+M1011 G0_uq0 G0_uq0 a_330_182# gnd CMOSN w=48 l=2
++  ad=0.48n pd=0.116m as=0.144n ps=54u
+M1012 a_138_64# G0 a_130_64# G0 CMOSP w=72 l=2
++  ad=0.216n pd=78u as=0.216n ps=78u
+M1013 C4 G0_uq0 G0 G0 CMOSP w=40 l=2
++  ad=0.28n pd=94u as=0.28n ps=94u
+M1014 C4 G0_uq0 gnd gnd CMOSN w=20 l=2
++  ad=0.14n pd=54u as=0.14n ps=54u
+M1015 a_194_6# P0_uq0 a_186_6# gnd CMOSN w=36 l=2
++  ad=0.108n pd=42u as=0.108n ps=42u
+M1016 P0 C0_uq0 a_44_6# gnd CMOSN w=24 l=2
++  ad=0.24n pd=68u as=72p ps=30u
+M1017 a_68_252# G0 a_60_252# G0 CMOSP w=96 l=2
++  ad=0.288n pd=0.102m as=0.288n ps=0.102m
+M1018 a_20_182# G0 a_4_176# gnd CMOSN w=12 l=2
++  ad=0.12n pd=44u as=72p ps=36u
+M1019 a_124_182# P1 a_116_182# gnd CMOSN w=48 l=2
++  ad=0.144n pd=54u as=0.144n ps=54u
+M1020 a_28_252# G0 a_20_252# G0 CMOSP w=96 l=2
++  ad=0.288n pd=0.102m as=0.288n ps=0.102m
+M1021 a_362_182# P3_uq0 gnd gnd CMOSN w=60 l=2
++  ad=0.18n pd=66u as=0.36n ps=0.132m
+M1022 a_266_264# G0 a_258_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1023 a_322_264# G0 a_314_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1024 a_322_182# G0 a_314_182# gnd CMOSN w=48 l=2
++  ad=0.144n pd=54u as=0.144n ps=54u
+M1025 a_130_6# C0 a_194_6# gnd CMOSN w=36 l=2
++  ad=0.36n pd=92u as=0.108n ps=42u
+M1026 a_226_264# G0 a_218_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1027 a_36_52# G0 a_28_52# G0 CMOSP w=48 l=2
++  ad=0.48n pd=0.116m as=0.144n ps=54u
+M1028 a_154_6# G0 gnd gnd CMOSN w=24 l=2
++  ad=72p pd=30u as=0.144n ps=60u
+M1029 a_146_64# G0 a_138_64# G0 CMOSP w=72 l=2
++  ad=0.216n pd=78u as=0.216n ps=78u
+M1030 C1 P0 a_4_0# gnd CMOSN w=12 l=2
++  ad=84p pd=38u as=84p ps=38u
+M1031 a_92_252# G0 a_84_252# G0 CMOSP w=96 l=2
++  ad=0.96n pd=0.212m as=0.288n ps=0.102m
+M1032 a_44_182# G0 a_4_176# gnd CMOSN w=24 l=2
++  ad=72p pd=30u as=0.144n ps=60u
+M1033 a_84_182# G0 a_76_182# gnd CMOSN w=36 l=2
++  ad=0.108n pd=42u as=0.108n ps=42u
+M1034 a_52_252# G0 a_44_252# G0 CMOSP w=96 l=2
++  ad=0.288n pd=0.102m as=0.288n ps=0.102m
+M1035 C2 a_130_6# gnd gnd CMOSN w=14 l=2
++  ad=0.106n pd=46u as=0.106n ps=46u
+M1036 a_290_264# G0 a_282_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1037 G0_uq0 G0 a_282_182# gnd CMOSN w=36 l=2
++  ad=0.36n pd=92u as=0.108n ps=42u
+M1038 a_386_182# P0_uq2 a_378_182# gnd CMOSN w=60 l=2
++  ad=0.18n pd=66u as=0.18n ps=66u
+M1039 a_250_264# G0 a_242_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1040 G0_uq0 G0 a_242_182# gnd CMOSN w=24 l=2
++  ad=0.24n pd=68u as=72p ps=30u
+M1041 a_306_264# G0 a_298_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1042 a_170_64# G0 a_162_64# G0 CMOSP w=72 l=2
++  ad=0.72n pd=0.164m as=0.216n ps=78u
+M1043 C2 a_130_6# G0 G0 CMOSP w=28 l=2
++  ad=0.196n pd=70u as=0.196n ps=70u
+M1044 a_130_6# G0 gnd gnd CMOSN w=12 l=2
++  ad=0.12n pd=44u as=72p ps=36u
+M1045 a_154_64# G0 a_146_64# G0 CMOSP w=72 l=2
++  ad=0.216n pd=78u as=0.216n ps=78u
+M1046 a_44_6# P0 a_4_0# gnd CMOSN w=24 l=2
++  ad=72p pd=30u as=0.144n ps=60u
+M1047 a_186_6# P1_uq0 gnd gnd CMOSN w=36 l=2
++  ad=0.108n pd=42u as=0.216n ps=84u
+M1048 a_36_252# G0 a_28_252# G0 CMOSP w=96 l=2
++  ad=0.288n pd=0.102m as=0.288n ps=0.102m
+M1049 a_76_252# G0 a_68_252# G0 CMOSP w=96 l=2
++  ad=0.288n pd=0.102m as=0.288n ps=0.102m
+M1050 a_132_182# P0_uq1 a_124_182# gnd CMOSN w=48 l=2
++  ad=0.144n pd=54u as=0.144n ps=54u
+M1051 a_274_264# G0 a_266_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1052 a_274_182# G0 gnd gnd CMOSN w=36 l=2
++  ad=0.108n pd=42u as=0.216n ps=84u
+M1053 a_234_264# G0 a_226_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1054 a_370_182# P2 a_362_182# gnd CMOSN w=60 l=2
++  ad=0.18n pd=66u as=0.18n ps=66u
+M1055 a_330_264# G0 a_322_264# G0 CMOSP w=120 l=2
++  ad=1.2n pd=0.26m as=0.36n ps=0.126m
+M1056 a_330_182# G0 a_322_182# gnd CMOSN w=48 l=2
++  ad=0.144n pd=54u as=0.144n ps=54u
+M1057 C3 a_20_182# G0 G0 CMOSP w=32 l=2
++  ad=0.224n pd=78u as=0.224n ps=78u
+M1058 a_20_182# G0 a_84_182# gnd CMOSN w=36 l=2
++  ad=0.36n pd=92u as=0.108n ps=42u
+M1059 a_20_182# G0 a_44_182# gnd CMOSN w=24 l=2
++  ad=0.24n pd=68u as=72p ps=30u
+M1060 a_20_52# G0 G0 G0 CMOSP w=48 l=2
++  ad=0.144n pd=54u as=0.288n ps=0.108m
+M1061 a_60_252# G0 a_52_252# G0 CMOSP w=96 l=2
++  ad=0.288n pd=0.102m as=0.288n ps=0.102m
+M1062 a_116_182# P2_uq0 a_4_176# gnd CMOSN w=48 l=2
++  ad=0.144n pd=54u as=0.288n ps=0.108m
+M1063 G0_uq0 C0_uq2 a_386_182# gnd CMOSN w=60 l=2
++  ad=0.6n pd=0.14m as=0.18n ps=66u
+M1064 a_130_64# G0 G0 G0 CMOSP w=72 l=2
++  ad=0.216n pd=78u as=0.432n ps=0.156m
+M1065 a_162_64# G0 a_154_64# G0 CMOSP w=72 l=2
++  ad=0.216n pd=78u as=0.216n ps=78u
+M1066 P0 G0 a_4_0# gnd CMOSN w=12 l=2
++  ad=0.12n pd=44u as=72p ps=36u
+M1067 a_20_252# G0 G0 G0 CMOSP w=96 l=2
++  ad=0.288n pd=0.102m as=0.576n ps=0.204m
+M1068 a_298_264# G0 a_290_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1069 C1 P0 G0 G0 CMOSP w=24 l=2
++  ad=0.168n pd=62u as=0.168n ps=62u
+M1070 a_130_6# G0 a_154_6# gnd CMOSN w=24 l=2
++  ad=0.24n pd=68u as=72p ps=30u
+M1071 a_218_264# G0 G0 G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.72n ps=0.252m
+M1072 a_258_264# G0 a_250_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1073 a_314_264# G0 a_306_264# G0 CMOSP w=120 l=2
++  ad=0.36n pd=0.126m as=0.36n ps=0.126m
+M1074 G0_uq0 G0 gnd gnd CMOSN w=12 l=2
++  ad=0.12n pd=44u as=72p ps=36u
+M1075 a_314_182# G0 gnd gnd CMOSN w=48 l=2
++  ad=0.144n pd=54u as=0.288n ps=0.108m
+
+* Extracted Coupling & Substrate Parasitic Capacitances
+C0 a_330_182# gnd 0
+C1 P0_uq1 a_4_176# 0
+C2 G0 a_154_64# 0
+C3 a_4_0# P0 0.15088f
+C4 G0 a_28_252# 0
+C5 a_84_182# a_20_182# 0
+C6 a_186_6# gnd 0.00143f
+C7 G0 a_76_252# 0
+C8 C4 gnd 0.14466f
+C9 P1 P0_uq1 0.08515f
+C10 G0 C0_uq1 0.01155f
+C11 G0_uq0 P1_uq1 0.02132f
+C12 a_4_0# C0_uq0 0
+C13 G0 a_170_64# 0.01063f
+C14 a_130_6# P0_uq0 0.02132f
+C15 G0_uq0 a_282_182# 0
+C16 a_116_182# a_20_182# 0
+C17 a_154_6# gnd 0.00102f
+C18 G0_uq0 gnd 0.27342f
+C19 a_44_6# P0 0
+C20 a_4_176# a_20_182# 0.23069f
+C21 G0_uq0 P0_uq2 0.02132f
+C22 P1 a_20_182# 0.02132f
+C23 G0 a_60_252# 0
+C24 G0_uq0 a_378_182# 0
+C25 a_20_182# a_132_182# 0
+C26 G0 a_4_176# 0.01324f
+C27 G0_uq0 a_362_182# 0
+C28 P1_uq1 gnd 0
+C29 a_44_182# a_20_182# 0
+C30 G0 P1 0.01128f
+C31 G0 a_4_0# 0.00242f
+C32 a_282_182# gnd 0
+C33 P1_uq1 P0_uq2 0.08515f
+C34 G0 C0_uq2 0.01155f
+C35 P2_uq0 a_4_176# 0.00533f
+C36 a_130_6# P1_uq0 0.03524f
+C37 a_84_252# a_92_252# 0.00109f
+C38 a_4_176# C3 0.124f
+C39 C1 P0 0.05873f
+C40 P0_uq2 gnd 0
+C41 P2_uq0 P1 0.08515f
+C42 G0 a_130_6# 0.11498f
+C43 a_194_6# a_130_6# 0
+C44 G0 a_162_64# 0
+C45 C0 P0_uq0 0.08515f
+C46 a_378_182# gnd 0
+C47 G0 a_274_264# 0
+C48 a_362_182# gnd 0.00225f
+C49 G0 a_330_264# 0.01762f
+C50 a_186_6# a_130_6# 0
+C51 G0 a_226_264# 0
+C52 C0_uq2 G0_uq0 0.02746f
+C53 G0_uq0 a_242_182# 0
+C54 P2 P3_uq0 0.08515f
+C55 G0 a_20_252# 0.00334f
+C56 a_154_6# a_130_6# 0
+C57 a_322_264# a_330_264# 0.00136f
+C58 G0 a_298_264# 0
+C59 G0 C2 0.15142f
+C60 C0_uq0 P0 0.11011f
+C61 a_4_176# a_76_182# 0.00143f
+C62 G0 a_84_252# 0
+C63 G0 C1 0.13056f
+C64 G0 a_234_264# 0
+C65 G0_uq0 a_330_264# 0.04271f
+C66 G0 P3_uq0 0.01155f
+C67 G0 C0 0.01155f
+C68 G0 a_314_264# 0
+C69 a_4_176# a_124_182# 0
+C70 C0_uq2 gnd 0
+C71 a_242_182# gnd 0.00102f
+C72 a_274_182# gnd 0.00143f
+C73 G0 a_250_264# 0
+C74 G0 a_282_264# 0
+C75 a_36_52# P0 0.04271f
+C76 a_92_252# a_20_182# 0.04172f
+C77 a_4_176# C0_uq1 0
+C78 C0_uq2 P0_uq2 0.08515f
+C79 P1_uq0 P0_uq0 0.08515f
+C80 P0_uq1 a_20_182# 0.02132f
+C81 a_130_6# gnd 0.18957f
+C82 G0 a_130_64# 0.00252f
+C83 G0 P0_uq0 0.01128f
+C84 a_4_176# a_84_182# 0
+C85 G0 a_92_252# 0.01414f
+C86 G0 P0 0.07433f
+C87 G0 a_258_264# 0
+C88 G0 P0_uq1 0.01128f
+C89 G0 C0_uq0 0.01155f
+C90 G0_uq0 P3_uq0 0.02164f
+C91 a_4_176# a_116_182# 0.00184f
+C92 G0 a_146_64# 0
+C93 a_130_6# a_170_64# 0.04172f
+C94 a_386_182# G0_uq0 0
+C95 G0 P2 0.01128f
+C96 a_162_64# a_170_64# 0
+C97 G0 a_36_252# 0
+C98 G0 a_20_52# 0.00171f
+C99 G0 a_290_264# 0
+C100 P1 a_4_176# 0
+C101 C2 gnd 0.12398f
+C102 a_4_176# a_132_182# 0
+C103 G0 a_36_52# 0.00715f
+C104 G0 a_20_182# 0.2102f
+C105 a_44_182# a_4_176# 0.00102f
+C106 G0 P1_uq0 0.01154f
+C107 G0 a_68_252# 0
+C108 G0 a_52_252# 0
+C109 P3_uq0 gnd 0.0063f
+C110 G0 a_242_264# 0
+C111 C0 gnd 0
+C112 P2_uq0 a_20_182# 0.02164f
+C113 a_20_182# C3 0.06455f
+C114 a_386_182# gnd 0
+C115 P2 G0_uq0 0.02132f
+C116 a_4_0# a_44_6# 0.00102f
+C117 a_314_182# gnd 0.00184f
+C118 G0 a_44_252# 0
+C119 P2_uq0 G0 0.01155f
+C120 G0 C4 0.21399f
+C121 G0 a_322_264# 0
+C122 P0_uq0 gnd 0
+C123 G0 C3 0.17228f
+C124 a_322_182# gnd 0
+C125 G0 a_138_64# 0
+C126 P2 P1_uq1 0.08515f
+C127 G0 G0_uq0 0.37975f
+C128 G0_uq0 a_370_182# 0
+C129 a_28_52# a_36_52# 0
+C130 P2 gnd 0
+C131 G0 a_266_264# 0
+C132 a_330_182# G0_uq0 0
+C133 P0_uq1 C0_uq1 0.08515f
+C134 a_4_0# C1 0.10333f
+C135 C4 G0_uq0 0.06746f
+C136 G0 a_218_264# 0.00416f
+C137 G0 a_306_264# 0
+C138 G0 P1_uq1 0.01128f
+C139 G0 a_28_52# 0
+C140 a_130_6# C2 0.06164f
+C141 P1_uq0 gnd 0.00436f
+C142 a_124_182# a_20_182# 0
+C143 G0 gnd 0.02714f
+C144 a_370_182# gnd 0
+C145 a_194_6# gnd 0
+C146 a_20_182# C0_uq1 0.02649f
+C147 G0 P0_uq2 0.01128f
+C148 a_130_6# C0 0.02552f
+C149 a_4_0# 0 0.42306f
+C150 C0_uq0 0 0.13403f
+C151 C0 0 0.13403f
+C152 P0_uq0 0 0.08694f
+C153 P1_uq0 0 0.1311f
+C154 C2 0 0.18931f
+C155 a_130_6# 0 1.56644f
+C156 a_170_64# 0 0.14353f
+C157 C1 0 0.15534f
+C158 P0 0 1.19914f
+C159 a_36_52# 0 0.09698f
+C161 a_4_176# 0 0.88307f
+C162 C0_uq1 0 0.13403f
+C163 P0_uq1 0 0.08694f
+C164 P1 0 0.08694f
+C165 P2_uq0 0 0.13403f
+C166 C0_uq2 0 0.13403f
+C167 P0_uq2 0 0.08694f
+C168 P1_uq1 0 0.08694f
+C169 P2 0 0.08694f
+C170 P3_uq0 0 0.13403f
+C171 C4 0 0.27008f
+C172 G0_uq0 0 2.96941f
+C173 a_330_264# 0 0.23663f
+C174 C3 0 0.23227f
+C175 a_20_182# 0 2.14942f
+C176 a_92_252# 0 0.19008f
+C177 G0 0 82.7422f
+.ends cla_gen_cmos
+
+* ---------------------------------------------------------
+* Supply, Instance & Output Loads (10fF per Carry Output)
+* ---------------------------------------------------------
+Vdd vdd 0 DC {VDD}
+
+X1 G0 G1 G2 G3 P0 P1 P2 P3 C0 C1 C2 C3 C4 vdd 0 cla_gen_cmos
+
+CLC1 C1 0 10f
+CLC2 C2 0 10f
+CLC3 C3 0 10f
+CLC4 C4 0 10f
+
+* ---------------------------------------------------------
+* Input Stimulus (Carry Propagate Path: P0=P1=P2=P3=1, G=0, C0 Toggles)
+* ---------------------------------------------------------
+VP0 P0 0 DC {VDD}
+VP1 P1 0 DC {VDD}
+VP2 P2 0 DC {VDD}
+VP3 P3 0 DC {VDD}
+
+VG0 G0 0 DC 0
+VG1 G1 0 DC 0
+VG2 G2 0 DC 0
+VG3 G3 0 DC 0
+
+VC0 C0 0 PULSE(0 {VDD} 10n 0.1n 0.1n 19.9n 40n)
+
+* ---------------------------------------------------------
+* Transient Analysis & Carry Propagation Delay Measurements
+* ---------------------------------------------------------
+.tran 0.05n 80n
+
+.measure tran t_rise_c1 TRIG V(C0) VAL={0.5*VDD} RISE=1 TARG V(C1) VAL={0.5*VDD} RISE=1
+.measure tran t_fall_c1 TRIG V(C0) VAL={0.5*VDD} FALL=1 TARG V(C1) VAL={0.5*VDD} FALL=1
+.measure tran t_delay_c1 PARAM='(t_rise_c1 + t_fall_c1)/2'
+
+.measure tran t_rise_c4 TRIG V(C0) VAL={0.5*VDD} RISE=1 TARG V(C4) VAL={0.5*VDD} RISE=1
+.measure tran t_fall_c4 TRIG V(C0) VAL={0.5*VDD} FALL=1 TARG V(C4) VAL={0.5*VDD} FALL=1
+.measure tran t_delay_c4 PARAM='(t_rise_c4 + t_fall_c4)/2'
+
+.control
+run
+set color0=white
+set color1=black
+set curplottitle = "Rhythm-Ranjan-2025102057-cla_gen-post"
+plot V(C0)+8 V(C1)+6 V(C2)+4 V(C3)+2 V(C4)
+.endc
+
+.end

@@ -1,0 +1,46 @@
+.include TSMC_180nm.txt
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={20*LAMBDA}
+.param width_P={2.5*width_N}
+.param length={2*LAMBDA}
+.global gnd vdd
+
+VDD vdd gnd DC {SUPPLY}
+vinA A gnd PULSE(0 {SUPPLY} 10n 0.1n 0.1n 15n 30n)
+vinB B gnd PULSE(0 {SUPPLY}  5n 0.1n 0.1n  5n 10n)
+
+.subckt nand_cmos A B Y
+    .param wn_nand={2*width_N}
+    MnA Y A   x gnd CMOSN W={wn_nand} L={length}
+    + AS={5*wn_nand*LAMBDA} PS={10*LAMBDA+2*wn_nand}
+    + AD={5*wn_nand*LAMBDA} PD={10*LAMBDA+2*wn_nand}
+    MnB x B gnd gnd CMOSN W={wn_nand} L={length}
+    + AS={5*wn_nand*LAMBDA} PS={10*LAMBDA+2*wn_nand}
+    + AD={5*wn_nand*LAMBDA} PD={10*LAMBDA+2*wn_nand}
+    MpA Y A vdd vdd CMOSP W={width_P} L={length}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    MpB Y B vdd vdd CMOSP W={width_P} L={length}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+.ends
+
+Xand A B Y nand_cmos
+Cload Y 0 10f
+
+.tran 0.01n 30n
+
+.measure tran t_pHL   TRIG v(B) VAL={0.5*SUPPLY} TD=13n RISE=1 TARG v(Y) VAL={0.5*SUPPLY} TD=13n FALL=1
+.measure tran t_pLH   TRIG v(B) VAL={0.5*SUPPLY} TD=18n FALL=1 TARG v(Y) VAL={0.5*SUPPLY} TD=18n RISE=1
+.measure tran t_delay PARAM='(t_pHL + t_pLH)/2'
+
+.control
+    set color0=white
+    set color1=black
+    run
+    set curplottitle = "RhythmRanjan-2025102057-Q1-3-nand"
+    plot v(A)+4 v(B)+2 v(Y)
+.endc
+.end

@@ -1,0 +1,66 @@
+* Post-Layout Simulation of 3-Input CMOS NOR Gate (Part-I Q5)
+.include TSMC_180nm.txt
+.option scale=90n
+.param SUPPLY=1.8
+.global gnd vdd
+
+VDD   vdd      0   DC {SUPPLY}
+Vwell w_n6_n6# vdd DC 0
+
+VA A 0 PULSE(0 {SUPPLY} 20n 0.1n 0.1n 25n 50n)
+VB B 0 PULSE(0 {SUPPLY} 10n 0.1n 0.1n 10n 20n)
+VC C 0 PULSE(0 {SUPPLY}  4n 0.1n 0.1n  4n 10n)
+Cload Y 0 10f
+
+M1000 a_23_0# B a_7_0#  w_n6_n6# CMOSP w=150 l=2 ad=0.75n pd=0.31m as=0.75n ps=0.31m
+M1001 Y       A gnd     gnd      CMOSN w=20  l=2 ad=100p  pd=50u   as=100p  ps=50u
+M1002 Y       C a_23_0# w_n6_n6# CMOSP w=150 l=2 ad=0.75n pd=0.31m as=0.75n ps=0.31m
+M1003 Y       C gnd     gnd      CMOSN w=20  l=2 ad=100p  pd=50u   as=100p  ps=50u
+M1004 a_7_0#  A vdd     w_n6_n6# CMOSP w=150 l=2 ad=0.75n pd=0.31m as=0.75n ps=0.31m
+M1005 Y       B gnd     gnd      CMOSN w=20  l=2 ad=100p  pd=50u   as=100p  ps=50u
+
+C0  a_7_0#   vdd      0.77492f
+C1  Y        a_23_0#  0.77492f
+C2  a_7_0#   B        0.02403f
+C3  a_23_0#  w_n6_n6# 0.01521f
+C4  a_7_0#   w_n6_n6# 0.01521f
+C5  A        vdd      0.01285f
+C6  A        gnd      0.03127f
+C8  Y        A        0.03129f
+C9  B        gnd      0.00315f
+C10 Y        gnd      0.60422f
+C11 Y        B        0.06606f
+C12 A        w_n6_n6# 0.0188f
+C13 vdd      w_n6_n6# 0.01404f
+C14 B        w_n6_n6# 0.01962f
+C15 Y        w_n6_n6# 0.01401f
+C16 C        a_23_0#  0.02403f
+C17 C        gnd      0.00234f
+C19 Y        C        0.10858f
+C20 C        w_n6_n6# 0.01962f
+C21 a_7_0#   a_23_0#  0.77492f
+C22 a_7_0#   A        0.01212f
+C23 a_23_0#  B        0.01212f
+C25 Y        0        0.31505f
+C26 a_23_0#  0        0.01954f
+C27 a_7_0#   0        0.01954f
+C28 vdd      0        0.17608f
+C29 C        0        0.20531f
+C30 B        0        0.20927f
+C31 A        0        0.214f
+C32 w_n6_n6# 0        9.11192f
+
+.tran 0.01n 42n
+
+.meas tran t_pHL TRIG v(C) VAL={0.5*SUPPLY} TD=2n RISE=1 TARG v(Y) VAL={0.5*SUPPLY} TD=2n FALL=1
+.meas tran t_pLH TRIG v(C) VAL={0.5*SUPPLY} TD=6n FALL=1 TARG v(Y) VAL={0.5*SUPPLY} TD=6n RISE=1
+.meas tran t_pd  PARAM='(t_pHL + t_pLH)/2'
+
+.control
+    set color0=white
+    set color1=black
+    run
+    set curplottitle = "RhythmRanjan-2025102057-Q1-5-nor3-post"
+    plot v(A)+6 v(B)+4 v(C)+2 v(Y)
+.endc
+.end

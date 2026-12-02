@@ -1,0 +1,51 @@
+.include TSMC_180nm.txt
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N_inv={12*LAMBDA}
+.param width_P_inv={24*LAMBDA}
+.param width_N_pass={16*LAMBDA}
+.param width_P_pass={32*LAMBDA}
+.param length={2*LAMBDA}
+.global gnd vdd
+
+VDD vdd gnd DC {SUPPLY}
+vinA A gnd PULSE(0 {SUPPLY} 20n 0.1n 0.1n 19.9n 40n)
+vinB B gnd PULSE(0 {SUPPLY} 10n 0.1n 0.1n  9.9n 20n)
+
+.subckt inv_cmos in out
+    Mn_inv out in gnd gnd CMOSN W={width_N_inv} L={length}
+    + AS={5*width_N_inv*LAMBDA} PS={10*LAMBDA+2*width_N_inv}
+    + AD={5*width_N_inv*LAMBDA} PD={10*LAMBDA+2*width_N_inv}
+    Mp_inv out in vdd vdd CMOSP W={width_P_inv} L={length}
+    + AS={5*width_P_inv*LAMBDA} PS={10*LAMBDA+2*width_P_inv}
+    + AD={5*width_P_inv*LAMBDA} PD={10*LAMBDA+2*width_P_inv}
+.ends
+
+.subckt xor_ptl A B Y
+    XinvB B Bb inv_cmos
+    Mn_pass Y A Bb gnd CMOSN W={width_N_pass} L={length}
+    + AS={5*width_N_pass*LAMBDA} PS={10*LAMBDA+2*width_N_pass}
+    + AD={5*width_N_pass*LAMBDA} PD={10*LAMBDA+2*width_N_pass}
+    Mp_pass Y A B vdd CMOSP W={width_P_pass} L={length}
+    + AS={5*width_P_pass*LAMBDA} PS={10*LAMBDA+2*width_P_pass}
+    + AD={5*width_P_pass*LAMBDA} PD={10*LAMBDA+2*width_P_pass}
+.ends
+
+Xxor A B Y xor_ptl
+Cload Y 0 10f
+
+.tran 0.01n 45n
+
+.measure tran t_rise  TRIG v(B) VAL={0.5*SUPPLY} TD=8n  RISE=1 TARG v(Y) VAL={0.5*SUPPLY} TD=8n  RISE=1
+.measure tran t_fall  TRIG v(B) VAL={0.5*SUPPLY} TD=28n RISE=1 TARG v(Y) VAL={0.5*SUPPLY} TD=28n FALL=1
+.measure tran t_delay PARAM='(t_rise + t_fall)/2'
+
+.control
+    set color0=white
+    set color1=black
+    run
+    set curplottitle = "RhythmRanjan-2025102057-Q1-3-xor"
+    plot v(A)+4 v(B)+2 v(Y)
+.endc
+.end

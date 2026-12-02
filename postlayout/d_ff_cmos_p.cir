@@ -1,0 +1,121 @@
+* Post-Layout NGSPICE Testbench for 11T TSPC D Flip-Flop (180nm SCMOS)
+
+.include TSMC_180nm.txt
+.option scale=90n
+
+.param VDD=1.8
+
+* ---------------------------------------------------------
+* Standard Load Inverter Required by Handout (Wp=20L, Wn=10L, L=2L)
+* ---------------------------------------------------------
+.subckt load_inv IN OUT vdd gnd
+MP OUT IN vdd vdd CMOSP w=20 l=2
++ ad=100 pd=50 as=100 ps=50
+MN OUT IN gnd gnd CMOSN w=10 l=2
++ ad=50 pd=30 as=50 ps=30
+.ends load_inv
+
+* ---------------------------------------------------------
+* Extracted Subcircuit from Fixed d_ff_cmos.ext (11T + All Parasitics)
+* ---------------------------------------------------------
+.subckt d_ff_cmos D CLK Q Qb vdd gnd
+M1000 Q Qb vdd vdd CMOSP w=28 l=2
++  ad=0.224n pd=72u as=0.168n ps=68u
+M1001 X1 D gnd gnd CMOSN w=12 l=2
++  ad=72p pd=36u as=96p ps=40u
+M1002 X2 CLK vdd vdd CMOSP w=24 l=2
++  ad=0.192n pd=64u as=0.144n ps=60u
+M1003 X2 X1 a_54_8# gnd CMOSN w=24 l=2
++  ad=0.24n pd=68u as=96p ps=32u
+M1004 a_54_8# CLK gnd gnd CMOSN w=24 l=2
++  ad=96p pd=32u as=0.144n ps=60u
+M1005 Qb X2 a_90_8# gnd CMOSN w=24 l=2
++  ad=0.24n pd=68u as=96p ps=32u
+M1006 a_90_8# CLK gnd gnd CMOSN w=24 l=2
++  ad=96p pd=32u as=0.144n ps=60u
+M1007 Qb X2 vdd vdd CMOSP w=24 l=2
++  ad=0.192n pd=64u as=0.144n ps=60u
+M1008 Q Qb gnd gnd CMOSN w=14 l=2
++  ad=0.112n pd=44u as=84p ps=40u
+M1009 a_22_50# D vdd vdd CMOSP w=24 l=2
++  ad=96p pd=32u as=0.192n ps=64u
+M1010 X1 CLK a_22_50# vdd CMOSP w=24 l=2
++  ad=0.192n pd=64u as=96p ps=32u
+
+* Extracted Coupling & Substrate Parasitic Capacitances
+C0 X2 gnd 0.03565f
+C1 X2 vdd 0.22094f
+C2 X1 X2 0.05347f
+C3 Q Qb 0.01082f
+C4 a_54_8# gnd 0
+C5 a_22_50# vdd 0
+C6 X1 a_54_8# 0
+C7 X1 a_22_50# 0
+C8 X2 a_90_8# 0
+C9 CLK gnd 0.03637f
+C10 CLK vdd 0.27687f
+C11 X1 CLK 0.02394f
+C12 X2 Qb 0.08349f
+C13 X1 gnd 0.08365f
+C14 X1 vdd 0.02192f
+C15 a_90_8# gnd 0
+C16 CLK D 0
+C17 Qb gnd 0.02318f
+C18 Qb vdd 0.18948f
+C19 Qb a_90_8# 0
+C20 X2 a_54_8# 0
+C21 D gnd 0.0025f
+C22 D vdd 0.02757f
+C23 X1 D 0.00226f
+C24 X2 CLK 0.07985f
+C25 Q gnd 0.09304f
+C26 Q vdd 0.15967f
+C27 CLK a_22_50# 0
+C29 Q gnd 0.16846f
+C30 X1 gnd 0.33811f
+C31 X2 gnd 0.36003f
+C32 Qb gnd 0.42493f
+C33 D gnd 0.32384f
+C34 CLK gnd 1.8489f
+C35 vdd gnd 9.48689f
+.ends d_ff_cmos
+
+* ---------------------------------------------------------
+* Supply, DUT Instance & Handout Load Inverter
+* ---------------------------------------------------------
+Vdd vdd 0 DC {VDD}
+
+X1 D CLK Q Qb vdd 0 d_ff_cmos
+Xload Q Q_load vdd 0 load_inv
+
+* Clean initial state before first clock edge
+.ic V(Qb)={VDD} V(Q)=0
+
+* ---------------------------------------------------------
+* Input Stimulus
+* t = 10ns (CLK rise 1): D = 0 -> Q stays 0
+* t = 30ns (CLK rise 2): D = 1 -> Q rises 0 -> 1
+* t = 50ns (CLK rise 3): D = 0 -> Q falls 1 -> 0
+* t = 70ns (CLK rise 4): D = 1 -> Q rises 0 -> 1
+* ---------------------------------------------------------
+VCLK CLK 0 PULSE(0 {VDD} 10n 0.1n 0.1n 9.9n 20n)
+VD   D   0 PULSE(0 {VDD} 20n 0.1n 0.1n 20n 40n)
+
+* ---------------------------------------------------------
+* Transient Analysis & Clock-to-Q Delay Measurements
+* ---------------------------------------------------------
+.tran 0.01n 90n
+
+.measure tran t_cq_rise TRIG V(CLK) VAL={0.5*VDD} TD=25n RISE=1 TARG V(Q) VAL={0.5*VDD} TD=25n RISE=1
+.measure tran t_cq_fall TRIG V(CLK) VAL={0.5*VDD} TD=45n RISE=1 TARG V(Q) VAL={0.5*VDD} TD=45n FALL=1
+.measure tran t_cq_avg  PARAM='(t_cq_rise + t_cq_fall)/2'
+
+.control
+run
+set color0=white
+set color1=black
+set curplottitle="RhythmRanjan-2025102057-Q1-5-dff-post"
+plot V(CLK)+4 V(D)+2 V(Q)
+.endc
+
+.end

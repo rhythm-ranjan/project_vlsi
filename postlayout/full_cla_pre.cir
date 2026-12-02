@@ -1,0 +1,284 @@
+* Part-I Q1.6: Full Registered 4-Bit Carry Look-Ahead Adder (Pre-Layout)
+* Architecture: 9 Input TSPC DFFs -> PG (40T) + CLA (76T) + Sum (16T) -> 5 Output TSPC DFFs
+.include TSMC_180nm.txt
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param length={2*LAMBDA}
+.global gnd vdd
+
+VDD vdd gnd DC {SUPPLY}
+
+* =================================================================
+* 1. Standard Output Load Inverter (20L / 10L)
+* =================================================================
+.subckt load_inv IN OUT
+    MP OUT IN vdd vdd CMOSP W={20*LAMBDA} L={length} AD={100*LAMBDA*LAMBDA} PD={50*LAMBDA} AS={100*LAMBDA*LAMBDA} PS={50*LAMBDA}
+    MN OUT IN gnd gnd CMOSN W={10*LAMBDA} L={length} AD={50*LAMBDA*LAMBDA}  PD={30*LAMBDA} AS={50*LAMBDA*LAMBDA}  PS={30*LAMBDA}
+.ends load_inv
+
+* =================================================================
+* 2. 11-Transistor Positive-Edge TSPC D Flip-Flop
+* =================================================================
+.subckt d_ff_tspc D clk Q Qi
+    .param wNd={12*LAMBDA}
+    .param wPs={24*LAMBDA}
+    .param wNs={24*LAMBDA}
+    .param wNo={14*LAMBDA}
+    .param wPo={28*LAMBDA}
+
+    * Stage 1: Input Latch
+    MpD        X1mid D   vdd   vdd CMOSP W={wPs} L={length} AS={5*wPs*LAMBDA} PS={10*LAMBDA+2*wPs} AD={5*wPs*LAMBDA} PD={10*LAMBDA+2*wPs}
+    MpCLK      X1    clk X1mid vdd CMOSP W={wPs} L={length} AS={5*wPs*LAMBDA} PS={10*LAMBDA+2*wPs} AD={5*wPs*LAMBDA} PD={10*LAMBDA+2*wPs}
+    MnD        X1    D   gnd   gnd CMOSN W={wNd} L={length} AS={5*wNd*LAMBDA} PS={10*LAMBDA+2*wNd} AD={5*wNd*LAMBDA} PD={10*LAMBDA+2*wNd}
+
+    * Stage 2: Evaluation / Precharge
+    MpPre      X2    clk vdd   vdd CMOSP W={wPs} L={length} AS={5*wPs*LAMBDA} PS={10*LAMBDA+2*wPs} AD={5*wPs*LAMBDA} PD={10*LAMBDA+2*wPs}
+    MnEval1    X2    X1  X2mid gnd CMOSN W={wNs} L={length} AS={5*wNs*LAMBDA} PS={10*LAMBDA+2*wNs} AD={5*wNs*LAMBDA} PD={10*LAMBDA+2*wNs}
+    MnEval2    X2mid clk gnd   gnd CMOSN W={wNs} L={length} AS={5*wNs*LAMBDA} PS={10*LAMBDA+2*wNs} AD={5*wNs*LAMBDA} PD={10*LAMBDA+2*wNs}
+
+    * Stage 3: Output Latch
+    MpLatch    Qi    X2  vdd   vdd CMOSP W={wPs} L={length} AS={5*wPs*LAMBDA} PS={10*LAMBDA+2*wPs} AD={5*wPs*LAMBDA} PD={10*LAMBDA+2*wPs}
+    MnLatch    Qi    X2  Qimid gnd CMOSN W={wNs} L={length} AS={5*wNs*LAMBDA} PS={10*LAMBDA+2*wNs} AD={5*wNs*LAMBDA} PD={10*LAMBDA+2*wNs}
+    MnLatchCLK Qimid clk gnd   gnd CMOSN W={wNs} L={length} AS={5*wNs*LAMBDA} PS={10*LAMBDA+2*wNs} AD={5*wNs*LAMBDA} PD={10*LAMBDA+2*wNs}
+
+    * Stage 4: Output Buffer
+    MnOut      Q     Qi  gnd   gnd CMOSN W={wNo} L={length} AS={5*wNo*LAMBDA} PS={10*LAMBDA+2*wNo} AD={5*wNo*LAMBDA} PD={10*LAMBDA+2*wNo}
+    MpOut      Q     Qi  vdd   vdd CMOSP W={wPo} L={length} AS={5*wPo*LAMBDA} PS={10*LAMBDA+2*wPo} AD={5*wPo*LAMBDA} PD={10*LAMBDA+2*wPo}
+.ends d_ff_tspc
+
+* =================================================================
+* 3. 4T PTL XOR Cell
+* =================================================================
+.subckt xor_ptl A B Y
+    .param wNi={12*LAMBDA}
+    .param wPi={24*LAMBDA}
+    .param wNp={16*LAMBDA}
+    .param wPp={32*LAMBDA}
+
+    Mp_inv Bbar B vdd  vdd CMOSP W={wPi} L={length} AS={5*wPi*LAMBDA} PS={10*LAMBDA+2*wPi} AD={5*wPi*LAMBDA} PD={10*LAMBDA+2*wPi}
+    Mn_inv Bbar B gnd  gnd CMOSN W={wNi} L={length} AS={5*wNi*LAMBDA} PS={10*LAMBDA+2*wNi} AD={5*wNi*LAMBDA} PD={10*LAMBDA+2*wNi}
+    Mn_pas Y    A Bbar gnd CMOSN W={wNp} L={length} AS={5*wNp*LAMBDA} PS={10*LAMBDA+2*wNp} AD={5*wNp*LAMBDA} PD={10*LAMBDA+2*wNp}
+    Mp_pas Y    A B    vdd CMOSP W={wPp} L={length} AS={5*wPp*LAMBDA} PS={10*LAMBDA+2*wPp} AD={5*wPp*LAMBDA} PD={10*LAMBDA+2*wPp}
+.ends xor_ptl
+
+* =================================================================
+* 4. 4-Bit Propagate / Generate (PG) Generator (40 Transistors)
+* =================================================================
+.subckt pg_slice A B P G
+    .param wNi={12*LAMBDA}
+    .param wPi={24*LAMBDA}
+    .param wNa={24*LAMBDA}
+    .param wPa={24*LAMBDA}
+
+    Xxor A B P xor_ptl
+
+    Mp1  nG   A vdd  vdd CMOSP W={wPa} L={length} AS={5*wPa*LAMBDA} PS={10*LAMBDA+2*wPa} AD={5*wPa*LAMBDA} PD={10*LAMBDA+2*wPa}
+    Mp2  nG   B vdd  vdd CMOSP W={wPa} L={length} AS={5*wPa*LAMBDA} PS={10*LAMBDA+2*wPa} AD={5*wPa*LAMBDA} PD={10*LAMBDA+2*wPa}
+    Mn1  nG   A midG gnd CMOSN W={wNa} L={length} AS={5*wNa*LAMBDA} PS={10*LAMBDA+2*wNa} AD={5*wNa*LAMBDA} PD={10*LAMBDA+2*wNa}
+    Mn2  midG B gnd  gnd CMOSN W={wNa} L={length} AS={5*wNa*LAMBDA} PS={10*LAMBDA+2*wNa} AD={5*wNa*LAMBDA} PD={10*LAMBDA+2*wNa}
+
+    Mpi  G    nG vdd vdd CMOSP W={wPi} L={length} AS={5*wPi*LAMBDA} PS={10*LAMBDA+2*wPi} AD={5*wPi*LAMBDA} PD={10*LAMBDA+2*wPi}
+    Mni  G    nG gnd gnd CMOSN W={wNi} L={length} AS={5*wNi*LAMBDA} PS={10*LAMBDA+2*wNi} AD={5*wNi*LAMBDA} PD={10*LAMBDA+2*wNi}
+.ends pg_slice
+
+.subckt pg_gen A0 A1 A2 A3 B0 B1 B2 B3 P0 P1 P2 P3 G0 G1 G2 G3
+    Xpg0 A0 B0 P0 G0 pg_slice
+    Xpg1 A1 B1 P1 G1 pg_slice
+    Xpg2 A2 B2 P2 G2 pg_slice
+    Xpg3 A3 B3 P3 G3 pg_slice
+.ends pg_gen
+
+* =================================================================
+* 5. 4-Bit Static CMOS CLA Carry Generator (76 Transistors)
+* =================================================================
+.subckt cla_gen_cmos G0 G1 G2 G3 P0 P1 P2 P3 C0 C1 C2 C3 C4
+    * --- Stage 1: C1 = G0 + P0*C0 (8T) ---
+    Mn1_g0 nC1  G0 gnd  gnd CMOSN W={12*LAMBDA} L={length} AS={60*LAMBDA*LAMBDA}  PS={34*LAMBDA}  AD={60*LAMBDA*LAMBDA}  PD={34*LAMBDA}
+    Mn1_p0 nC1  P0 n1_1 gnd CMOSN W={24*LAMBDA} L={length} AS={120*LAMBDA*LAMBDA} PS={58*LAMBDA}  AD={120*LAMBDA*LAMBDA} PD={58*LAMBDA}
+    Mn1_c0 n1_1 C0 gnd  gnd CMOSN W={24*LAMBDA} L={length} AS={120*LAMBDA*LAMBDA} PS={58*LAMBDA}  AD={120*LAMBDA*LAMBDA} PD={58*LAMBDA}
+
+    Mp1_g0 p1_1 G0 vdd  vdd CMOSP W={48*LAMBDA} L={length} AS={240*LAMBDA*LAMBDA} PS={106*LAMBDA} AD={240*LAMBDA*LAMBDA} PD={106*LAMBDA}
+    Mp1_p0 nC1  P0 p1_1 vdd CMOSP W={48*LAMBDA} L={length} AS={240*LAMBDA*LAMBDA} PS={106*LAMBDA} AD={240*LAMBDA*LAMBDA} PD={106*LAMBDA}
+    Mp1_c0 nC1  C0 p1_1 vdd CMOSP W={48*LAMBDA} L={length} AS={240*LAMBDA*LAMBDA} PS={106*LAMBDA} AD={240*LAMBDA*LAMBDA} PD={106*LAMBDA}
+
+    Mp1_i  C1   nC1 vdd vdd CMOSP W={24*LAMBDA} L={length} AS={120*LAMBDA*LAMBDA} PS={58*LAMBDA}  AD={120*LAMBDA*LAMBDA} PD={58*LAMBDA}
+    Mn1_i  C1   nC1 gnd gnd CMOSN W={12*LAMBDA} L={length} AS={60*LAMBDA*LAMBDA}  PS={34*LAMBDA}  AD={60*LAMBDA*LAMBDA}  PD={34*LAMBDA}
+
+    * --- Stage 2: C2 = G1 + P1*G0 + P1*P0*C0 (14T) ---
+    Mn2_g1  nC2  G1 gnd  gnd CMOSN W={12*LAMBDA} L={length} AS={60*LAMBDA*LAMBDA}  PS={34*LAMBDA}  AD={60*LAMBDA*LAMBDA}  PD={34*LAMBDA}
+    Mn2_p1a nC2  P1 n2_1 gnd CMOSN W={24*LAMBDA} L={length} AS={120*LAMBDA*LAMBDA} PS={58*LAMBDA}  AD={120*LAMBDA*LAMBDA} PD={58*LAMBDA}
+    Mn2_g0  n2_1 G0 gnd  gnd CMOSN W={24*LAMBDA} L={length} AS={120*LAMBDA*LAMBDA} PS={58*LAMBDA}  AD={120*LAMBDA*LAMBDA} PD={58*LAMBDA}
+    Mn2_p1b nC2  P1 n2_2 gnd CMOSN W={36*LAMBDA} L={length} AS={180*LAMBDA*LAMBDA} PS={82*LAMBDA}  AD={180*LAMBDA*LAMBDA} PD={82*LAMBDA}
+    Mn2_p0  n2_2 P0 n2_3 gnd CMOSN W={36*LAMBDA} L={length} AS={180*LAMBDA*LAMBDA} PS={82*LAMBDA}  AD={180*LAMBDA*LAMBDA} PD={82*LAMBDA}
+    Mn2_c0  n2_3 C0 gnd  gnd CMOSN W={36*LAMBDA} L={length} AS={180*LAMBDA*LAMBDA} PS={82*LAMBDA}  AD={180*LAMBDA*LAMBDA} PD={82*LAMBDA}
+
+    Mp2_g1  p2_1 G1 vdd  vdd CMOSP W={72*LAMBDA} L={length} AS={360*LAMBDA*LAMBDA} PS={154*LAMBDA} AD={360*LAMBDA*LAMBDA} PD={154*LAMBDA}
+    Mp2_p1a p2_2 P1 p2_1 vdd CMOSP W={72*LAMBDA} L={length} AS={360*LAMBDA*LAMBDA} PS={154*LAMBDA} AD={360*LAMBDA*LAMBDA} PD={154*LAMBDA}
+    Mp2_g0  p2_2 G0 p2_1 vdd CMOSP W={72*LAMBDA} L={length} AS={360*LAMBDA*LAMBDA} PS={154*LAMBDA} AD={360*LAMBDA*LAMBDA} PD={154*LAMBDA}
+    Mp2_p1b nC2  P1 p2_2 vdd CMOSP W={72*LAMBDA} L={length} AS={360*LAMBDA*LAMBDA} PS={154*LAMBDA} AD={360*LAMBDA*LAMBDA} PD={154*LAMBDA}
+    Mp2_p0  nC2  P0 p2_2 vdd CMOSP W={72*LAMBDA} L={length} AS={360*LAMBDA*LAMBDA} PS={154*LAMBDA} AD={360*LAMBDA*LAMBDA} PD={154*LAMBDA}
+    Mp2_c0  nC2  C0 p2_2 vdd CMOSP W={72*LAMBDA} L={length} AS={360*LAMBDA*LAMBDA} PS={154*LAMBDA} AD={360*LAMBDA*LAMBDA} PD={154*LAMBDA}
+
+    Mp2_i   C2   nC2 vdd vdd CMOSP W={28*LAMBDA} L={length} AS={140*LAMBDA*LAMBDA} PS={66*LAMBDA}  AD={140*LAMBDA*LAMBDA} PD={66*LAMBDA}
+    Mn2_i   C2   nC2 gnd gnd CMOSN W={14*LAMBDA} L={length} AS={70*LAMBDA*LAMBDA}  PS={38*LAMBDA}  AD={70*LAMBDA*LAMBDA}  PD={38*LAMBDA}
+
+    * --- Stage 3: C3 = G2 + P2*G1 + P2*P1*G0 + P2*P1*P0*C0 (22T) ---
+    Mn3_g2  nC3  G2 gnd  gnd CMOSN W={12*LAMBDA} L={length} AS={60*LAMBDA*LAMBDA}  PS={34*LAMBDA}  AD={60*LAMBDA*LAMBDA}  PD={34*LAMBDA}
+    Mn3_p2a nC3  P2 n3_1 gnd CMOSN W={24*LAMBDA} L={length} AS={120*LAMBDA*LAMBDA} PS={58*LAMBDA}  AD={120*LAMBDA*LAMBDA} PD={58*LAMBDA}
+    Mn3_g1  n3_1 G1 gnd  gnd CMOSN W={24*LAMBDA} L={length} AS={120*LAMBDA*LAMBDA} PS={58*LAMBDA}  AD={120*LAMBDA*LAMBDA} PD={58*LAMBDA}
+    Mn3_p2b nC3  P2 n3_2 gnd CMOSN W={36*LAMBDA} L={length} AS={180*LAMBDA*LAMBDA} PS={82*LAMBDA}  AD={180*LAMBDA*LAMBDA} PD={82*LAMBDA}
+    Mn3_p1a n3_2 P1 n3_3 gnd CMOSN W={36*LAMBDA} L={length} AS={180*LAMBDA*LAMBDA} PS={82*LAMBDA}  AD={180*LAMBDA*LAMBDA} PD={82*LAMBDA}
+    Mn3_g0  n3_3 G0 gnd  gnd CMOSN W={36*LAMBDA} L={length} AS={180*LAMBDA*LAMBDA} PS={82*LAMBDA}  AD={180*LAMBDA*LAMBDA} PD={82*LAMBDA}
+    Mn3_p2c nC3  P2 n3_4 gnd CMOSN W={48*LAMBDA} L={length} AS={240*LAMBDA*LAMBDA} PS={106*LAMBDA} AD={240*LAMBDA*LAMBDA} PD={106*LAMBDA}
+    Mn3_p1b n3_4 P1 n3_5 gnd CMOSN W={48*LAMBDA} L={length} AS={240*LAMBDA*LAMBDA} PS={106*LAMBDA} AD={240*LAMBDA*LAMBDA} PD={106*LAMBDA}
+    Mn3_p0  n3_5 P0 n3_6 gnd CMOSN W={48*LAMBDA} L={length} AS={240*LAMBDA*LAMBDA} PS={106*LAMBDA} AD={240*LAMBDA*LAMBDA} PD={106*LAMBDA}
+    Mn3_c0  n3_6 C0 gnd  gnd CMOSN W={48*LAMBDA} L={length} AS={240*LAMBDA*LAMBDA} PS={106*LAMBDA} AD={240*LAMBDA*LAMBDA} PD={106*LAMBDA}
+
+    Mp3_g2  p3_1 G2 vdd  vdd CMOSP W={96*LAMBDA} L={length} AS={480*LAMBDA*LAMBDA} PS={202*LAMBDA} AD={480*LAMBDA*LAMBDA} PD={202*LAMBDA}
+    Mp3_p2a p3_2 P2 p3_1 vdd CMOSP W={96*LAMBDA} L={length} AS={480*LAMBDA*LAMBDA} PS={202*LAMBDA} AD={480*LAMBDA*LAMBDA} PD={202*LAMBDA}
+    Mp3_g1  p3_2 G1 p3_1 vdd CMOSP W={96*LAMBDA} L={length} AS={480*LAMBDA*LAMBDA} PS={202*LAMBDA} AD={480*LAMBDA*LAMBDA} PD={202*LAMBDA}
+    Mp3_p2b p3_3 P2 p3_2 vdd CMOSP W={96*LAMBDA} L={length} AS={480*LAMBDA*LAMBDA} PS={202*LAMBDA} AD={480*LAMBDA*LAMBDA} PD={202*LAMBDA}
+    Mp3_p1a p3_3 P1 p3_2 vdd CMOSP W={96*LAMBDA} L={length} AS={480*LAMBDA*LAMBDA} PS={202*LAMBDA} AD={480*LAMBDA*LAMBDA} PD={202*LAMBDA}
+    Mp3_g0  p3_3 G0 p3_2 vdd CMOSP W={96*LAMBDA} L={length} AS={480*LAMBDA*LAMBDA} PS={202*LAMBDA} AD={480*LAMBDA*LAMBDA} PD={202*LAMBDA}
+    Mp3_p2c nC3  P2 p3_3 vdd CMOSP W={96*LAMBDA} L={length} AS={480*LAMBDA*LAMBDA} PS={202*LAMBDA} AD={480*LAMBDA*LAMBDA} PD={202*LAMBDA}
+    Mp3_p1b nC3  P1 p3_3 vdd CMOSP W={96*LAMBDA} L={length} AS={480*LAMBDA*LAMBDA} PS={202*LAMBDA} AD={480*LAMBDA*LAMBDA} PD={202*LAMBDA}
+    Mp3_p0  nC3  P0 p3_3 vdd CMOSP W={96*LAMBDA} L={length} AS={480*LAMBDA*LAMBDA} PS={202*LAMBDA} AD={480*LAMBDA*LAMBDA} PD={202*LAMBDA}
+    Mp3_c0  nC3  C0 p3_3 vdd CMOSP W={96*LAMBDA} L={length} AS={480*LAMBDA*LAMBDA} PS={202*LAMBDA} AD={480*LAMBDA*LAMBDA} PD={202*LAMBDA}
+
+    Mp3_i   C3   nC3 vdd vdd CMOSP W={32*LAMBDA} L={length} AS={160*LAMBDA*LAMBDA} PS={74*LAMBDA}  AD={160*LAMBDA*LAMBDA} PD={74*LAMBDA}
+    Mn3_i   C3   nC3 gnd gnd CMOSN W={16*LAMBDA} L={length} AS={80*LAMBDA*LAMBDA}  PS={42*LAMBDA}  AD={80*LAMBDA*LAMBDA}  PD={42*LAMBDA}
+
+    * --- Stage 4: C4 = G3 + P3*G2 + P3*P2*G1 + P3*P2*P1*G0 + P3*P2*P1*P0*C0 (32T) ---
+    Mn4_g3  nC4  G3 gnd  gnd CMOSN W={12*LAMBDA} L={length} AS={60*LAMBDA*LAMBDA}  PS={34*LAMBDA}  AD={60*LAMBDA*LAMBDA}  PD={34*LAMBDA}
+    Mn4_p3a nC4  P3 n4_1 gnd CMOSN W={24*LAMBDA} L={length} AS={120*LAMBDA*LAMBDA} PS={58*LAMBDA}  AD={120*LAMBDA*LAMBDA} PD={58*LAMBDA}
+    Mn4_g2  n4_1 G2 gnd  gnd CMOSN W={24*LAMBDA} L={length} AS={120*LAMBDA*LAMBDA} PS={58*LAMBDA}  AD={120*LAMBDA*LAMBDA} PD={58*LAMBDA}
+    Mn4_p3b nC4  P3 n4_2 gnd CMOSN W={36*LAMBDA} L={length} AS={180*LAMBDA*LAMBDA} PS={82*LAMBDA}  AD={180*LAMBDA*LAMBDA} PD={82*LAMBDA}
+    Mn4_p2a n4_2 P2 n4_3 gnd CMOSN W={36*LAMBDA} L={length} AS={180*LAMBDA*LAMBDA} PS={82*LAMBDA}  AD={180*LAMBDA*LAMBDA} PD={82*LAMBDA}
+    Mn4_g1  n4_3 G1 gnd  gnd CMOSN W={36*LAMBDA} L={length} AS={180*LAMBDA*LAMBDA} PS={82*LAMBDA}  AD={180*LAMBDA*LAMBDA} PD={82*LAMBDA}
+    Mn4_p3c nC4  P3 n4_4 gnd CMOSN W={48*LAMBDA} L={length} AS={240*LAMBDA*LAMBDA} PS={106*LAMBDA} AD={240*LAMBDA*LAMBDA} PD={106*LAMBDA}
+    Mn4_p2b n4_4 P2 n4_5 gnd CMOSN W={48*LAMBDA} L={length} AS={240*LAMBDA*LAMBDA} PS={106*LAMBDA} AD={240*LAMBDA*LAMBDA} PD={106*LAMBDA}
+    Mn4_p1a n4_5 P1 n4_6 gnd CMOSN W={48*LAMBDA} L={length} AS={240*LAMBDA*LAMBDA} PS={106*LAMBDA} AD={240*LAMBDA*LAMBDA} PD={106*LAMBDA}
+    Mn4_g0  n4_6 G0 gnd  gnd CMOSN W={48*LAMBDA} L={length} AS={240*LAMBDA*LAMBDA} PS={106*LAMBDA} AD={240*LAMBDA*LAMBDA} PD={106*LAMBDA}
+    Mn4_p3d nC4  P3 n4_7 gnd CMOSN W={60*LAMBDA} L={length} AS={300*LAMBDA*LAMBDA} PS={130*LAMBDA} AD={300*LAMBDA*LAMBDA} PD={130*LAMBDA}
+    Mn4_p2c n4_7 P2 n4_8 gnd CMOSN W={60*LAMBDA} L={length} AS={300*LAMBDA*LAMBDA} PS={130*LAMBDA} AD={300*LAMBDA*LAMBDA} PD={130*LAMBDA}
+    Mn4_p1b n4_8 P1 n4_9 gnd CMOSN W={60*LAMBDA} L={length} AS={300*LAMBDA*LAMBDA} PS={130*LAMBDA} AD={300*LAMBDA*LAMBDA} PD={130*LAMBDA}
+    Mn4_p0  n4_9 P0 n4_a gnd CMOSN W={60*LAMBDA} L={length} AS={300*LAMBDA*LAMBDA} PS={130*LAMBDA} AD={300*LAMBDA*LAMBDA} PD={130*LAMBDA}
+    Mn4_c0  n4_a C0 gnd  gnd CMOSN W={60*LAMBDA} L={length} AS={300*LAMBDA*LAMBDA} PS={130*LAMBDA} AD={300*LAMBDA*LAMBDA} PD={130*LAMBDA}
+
+    Mp4_g3  p4_1 G3 vdd  vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_p3a p4_2 P3 p4_1 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_g2  p4_2 G2 p4_1 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_p3b p4_3 P3 p4_2 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_p2a p4_3 P2 p4_2 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_g1  p4_3 G1 p4_2 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_p3c p4_4 P3 p4_3 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_p2b p4_4 P2 p4_3 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_p1a p4_4 P1 p4_3 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_g0  p4_4 G0 p4_3 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_p3d nC4  P3 p4_4 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_p2c nC4  P2 p4_4 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_p1b nC4  P1 p4_4 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_p0  nC4  P0 p4_4 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+    Mp4_c0  nC4  C0 p4_4 vdd CMOSP W={120*LAMBDA} L={length} AS={600*LAMBDA*LAMBDA} PS={250*LAMBDA} AD={600*LAMBDA*LAMBDA} PD={250*LAMBDA}
+
+    Mp4_i   C4   nC4 vdd vdd CMOSP W={40*LAMBDA} L={length} AS={200*LAMBDA*LAMBDA} PS={90*LAMBDA}  AD={200*LAMBDA*LAMBDA} PD={90*LAMBDA}
+    Mn4_i   C4   nC4 gnd gnd CMOSN W={20*LAMBDA} L={length} AS={100*LAMBDA*LAMBDA} PS={50*LAMBDA}  AD={100*LAMBDA*LAMBDA} PD={50*LAMBDA}
+.ends cla_gen_cmos
+
+* =================================================================
+* 6. 4-Bit PTL Sum Generator (16 Transistors)
+* =================================================================
+.subckt sum_gen P0 P1 P2 P3 C0 C1 C2 C3 S0 S1 S2 S3
+    Xsum0 P0 C0 S0 xor_ptl
+    Xsum1 P1 C1 S1 xor_ptl
+    Xsum2 P2 C2 S2 xor_ptl
+    Xsum3 P3 C3 S3 xor_ptl
+.ends sum_gen
+
+* =================================================================
+* 7. Top-Level Registered 4-Bit CLA Integration (Figure 1(i))
+* =================================================================
+* Input Registers (9 x 11T TSPC DFF)
+XFF_A0 A0 clk A0_reg A0_reg_b d_ff_tspc
+XFF_A1 A1 clk A1_reg A1_reg_b d_ff_tspc
+XFF_A2 A2 clk A2_reg A2_reg_b d_ff_tspc
+XFF_A3 A3 clk A3_reg A3_reg_b d_ff_tspc
+
+XFF_B0 B0 clk B0_reg B0_reg_b d_ff_tspc
+XFF_B1 B1 clk B1_reg B1_reg_b d_ff_tspc
+XFF_B2 B2 clk B2_reg B2_reg_b d_ff_tspc
+XFF_B3 B3 clk B3_reg B3_reg_b d_ff_tspc
+
+XFF_C0 C0 clk C0_reg C0_reg_b d_ff_tspc
+
+* Combinational 4-Bit CLA Core (132T)
+XPG  A0_reg A1_reg A2_reg A3_reg B0_reg B1_reg B2_reg B3_reg P0 P1 P2 P3 G0 G1 G2 G3 pg_gen
+XCLA G0 G1 G2 G3 P0 P1 P2 P3 C0_reg C1 C2 C3 C4_comb cla_gen_cmos
+XSUM P0 P1 P2 P3 C0_reg C1 C2 C3 S0_comb S1_comb S2_comb S3_comb sum_gen
+
+* Output Registers (5 x 11T TSPC DFF) + Standard 20L/10L Load Inverters
+XFF_S0 S0_comb clk S0_reg S0_reg_b d_ff_tspc
+XFF_S1 S1_comb clk S1_reg S1_reg_b d_ff_tspc
+XFF_S2 S2_comb clk S2_reg S2_reg_b d_ff_tspc
+XFF_S3 S3_comb clk S3_reg S3_reg_b d_ff_tspc
+XFF_C4 C4_comb clk C4_reg C4_reg_b d_ff_tspc
+
+XLD_S0 S0_reg S0_ld load_inv
+XLD_S1 S1_reg S1_ld load_inv
+XLD_S2 S2_reg S2_ld load_inv
+XLD_S3 S3_reg S3_ld load_inv
+XLD_C4 C4_reg C4_ld load_inv
+
+* =================================================================
+* 8. Verification Stimulus (50 MHz Clock, T = 20ns)
+*    CLK rising edges at: 10ns, 30ns, 50ns, 70ns, 90ns, 110ns, 130ns
+*    - t=10ns : Latch A=0000, B=0000, C0=0 -> Sum=0000, C4=0
+*    - t=30ns : Latch A=0101, B=0010, C0=0 -> Sum=0111, C4=0 (5+2=7)
+*    - t=50ns : Latch A=1111, B=0000, C0=0 -> Sum=1111, C4=0 (All-Propagate Setup)
+*    - t=70ns : Latch A=1111, B=0000, C0:0->1 -> Sum:1111->0000, C4:0->1 (CRITICAL PATH)
+*    - t=90ns : Latch A=1010, B=0111, C0=0 -> Sum=0001, C4=1 (10+7=17)
+*    - t=110ns: Latch A=1111, B=1111, C0=1 -> Sum=1111, C4=1 (15+15+1=31)
+* =================================================================
+VCLK clk 0 PULSE(0 1.8 10n 0.1n 0.1n 9.9n 20n)
+
+VA0 A0 0 PWL(0n 0 19.9n 0 20n 1.8 39.9n 1.8 40n 1.8 79.9n 1.8 80n 0   99.9n 0   100n 1.8)
+VA1 A1 0 PWL(0n 0 19.9n 0 20n 0   39.9n 0   40n 1.8 79.9n 1.8 80n 1.8 99.9n 1.8 100n 1.8)
+VA2 A2 0 PWL(0n 0 19.9n 0 20n 1.8 39.9n 1.8 40n 1.8 79.9n 1.8 80n 0   99.9n 0   100n 1.8)
+VA3 A3 0 PWL(0n 0 19.9n 0 20n 0   39.9n 0   40n 1.8 79.9n 1.8 80n 1.8 99.9n 1.8 100n 1.8)
+
+VB0 B0 0 PWL(0n 0 19.9n 0 20n 0   39.9n 0   40n 0   79.9n 0   80n 1.8 99.9n 1.8 100n 1.8)
+VB1 B1 0 PWL(0n 0 19.9n 0 20n 1.8 39.9n 1.8 40n 0   79.9n 0   80n 1.8 99.9n 1.8 100n 1.8)
+VB2 B2 0 PWL(0n 0 19.9n 0 20n 0   39.9n 0   40n 0   79.9n 0   80n 1.8 99.9n 1.8 100n 1.8)
+VB3 B3 0 PWL(0n 0 19.9n 0 20n 0   39.9n 0   40n 0   79.9n 0   80n 0   99.9n 0   100n 1.8)
+
+VC0 C0 0 PWL(0n 0 59.9n 0 60n 1.8 79.9n 1.8 80n 0   99.9n 0   100n 1.8)
+
+* =================================================================
+* 9. Transient Analysis & Worst-Case Delay Measurements (at t = 70ns)
+* =================================================================
+.tran 0.01n 140n
+
+* Combinational Adder Critical Path Delays (C0_reg rising -> S0..S3 falling, C4 rising)
+.measure tran tpd_c0_s0 TRIG v(C0_reg) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(S0_comb) VAL={0.5*SUPPLY} TD=68n FALL=1
+.measure tran tpd_c0_s1 TRIG v(C0_reg) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(S1_comb) VAL={0.5*SUPPLY} TD=68n FALL=1
+.measure tran tpd_c0_s2 TRIG v(C0_reg) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(S2_comb) VAL={0.5*SUPPLY} TD=68n FALL=1
+.measure tran tpd_c0_s3 TRIG v(C0_reg) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(S3_comb) VAL={0.5*SUPPLY} TD=68n FALL=1
+.measure tran tpd_c0_c4 TRIG v(C0_reg) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(C4_comb) VAL={0.5*SUPPLY} TD=68n RISE=1
+
+* Total Clock-to-Combinational-Output Delay (CLK rising at 70ns -> slowest output)
+.measure tran tclk_to_s3 TRIG v(clk) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(S3_comb) VAL={0.5*SUPPLY} TD=68n FALL=1
+.measure tran tclk_to_c4 TRIG v(clk) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(C4_comb) VAL={0.5*SUPPLY} TD=68n RISE=1
+
+.control
+    set color0=white
+    set color1=black
+    run
+
+    set curplottitle = "RhythmRanjan-2025102057-Q1-6-full-cla-outputs-pre"
+    plot v(clk)+10 v(C4_reg)+8 v(S3_reg)+6 v(S2_reg)+4 v(S1_reg)+2 v(S0_reg)
+
+    set curplottitle = "RhythmRanjan-2025102057-Q1-6-full-cla-critpath-pre"
+    plot v(clk)+12 v(C0_reg)+10 v(C4_comb)+8 v(S3_comb)+6 v(S2_comb)+4 v(S1_comb)+2 v(S0_comb) xlimit 69.5n 73.5n
+.endc
+.end

@@ -1,0 +1,107 @@
+.include TSMC_180nm.txt
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N_inv={12*LAMBDA}
+.param width_P_inv={24*LAMBDA}
+.param width_N_pass={16*LAMBDA}
+.param width_P_pass={32*LAMBDA}
+.param width_N_nand={24*LAMBDA}
+.param width_P_nand={24*LAMBDA}
+.param length={2*LAMBDA}
+.global gnd vdd
+
+VDD vdd gnd DC {SUPPLY}
+
+VA0 A0 0 PULSE(0 {SUPPLY} 20n 0.1n 0.1n 19.9n 40n)
+VB0 B0 0 PULSE(0 {SUPPLY} 10n 0.1n 0.1n  9.9n 20n)
+
+VA1 A1 0 PULSE(0 {SUPPLY} 22n 0.1n 0.1n 19.9n 40n)
+VB1 B1 0 PULSE(0 {SUPPLY} 12n 0.1n 0.1n  9.9n 20n)
+
+VA2 A2 0 PULSE(0 {SUPPLY} 24n 0.1n 0.1n 19.9n 40n)
+VB2 B2 0 PULSE(0 {SUPPLY} 14n 0.1n 0.1n  9.9n 20n)
+
+VA3 A3 0 PULSE(0 {SUPPLY} 26n 0.1n 0.1n 19.9n 40n)
+VB3 B3 0 PULSE(0 {SUPPLY} 16n 0.1n 0.1n  9.9n 20n)
+
+.subckt inv_cmos in out
+    Mn out in gnd gnd CMOSN W={width_N_inv} L={length}
+    + AS={5*width_N_inv*LAMBDA} PS={10*LAMBDA+2*width_N_inv}
+    + AD={5*width_N_inv*LAMBDA} PD={10*LAMBDA+2*width_N_inv}
+    Mp out in vdd vdd CMOSP W={width_P_inv} L={length}
+    + AS={5*width_P_inv*LAMBDA} PS={10*LAMBDA+2*width_P_inv}
+    + AD={5*width_P_inv*LAMBDA} PD={10*LAMBDA+2*width_P_inv}
+.ends
+
+.subckt nand_cmos A B Y
+    MnA Y A x gnd CMOSN W={width_N_nand} L={length}
+    + AS={5*width_N_nand*LAMBDA} PS={10*LAMBDA+2*width_N_nand}
+    + AD={5*width_N_nand*LAMBDA} PD={10*LAMBDA+2*width_N_nand}
+    MnB x B gnd gnd CMOSN W={width_N_nand} L={length}
+    + AS={5*width_N_nand*LAMBDA} PS={10*LAMBDA+2*width_N_nand}
+    + AD={5*width_N_nand*LAMBDA} PD={10*LAMBDA+2*width_N_nand}
+    MpA Y A vdd vdd CMOSP W={width_P_nand} L={length}
+    + AS={5*width_P_nand*LAMBDA} PS={10*LAMBDA+2*width_P_nand}
+    + AD={5*width_P_nand*LAMBDA} PD={10*LAMBDA+2*width_P_nand}
+    MpB Y B vdd vdd CMOSP W={width_P_nand} L={length}
+    + AS={5*width_P_nand*LAMBDA} PS={10*LAMBDA+2*width_P_nand}
+    + AD={5*width_P_nand*LAMBDA} PD={10*LAMBDA+2*width_P_nand}
+.ends
+
+.subckt xor_ptl A B Y
+    XinvB B Bb inv_cmos
+    Mn_pass Y A Bb gnd CMOSN W={width_N_pass} L={length}
+    + AS={5*width_N_pass*LAMBDA} PS={10*LAMBDA+2*width_N_pass}
+    + AD={5*width_N_pass*LAMBDA} PD={10*LAMBDA+2*width_N_pass}
+    Mp_pass Y A B vdd CMOSP W={width_P_pass} L={length}
+    + AS={5*width_P_pass*LAMBDA} PS={10*LAMBDA+2*width_P_pass}
+    + AD={5*width_P_pass*LAMBDA} PD={10*LAMBDA+2*width_P_pass}
+.ends
+
+.subckt pg_gen_ptl A3 A2 A1 A0 B3 B2 B1 B0 P3 P2 P1 P0 G3 G2 G1 G0
+    Xxor3 A3 B3 P3 xor_ptl
+    Xxor2 A2 B2 P2 xor_ptl
+    Xxor1 A1 B1 P1 xor_ptl
+    Xxor0 A0 B0 P0 xor_ptl
+
+    Xnand3 A3 B3 nG3 nand_cmos
+    Xnand2 A2 B2 nG2 nand_cmos
+    Xnand1 A1 B1 nG1 nand_cmos
+    Xnand0 A0 B0 nG0 nand_cmos
+
+    XinvG3 nG3 G3 inv_cmos
+    XinvG2 nG2 G2 inv_cmos
+    XinvG1 nG1 G1 inv_cmos
+    XinvG0 nG0 G0 inv_cmos
+.ends
+
+X1 A3 A2 A1 A0 B3 B2 B1 B0 P3 P2 P1 P0 G3 G2 G1 G0 pg_gen_ptl
+
+CLP0 P0 0 10f
+CLP1 P1 0 10f
+CLP2 P2 0 10f
+CLP3 P3 0 10f
+CLG0 G0 0 10f
+CLG1 G1 0 10f
+CLG2 G2 0 10f
+CLG3 G3 0 10f
+
+.tran 0.02n 50n
+
+.measure tran t_rise_p0  TRIG v(B0) VAL={0.5*SUPPLY} TD=8n  RISE=1 TARG v(P0) VAL={0.5*SUPPLY} TD=8n  RISE=1
+.measure tran t_fall_p0  TRIG v(B0) VAL={0.5*SUPPLY} TD=28n RISE=1 TARG v(P0) VAL={0.5*SUPPLY} TD=28n FALL=1
+.measure tran t_delay_p0 PARAM='(t_rise_p0 + t_fall_p0)/2'
+
+.measure tran t_rise_g0  TRIG v(B0) VAL={0.5*SUPPLY} TD=28n RISE=1 TARG v(G0) VAL={0.5*SUPPLY} TD=28n RISE=1
+.measure tran t_fall_g0  TRIG v(B0) VAL={0.5*SUPPLY} TD=38n FALL=1 TARG v(G0) VAL={0.5*SUPPLY} TD=38n FALL=1
+.measure tran t_delay_g0 PARAM='(t_rise_g0 + t_fall_g0)/2'
+
+.control
+    set color0=white
+    set color1=black
+    run
+    set curplottitle = "RhythmRanjan-2025102057-Q1-3-pg_gen"
+    plot v(P3)+6 v(P2)+4 v(P1)+2 v(P0)
+.endc
+.end

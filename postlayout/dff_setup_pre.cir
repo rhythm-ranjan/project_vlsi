@@ -1,0 +1,76 @@
+* Part-I Q1.4: Pre-Layout Setup Time Sweep for 11T TSPC DFF
+.include TSMC_180nm.txt
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N_data={12*LAMBDA}
+.param width_P_stage={24*LAMBDA}
+.param width_N_stage={24*LAMBDA}
+.param width_N_out={14*LAMBDA}
+.param width_P_out={28*LAMBDA}
+.param length={2*LAMBDA}
+.global gnd vdd
+
+VDD  vdd gnd DC {SUPPLY}
+VCLK clk 0   PULSE(0 1.8 10n 0.1n 0.1n 9.9n 20n)
+VD   D   0   PULSE(0 1.8 29.60n 0.1n 0.1n 10n 50n)
+
+.subckt load_inv IN OUT
+    MP OUT IN vdd vdd CMOSP W={20*LAMBDA} L={length} AD={100*LAMBDA*LAMBDA} PD={50*LAMBDA} AS={100*LAMBDA*LAMBDA} PS={50*LAMBDA}
+    MN OUT IN gnd gnd CMOSN W={10*LAMBDA} L={length} AD={50*LAMBDA*LAMBDA}  PD={30*LAMBDA} AS={50*LAMBDA*LAMBDA}  PS={30*LAMBDA}
+.ends
+
+.subckt d_ff_tspc D clk Q Qi
+    MpD        X1mid D   vdd   vdd CMOSP W={width_P_stage} L={length} AS={5*width_P_stage*LAMBDA} PS={10*LAMBDA+2*width_P_stage} AD={5*width_P_stage*LAMBDA} PD={10*LAMBDA+2*width_P_stage}
+    MpCLK      X1    clk X1mid vdd CMOSP W={width_P_stage} L={length} AS={5*width_P_stage*LAMBDA} PS={10*LAMBDA+2*width_P_stage} AD={5*width_P_stage*LAMBDA} PD={10*LAMBDA+2*width_P_stage}
+    MnD        X1    D   gnd   gnd CMOSN W={width_N_data}  L={length} AS={5*width_N_data*LAMBDA}  PS={10*LAMBDA+2*width_N_data}  AD={5*width_N_data*LAMBDA}  PD={10*LAMBDA+2*width_N_data}
+
+    MpPre      X2    clk vdd   vdd CMOSP W={width_P_stage} L={length} AS={5*width_P_stage*LAMBDA} PS={10*LAMBDA+2*width_P_stage} AD={5*width_P_stage*LAMBDA} PD={10*LAMBDA+2*width_P_stage}
+    MnEval1    X2    X1  X2mid gnd CMOSN W={width_N_stage} L={length} AS={5*width_N_stage*LAMBDA} PS={10*LAMBDA+2*width_N_stage} AD={5*width_N_stage*LAMBDA} PD={10*LAMBDA+2*width_N_stage}
+    MnEval2    X2mid clk gnd   gnd CMOSN W={width_N_stage} L={length} AS={5*width_N_stage*LAMBDA} PS={10*LAMBDA+2*width_N_stage} AD={5*width_N_stage*LAMBDA} PD={10*LAMBDA+2*width_N_stage}
+
+    MpLatch    Qi    X2  vdd   vdd CMOSP W={width_P_stage} L={length} AS={5*width_P_stage*LAMBDA} PS={10*LAMBDA+2*width_P_stage} AD={5*width_P_stage*LAMBDA} PD={10*LAMBDA+2*width_P_stage}
+    MnLatch    Qi    X2  Qimid gnd CMOSN W={width_N_stage} L={length} AS={5*width_N_stage*LAMBDA} PS={10*LAMBDA+2*width_N_stage} AD={5*width_N_stage*LAMBDA} PD={10*LAMBDA+2*width_N_stage}
+    MnLatchCLK Qimid clk gnd   gnd CMOSN W={width_N_stage} L={length} AS={5*width_N_stage*LAMBDA} PS={10*LAMBDA+2*width_N_stage} AD={5*width_N_stage*LAMBDA} PD={10*LAMBDA+2*width_N_stage}
+
+    MnOut      Q     Qi  gnd   gnd CMOSN W={width_N_out}   L={length} AS={5*width_N_out*LAMBDA}   PS={10*LAMBDA+2*width_N_out}   AD={5*width_N_out*LAMBDA}   PD={10*LAMBDA+2*width_N_out}
+    MpOut      Q     Qi  vdd   vdd CMOSP W={width_P_out}   L={length} AS={5*width_P_out*LAMBDA}   PS={10*LAMBDA+2*width_P_out}   AD={5*width_P_out*LAMBDA}   PD={10*LAMBDA+2*width_P_out}
+.ends
+
+Xdff  D clk Q Qi d_ff_tspc
+Xload Q Q_load load_inv
+
+.ic V(Qi)=1.8 V(Q)=0
+
+.control
+    set color0=white
+    set color1=black
+
+    echo "============================================================"
+    echo " PRE-LAYOUT SETUP SWEEP 1: D: 0 -> 1 (Q rises, nom=75.29ps)"
+    echo "============================================================"
+    foreach td 29.60n 29.80n 29.85n 29.88n 29.91n 29.94n 29.97n 30.00n
+        alter @vd[pulse] = [ 0 1.8 $td 0.1n 0.1n 10n 50n ]
+        tran 0.005n 34n
+        echo "--- Setup LH | td = $td ---"
+        meas tran t_setup_in TRIG v(D) VAL=0.9 TD=25n RISE=1 TARG v(clk) VAL=0.9 TD=25n RISE=1
+        meas tran t_cq_rise  TRIG v(clk) VAL=0.9 TD=25n RISE=1 TARG v(Q) VAL=0.9 TD=25n RISE=1
+        meas tran vq_final   FIND v(Q) AT=33.5n
+    end
+
+    echo "============================================================"
+    echo " PRE-LAYOUT SETUP SWEEP 2: D: 1 -> 0 (Q falls, nom=133.52ps)"
+    echo "============================================================"
+    foreach td 29.50n 29.70n 29.80n 29.84n 29.88n 29.92n 29.96n 30.00n
+        alter @vd[pulse] = [ 1.8 0 $td 0.1n 0.1n 10n 50n ]
+        tran 0.005n 34n
+        echo "--- Setup HL | td = $td ---"
+        meas tran t_setup_in TRIG v(D) VAL=0.9 TD=25n FALL=1 TARG v(clk) VAL=0.9 TD=25n RISE=1
+        meas tran t_cq_fall  TRIG v(clk) VAL=0.9 TD=25n RISE=1 TARG v(Q) VAL=0.9 TD=25n FALL=1
+        meas tran vq_final   FIND v(Q) AT=33.5n
+    end
+
+    set curplottitle = "RhythmRanjan-2025102057-Q1-4-dff-setup-pre"
+    plot tran9.v(clk)+2 tran9.v(q) tran11.v(q) tran13.v(q) tran15.v(q) tran16.v(q) xlimit 29.7n 30.8n
+.endc
+.end

@@ -1,0 +1,74 @@
+* Post-Layout Simulation of 5-Input CMOS NAND Gate (Part-I Q5)
+.include TSMC_180nm.txt
+.option scale=90n
+.param SUPPLY=1.8
+.global gnd vdd
+
+VDD   vdd      0   DC {SUPPLY}
+Vwell w_n6_n6# vdd DC 0
+
+VA A 0 PULSE(0 {SUPPLY} 40n 0.1n 0.1n 45n 90n)
+VB B 0 PULSE(0 {SUPPLY} 20n 0.1n 0.1n 20n 40n)
+VC C 0 PULSE(0 {SUPPLY} 10n 0.1n 0.1n 10n 20n)
+VD D 0 PULSE(0 {SUPPLY}  5n 0.1n 0.1n  5n 10n)
+VE E 0 PULSE(0 {SUPPLY}  2n 0.1n 0.1n  2n  5n)
+Cload Y 0 10f
+
+M1000 Y          B vdd        w_n6_n6# CMOSP w=50  l=2 ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1001 Y          C vdd        w_n6_n6# CMOSP w=50  l=2 ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1002 a_55_n121# D a_39_n121# gnd      CMOSN w=100 l=2 ad=0.5n  pd=0.21m as=0.5n  ps=0.21m
+M1003 Y          D vdd        w_n6_n6# CMOSP w=50  l=2 ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1004 Y          E a_55_n121# gnd      CMOSN w=100 l=2 ad=0.5n  pd=0.21m as=0.5n  ps=0.21m
+M1005 Y          E vdd        w_n6_n6# CMOSP w=50  l=2 ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1006 a_7_n121#  A gnd        gnd      CMOSN w=100 l=2 ad=0.5n  pd=0.21m as=0.5n  ps=0.21m
+M1007 Y          A vdd        w_n6_n6# CMOSP w=50  l=2 ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1008 a_23_n121# B a_7_n121#  gnd      CMOSN w=100 l=2 ad=0.5n  pd=0.21m as=0.5n  ps=0.21m
+M1009 a_39_n121# C a_23_n121# gnd      CMOSN w=100 l=2 ad=0.5n  pd=0.21m as=0.5n  ps=0.21m
+
+C0  a_7_n121#  A          0.00808f
+C1  w_n6_n6#   A          0.01962f
+C2  C          w_n6_n6#   0.0188f
+C3  vdd        B          0.00557f
+C4  Y          a_55_n121# 0.51661f
+C5  B          a_23_n121# 0.00808f
+C6  B          Y          0.06945f
+C7  w_n6_n6#   D          0.0188f
+C8  a_39_n121# a_23_n121# 0.51661f
+C11 E          a_55_n121# 0.05682f
+C12 vdd        Y          2.43568f
+C13 B          a_7_n121#  0.05682f
+C14 B          w_n6_n6#   0.0188f
+C17 D          a_55_n121# 0.00808f
+C18 C          a_39_n121# 0.00808f
+C19 vdd        w_n6_n6#   0.06458f
+C20 vdd        E          0.00477f
+C21 a_23_n121# a_7_n121#  0.51661f
+C22 vdd        A          0.01748f
+C23 vdd        C          0.00557f
+C24 C          a_23_n121# 0.05682f
+C25 w_n6_n6#   Y          0.04946f
+C26 E          Y          0.10696f
+C27 D          a_39_n121# 0.05682f
+C28 Y          A          0.03468f
+C29 a_7_n121#  gnd        0.51661f
+C30 C          Y          0.06945f
+C31 gnd        A          0.00881f
+C32 vdd        D          0.00557f
+C33 a_39_n121# a_55_n121# 0.51661f
+C34 D          Y          0.06945f
+C35 w_n6_n6#   E          0.0188f
+
+.tran 0.01n 82n
+
+.meas tran t_pHL TRIG v(E) VAL={0.5*SUPPLY} TD=76n RISE=1 TARG v(Y) VAL={0.5*SUPPLY} TD=76n FALL=1
+.meas tran t_pLH TRIG v(E) VAL={0.5*SUPPLY} TD=78n FALL=1 TARG v(Y) VAL={0.5*SUPPLY} TD=78n RISE=1
+.meas tran t_pd  PARAM='(t_pHL + t_pLH)/2'
+
+.control
+    set color0=white
+    set color1=black
+    run
+    set curplottitle = "RhythmRanjan-2025102057-Q1-5-nand5-post"
+    plot v(A)+10 v(B)+8 v(C)+6 v(D)+4 v(E)+2 v(Y)
+.endc
+.end

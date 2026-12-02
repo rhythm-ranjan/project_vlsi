@@ -1,0 +1,86 @@
+* Part-I Q1.8 - Q1.11: Full Registered 4-Bit CLA Adder (Post-Layout)
+* Complete Extracted Layout: 286 MOSFETs + Extracted Parasitic Capacitors
+.include TSMC_180nm.txt
+.include full_cla_complete_ng.spice
+
+.param SUPPLY=1.8
+
+* Main DUT Power Supply (used for Q1.11 Power & PDP measurement)
+VDD vdd 0 DC {SUPPLY}
+
+* Separate Supply for Standard 20L/10L Output Load Inverters
+VDD_LD vdd_ld 0 DC {SUPPLY}
+
+.subckt load_inv IN OUT vp vn
+    MP OUT IN vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+    MN OUT IN vn vn CMOSN w=10 l=2 ad=50  pd=30 as=50  ps=30
+.ends load_inv
+
+XLD_S0 OUT_S0 S0_ld vdd_ld 0 load_inv
+XLD_S1 OUT_S1 S1_ld vdd_ld 0 load_inv
+XLD_S2 OUT_S2 S2_ld vdd_ld 0 load_inv
+XLD_S3 OUT_S3 S3_ld vdd_ld 0 load_inv
+XLD_C4 OUT_C4 C4_ld vdd_ld 0 load_inv
+
+* =================================================================
+* Verification Stimulus (Exact Match with Q1.6 Pre-Layout)
+* 50 MHz Clock (T = 20ns), rising edges: 10, 30, 50, 70, 90, 110, 130ns
+*   t=10ns : Latch A=0000, B=0000, C0=0     -> OUT at t=30ns : 0_0000 (0+0=0)
+*   t=30ns : Latch A=0101, B=0010, C0=0     -> OUT at t=50ns : 0_0111 (5+2=7)
+*   t=50ns : Latch A=1111, B=0000, C0=0     -> OUT at t=70ns : 0_1111 (Setup)
+*   t=70ns : Latch A=1111, B=0000, C0:0->1  -> OUT at t=90ns : 1_0000 (CRITICAL PATH)
+*   t=90ns : Latch A=1010, B=0111, C0=0     -> OUT at t=110ns: 1_0001 (10+7=17)
+*   t=110ns: Latch A=1111, B=1111, C0=1     -> OUT at t=130ns: 1_1111 (15+15+1=31)
+* =================================================================
+VCLK CLK 0 PULSE(0 1.8 10n 0.1n 0.1n 9.9n 20n)
+
+VA0 IN_A0 0 PWL(0n 0 19.9n 0 20n 1.8 39.9n 1.8 40n 1.8 79.9n 1.8 80n 0   99.9n 0   100n 1.8)
+VA1 IN_A1 0 PWL(0n 0 19.9n 0 20n 0   39.9n 0   40n 1.8 79.9n 1.8 80n 1.8 99.9n 1.8 100n 1.8)
+VA2 IN_A2 0 PWL(0n 0 19.9n 0 20n 1.8 39.9n 1.8 40n 1.8 79.9n 1.8 80n 0   99.9n 0   100n 1.8)
+VA3 IN_A3 0 PWL(0n 0 19.9n 0 20n 0   39.9n 0   40n 1.8 79.9n 1.8 80n 1.8 99.9n 1.8 100n 1.8)
+
+VB0 IN_B0 0 PWL(0n 0 19.9n 0 20n 0   39.9n 0   40n 0   79.9n 0   80n 1.8 99.9n 1.8 100n 1.8)
+VB1 IN_B1 0 PWL(0n 0 19.9n 0 20n 1.8 39.9n 1.8 40n 0   79.9n 0   80n 1.8 99.9n 1.8 100n 1.8)
+VB2 IN_B2 0 PWL(0n 0 19.9n 0 20n 0   39.9n 0   40n 0   79.9n 0   80n 1.8 99.9n 1.8 100n 1.8)
+VB3 IN_B3 0 PWL(0n 0 19.9n 0 20n 0   39.9n 0   40n 0   79.9n 0   80n 0   99.9n 0   100n 1.8)
+
+VC0 IN_C0 0 PWL(0n 0 59.9n 0 60n 1.8 79.9n 1.8 80n 0   99.9n 0   100n 1.8)
+
+* =================================================================
+* Transient Simulation & Q1.9 / Q1.10 / Q1.11 Measurements
+* =================================================================
+.tran 0.01n 140n
+
+* --- Q1.9: Post-Layout Combinational Adder Critical Path Delays (at t = 70ns) ---
+.measure tran tpd_c0_s0 TRIG v(C0_reg) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(S0_comb) VAL={0.5*SUPPLY} TD=68n FALL=1
+.measure tran tpd_c0_s1 TRIG v(C0_reg) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(S1_comb) VAL={0.5*SUPPLY} TD=68n FALL=1
+.measure tran tpd_c0_s2 TRIG v(C0_reg) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(S2_comb) VAL={0.5*SUPPLY} TD=68n FALL=1
+.measure tran tpd_c0_s3 TRIG v(C0_reg) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(S3_comb) VAL={0.5*SUPPLY} TD=68n FALL=1
+.measure tran tpd_c0_c4 TRIG v(C0_reg) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(C4_comb) VAL={0.5*SUPPLY} TD=68n RISE=1
+
+* --- Q1.10: Total Clock-to-Combinational-Output Delay (CLK -> S3, C4) ---
+.measure tran tclk_to_s3 TRIG v(CLK) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(S3_comb) VAL={0.5*SUPPLY} TD=68n FALL=1
+.measure tran tclk_to_c4 TRIG v(CLK) VAL={0.5*SUPPLY} TD=68n RISE=1 TARG v(C4_comb) VAL={0.5*SUPPLY} TD=68n RISE=1
+
+* --- Q1.11: Average Power, Critical-Cycle Power, Peak Current & PDP ---
+.measure tran i_avg_all  AVG i(VDD) FROM=10n TO=130n
+.measure tran p_avg_all  PARAM='-1.8*i_avg_all'
+.measure tran i_avg_crit AVG i(VDD) FROM=69n TO=89n
+.measure tran p_avg_crit PARAM='-1.8*i_avg_crit'
+.measure tran i_peak     MIN i(VDD) FROM=10n TO=130n
+.measure tran p_peak     PARAM='-1.8*i_peak'
+.measure tran pdp_all    PARAM='p_avg_all*tpd_c0_c4'
+.measure tran pdp_crit   PARAM='p_avg_crit*tpd_c0_c4'
+
+.control
+    set color0=white
+    set color1=black
+    run
+
+    set curplottitle = "RhythmRanjan-2025102057-Q1-8-full-cla-outputs-post"
+    plot v(CLK)+10 v(OUT_C4)+8 v(OUT_S3)+6 v(OUT_S2)+4 v(OUT_S1)+2 v(OUT_S0)
+
+    set curplottitle = "RhythmRanjan-2025102057-Q1-9-full-cla-critpath-post"
+    plot v(CLK)+12 v(C0_reg)+10 v(C4_comb)+8 v(S3_comb)+6 v(S2_comb)+4 v(S1_comb)+2 v(S0_comb) xlimit 69.5n 72.0n
+.endc
+.end

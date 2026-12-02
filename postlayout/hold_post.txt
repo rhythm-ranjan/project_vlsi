@@ -1,0 +1,733 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: - part-i q1.4: post-layout hold time sweep for 11t tspc dff
+
+================================================================
+ POST-LAYOUT HOLD SWEEP 1: Capture D=0, disturb D: 0 -> 1
+ (Q must fall 1 -> 0 and stay 0V; nom t_cq_fall = 107.19ps)
+================================================================
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                          1.8
+q                                            0
+qb                                         1.8
+x1.x1                              6.98029e-09
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -4.62057e-11
+
+
+No. of Data Rows : 6838
+--- Hold D=0 | pw = 8.20n ---
+t_hold_in           =  3.00000e-10 targ=  3.03500e-08 trig=  3.00500e-08
+t_cq_fall           =  1.06927e-10 targ=  3.01569e-08 trig=  3.00500e-08
+vq_final            =  6.75066e-09
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                          1.8
+q                                            0
+qb                                         1.8
+x1.x1                              6.98029e-09
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -4.62057e-11
+
+
+No. of Data Rows : 6838
+--- Hold D=0 | pw = 8.10n ---
+t_hold_in           =  2.00000e-10 targ=  3.02500e-08 trig=  3.00500e-08
+t_cq_fall           =  1.06927e-10 targ=  3.01569e-08 trig=  3.00500e-08
+vq_final            =  6.75080e-09
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                          1.8
+q                                            0
+qb                                         1.8
+x1.x1                              6.98029e-09
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -4.62057e-11
+
+
+No. of Data Rows : 6838
+--- Hold D=0 | pw = 8.05n ---
+t_hold_in           =  1.50000e-10 targ=  3.02000e-08 trig=  3.00500e-08
+t_cq_fall           =  1.06905e-10 targ=  3.01569e-08 trig=  3.00500e-08
+vq_final            =  6.75618e-09
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                          1.8
+q                                            0
+qb                                         1.8
+x1.x1                              6.98029e-09
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -4.62057e-11
+
+
+No. of Data Rows : 6835
+--- Hold D=0 | pw = 8.00n ---
+t_hold_in           =  1.00000e-10 targ=  3.01500e-08 trig=  3.00500e-08
+t_cq_fall           =  1.07040e-10 targ=  3.01570e-08 trig=  3.00500e-08
+vq_final            =  6.75262e-09
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                          1.8
+q                                            0
+qb                                         1.8
+x1.x1                              6.98029e-09
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -4.62057e-11
+
+
+No. of Data Rows : 6838
+--- Hold D=0 | pw = 7.97n ---
+t_hold_in           =  7.00000e-11 targ=  3.01200e-08 trig=  3.00500e-08
+t_cq_fall           =  1.06032e-10 targ=  3.01560e-08 trig=  3.00500e-08
+vq_final            =  9.69081e-09
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                          1.8
+q                                            0
+qb                                         1.8
+x1.x1                              6.98029e-09
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -4.62057e-11
+
+
+No. of Data Rows : 6838
+--- Hold D=0 | pw = 7.94n ---
+t_hold_in           =  4.00000e-11 targ=  3.00900e-08 trig=  3.00500e-08
+t_cq_fall           =  1.08869e-10 targ=  3.01589e-08 trig=  3.00500e-08
+vq_final            =  2.42593e-07
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                          1.8
+q                                            0
+qb                                         1.8
+x1.x1                              6.98029e-09
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -4.62057e-11
+
+
+No. of Data Rows : 6838
+--- Hold D=0 | pw = 7.91n ---
+t_hold_in           =  1.00000e-11 targ=  3.00600e-08 trig=  3.00500e-08
+
+Error: measure  t_cq_fall  trig(TARG) : out of interval
+ meas tran t_cq_fall trig v(clk) val=0.9 td=25n rise=1 targ v(q) val=0.9 td=25n fall=1 failed!
+
+vq_final            =  1.80000e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                          1.8
+q                                            0
+qb                                         1.8
+x1.x1                              6.98029e-09
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -4.62057e-11
+
+
+No. of Data Rows : 6838
+--- Hold D=0 | pw = 7.88n ---
+t_hold_in           =  -2.00000e-11 targ=  3.00300e-08 trig=  3.00500e-08
+
+Error: measure  t_cq_fall  trig(TARG) : out of interval
+ meas tran t_cq_fall trig v(clk) val=0.9 td=25n rise=1 targ v(q) val=0.9 td=25n fall=1 failed!
+
+vq_final            =  1.80000e+00
+================================================================
+ POST-LAYOUT HOLD SWEEP 2: Capture D=1, disturb D: 1 -> 0
+ (Q must rise 0 -> 1 and stay 1.8V; nom t_cq_rise = 67.47ps)
+================================================================
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                            0
+q                                            0
+qb                                         1.8
+x1.x1                                      1.8
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -6.29588e-11
+
+
+No. of Data Rows : 6838
+--- Hold D=1 | pw = 8.10n ---
+t_hold_in           =  2.00000e-10 targ=  3.02500e-08 trig=  3.00500e-08
+t_cq_rise           =  6.64574e-11 targ=  3.01165e-08 trig=  3.00500e-08
+vq_final            =  1.80000e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                            0
+q                                            0
+qb                                         1.8
+x1.x1                                      1.8
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -6.29588e-11
+
+
+No. of Data Rows : 6835
+--- Hold D=1 | pw = 8.00n ---
+t_hold_in           =  1.00000e-10 targ=  3.01500e-08 trig=  3.00500e-08
+t_cq_rise           =  6.64517e-11 targ=  3.01165e-08 trig=  3.00500e-08
+vq_final            =  1.80000e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                            0
+q                                            0
+qb                                         1.8
+x1.x1                                      1.8
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -6.29588e-11
+
+
+No. of Data Rows : 6838
+--- Hold D=1 | pw = 7.95n ---
+t_hold_in           =  5.00000e-11 targ=  3.01000e-08 trig=  3.00500e-08
+t_cq_rise           =  6.64895e-11 targ=  3.01165e-08 trig=  3.00500e-08
+vq_final            =  1.80000e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                            0
+q                                            0
+qb                                         1.8
+x1.x1                                      1.8
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -6.29588e-11
+
+
+No. of Data Rows : 6832
+--- Hold D=1 | pw = 7.90n ---
+t_hold_in           =  0.00000e+00 targ=  3.00500e-08 trig=  3.00500e-08
+t_cq_rise           =  6.66282e-11 targ=  3.01166e-08 trig=  3.00500e-08
+vq_final            =  1.80000e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                            0
+q                                            0
+qb                                         1.8
+x1.x1                                      1.8
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -6.29588e-11
+
+
+No. of Data Rows : 6838
+--- Hold D=1 | pw = 7.87n ---
+t_hold_in           =  -3.00000e-11 targ=  3.00200e-08 trig=  3.00500e-08
+t_cq_rise           =  6.64380e-11 targ=  3.01164e-08 trig=  3.00500e-08
+vq_final            =  1.80000e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                            0
+q                                            0
+qb                                         1.8
+x1.x1                                      1.8
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -6.29588e-11
+
+
+No. of Data Rows : 6838
+--- Hold D=1 | pw = 7.84n ---
+t_hold_in           =  -6.00000e-11 targ=  2.99900e-08 trig=  3.00500e-08
+t_cq_rise           =  6.89373e-11 targ=  3.01189e-08 trig=  3.00500e-08
+vq_final            =  2.89821e-07
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.96e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 2.88e-12 is less than W.
+Warning: Ps = 5.4e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 3.24e-12 is less than W.
+Warning: Ps = 3.6e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 5.76e-12 is less than W.
+Warning: Ps = 2.88e-12 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 6.48e-12 is less than W.
+Warning: Ps = 6.12e-12 is less than W.
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                            0
+q                                            0
+qb                                         1.8
+x1.x1                                      1.8
+x1.x2                                      1.8
+q_load                                     1.8
+vd#branch                                    0
+vclk#branch                                  0
+vdd#branch                        -6.29588e-11
+
+
+No. of Data Rows : 6835
+--- Hold D=1 | pw = 7.80n ---
+t_hold_in           =  -1.00000e-10 targ=  2.99500e-08 trig=  3.00500e-08
+
+Error: measure  t_cq_rise  trig(TARG) : out of interval
+ meas tran t_cq_rise trig v(clk) val=0.9 td=25n rise=1 targ v(q) val=0.9 td=25n rise=1 failed!
+
+vq_final            =  9.60472e-09
+
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+Note: Simulation executed from .control section 

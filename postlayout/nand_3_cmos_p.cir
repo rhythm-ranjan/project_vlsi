@@ -1,0 +1,71 @@
+* Post-Layout Simulation of 3-Input CMOS NAND Gate (nand_3_cmos)
+.include TSMC_180nm.txt
+.option scale=90n
+.param SUPPLY=1.8
+
+* --- Supply & N-Well Tie ---
+Vdd   vdd      0   DC {SUPPLY}
+Vwell w_n6_n6# vdd DC 0
+
+* --- Input Stimulus (All 8 states; 111 occurs at 34ns - 38ns) ---
+VA A 0 PULSE(0 {SUPPLY} 20n 0.1n 0.1n 25n 50n)
+VB B 0 PULSE(0 {SUPPLY} 10n 0.1n 0.1n 10n 20n)
+VC C 0 PULSE(0 {SUPPLY}  4n 0.1n 0.1n  4n 10n)
+
+* --- Output Load ---
+Cload Y 0 10f
+
+* --- Extracted Netlist from nand_3_cmos.ext ---
+M1000 Y B vdd w_n6_n6# CMOSP w=50 l=2
++  ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1001 Y C vdd w_n6_n6# CMOSP w=50 l=2
++  ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1002 Y C a_23_n81# gnd CMOSN w=60 l=2
++  ad=0.3n pd=0.13m as=0.3n ps=0.13m
+M1003 a_23_n81# B a_7_n81# gnd CMOSN w=60 l=2
++  ad=0.3n pd=0.13m as=0.3n ps=0.13m
+M1004 Y A vdd w_n6_n6# CMOSP w=50 l=2
++  ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1005 a_7_n81# A gnd gnd CMOSN w=60 l=2
++  ad=0.3n pd=0.13m as=0.3n ps=0.13m
+
+* --- Extracted Parasitic Capacitances ---
+C0  B         w_n6_n6#  0.0188f
+C1  a_23_n81# Y         0.30997f
+C2  vdd       w_n6_n6#  0.0373f
+C3  a_7_n81#  gnd       0.30997f
+C4  a_23_n81# C         0.05359f
+C5  Y         B         0.06945f
+C6  A         w_n6_n6#  0.01962f
+C7  gnd       A         0.00558f
+C8  vdd       Y         1.34699f
+C9  C         B         0
+C10 vdd       C         0.00477f
+C11 a_23_n81# B         0.00485f
+C12 Y         A         0.03468f
+C13 a_7_n81#  a_23_n81# 0.30997f
+C14 vdd       B         0.00557f
+C15 a_7_n81#  B         0.05359f
+C16 Y         w_n6_n6#  0.02972f
+C17 C         w_n6_n6#  0.0188f
+C18 B         A         0
+C19 vdd       A         0.01748f
+C20 a_7_n81#  A         0.00485f
+C21 Y         C         0.10373f
+
+* --- Transient Analysis & Delay Measurements ---
+.tran 0.01n 42n
+
+.meas tran t_pHL TRIG v(C) VAL={0.5*SUPPLY} TD=32n RISE=1 TARG v(Y) VAL={0.5*SUPPLY} TD=32n FALL=1
+.meas tran t_pLH TRIG v(C) VAL={0.5*SUPPLY} TD=36n FALL=1 TARG v(Y) VAL={0.5*SUPPLY} TD=36n RISE=1
+.meas tran t_pd  PARAM='(t_pHL + t_pLH)/2'
+
+.control
+  set color0=white
+  set color1=black
+  run
+  set curplottitle = "RhythmRanjan-2025102057-Q1-5-nand3-post"
+  plot v(A)+6 v(B)+4 v(C)+2 v(Y)
+.endc
+
+.end
