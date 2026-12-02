@@ -1,0 +1,978 @@
+timestamp 1796191860
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use pg_gen PG 1 0 560 0 1 900
+use d_ff_cmos FF_IN_A0 1 0 40 0 1 1170
+use d_ff_cmos FF_IN_B0 1 0 200 0 1 1170
+use d_ff_cmos FF_IN_A1 1 0 360 0 1 1170
+use d_ff_cmos FF_IN_B1 1 0 520 0 1 1170
+use d_ff_cmos FF_IN_A2 1 0 680 0 1 1170
+use d_ff_cmos FF_IN_B2 1 0 840 0 1 1170
+use d_ff_cmos FF_IN_A3 1 0 1000 0 1 1170
+use d_ff_cmos FF_IN_B3 1 0 1160 0 1 1170
+use d_ff_cmos FF_IN_C0 1 0 1320 0 1 1170
+use d_ff_cmos FF_OUT_C4 1 0 880 0 1 20
+use d_ff_cmos FF_OUT_S3 1 0 720 0 1 20
+use d_ff_cmos FF_OUT_S2 1 0 560 0 1 20
+use d_ff_cmos FF_OUT_S1 1 0 400 0 1 20
+use d_ff_cmos FF_OUT_S0 1 0 240 0 1 20
+use sum_gen SUM 1 0 480 0 1 190
+use cla_gen_cmos_fixed CLA 1 0 450 0 1 464
+node "CLK" 68 3298.17 44 1250 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 224 224 8624 4328 4616 2316 0 0 0 0
+node "OUT_C4" 0 21.0864 1019 54 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "OUT_S3" 0 21.0864 859 54 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "OUT_S2" 0 21.0864 699 54 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "OUT_S1" 0 21.0864 539 54 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "OUT_S0" 0 21.0864 379 54 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "S1_comb" 10 688.437 403 48 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 1104 576 672 352 0 0 0 0
+node "S0_comb" 11 757.634 243 48 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 1280 664 672 352 0 0 0 0
+node "S3_comb" 9 754.762 591 330 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 552 300 1184 608 0 0 0 0
+node "S2_comb" 13 844.422 529 330 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 1080 572 1200 624 0 0 0 0
+node "C4_comb" 15 1049.55 883 48 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 1132 590 1868 950 0 0 0 0
+node "m1_588_277#" 12 781.932 588 277 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 1192 620 928 480 0 0 0 0
+node "m1_526_277#" 12 787.686 526 277 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 1312 680 952 492 0 0 0 0
+node "m1_540_513#" 7 593.331 540 513 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 240 144 1016 524 0 0 0 0
+node "m1_543_333#" 29 1461.84 543 333 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 96 72 3332 1706 2388 1218 0 0 0 0
+node "m1_481_333#" 27 1359.23 481 333 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 96 72 2868 1474 2412 1230 0 0 0 0
+node "m1_543_211#" 31 1559.51 543 211 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 96 72 3204 1642 2924 1486 0 0 0 0
+node "m1_481_211#" 29 1490.94 481 211 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 96 72 2836 1458 2900 1474 0 0 0 0
+node "m1_849_1035#" 20 1051.28 849 1035 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 56 44 2352 1200 1684 858 0 0 0 0
+node "m1_773_1035#" 20 881.245 773 1035 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 56 44 2240 1144 1748 890 0 0 0 0
+node "m1_697_1035#" 20 885.017 697 1035 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 56 44 2128 1088 1812 922 0 0 0 0
+node "m1_621_1035#" 19 888.791 621 1035 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 56 44 2016 1032 1876 954 0 0 0 0
+node "gnd" 136 8969.22 44 1170 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 272 272 680 476 21932 11006 6936 2324 0 0 0 0
+node "IN_C0" 0 21.0864 1323 1198 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "IN_B3" 0 21.0864 1163 1198 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "IN_A3" 0 21.0864 1003 1198 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "IN_B2" 0 21.0864 843 1198 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "IN_A2" 0 21.0864 683 1198 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "IN_B1" 0 21.0864 523 1198 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "IN_A1" 0 21.0864 363 1198 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "IN_B0" 0 21.0864 203 1198 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "IN_A0" 0 21.0864 43 1198 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 0 0
+node "C0_reg" 52 2624.34 526 267 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 96 72 6560 3320 3796 1922 0 0 0 0
+node "B3_reg" 18 993.524 789 921 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 2176 1112 1188 610 0 0 0 0
+node "A3_reg" 13 777.476 831 977 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 1472 760 940 486 0 0 0 0
+node "B2_reg" 13 791.712 713 921 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 1200 624 1188 610 0 0 0 0
+node "A2_reg" 8 660.108 755 977 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 496 272 940 486 0 0 0 0
+node "B1_reg" 8 629.252 637 921 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 224 136 1188 610 0 0 0 0
+node "A1_reg" 9 706.097 499 1204 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 720 384 940 486 0 0 0 0
+node "B0_reg" 12 782.581 339 1204 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 976 512 1188 610 0 0 0 0
+node "A0_reg" 14 898.147 179 1204 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32 80 56 1696 872 940 486 0 0 0 0
+node "vdd" 102 6322.84 44 1260 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 272 272 680 476 15308 7694 6936 2324 0 0 0 0
+cap "S0_comb" "CLK" 7.39823
+cap "m1_481_211#" "m1_526_277#" 15.1086
+cap "m1_543_333#" "m1_540_513#" 13.0321
+cap "m1_540_513#" "m1_526_277#" 7.5543
+cap "m1_481_333#" "gnd" 7.5543
+cap "S2_comb" "C0_reg" 7.5543
+cap "CLK" "S1_comb" 7.39823
+cap "m1_588_277#" "m1_526_277#" 49.7765
+cap "m1_481_333#" "C0_reg" 29.805
+cap "gnd" "m1_540_513#" 29.8143
+cap "S0_comb" "S1_comb" 121.17
+cap "m1_697_1035#" "m1_543_211#" 475.949
+cap "C0_reg" "m1_481_211#" 494.633
+cap "OUT_S2" "S3_comb" 0.0069345
+cap "gnd" "m1_588_277#" 7.5543
+cap "vdd" "CLK" 2401.41
+cap "S2_comb" "m1_481_211#" 7.5543
+cap "m1_621_1035#" "m1_543_211#" 455.537
+cap "S0_comb" "vdd" 7.39823
+cap "C4_comb" "OUT_S3" 0.0069345
+cap "gnd" "B2_reg" 7.57474
+cap "S3_comb" "m1_588_277#" 7.5543
+cap "vdd" "m1_543_211#" 7.5543
+cap "m1_773_1035#" "m1_543_211#" 14.4843
+cap "A1_reg" "vdd" 0.640639
+cap "m1_481_333#" "m1_481_211#" 36.3666
+cap "m1_621_1035#" "m1_697_1035#" 14.4843
+cap "vdd" "m1_697_1035#" 7.5543
+cap "m1_773_1035#" "m1_697_1035#" 14.4843
+cap "vdd" "S1_comb" 7.39823
+cap "m1_849_1035#" "m1_543_211#" 14.6404
+cap "B0_reg" "IN_A1" 0.0069345
+cap "C4_comb" "CLK" 7.39823
+cap "m1_849_1035#" "m1_697_1035#" 14.6404
+cap "m1_543_211#" "m1_543_333#" 29.1215
+cap "A1_reg" "B1_reg" 33.6543
+cap "m1_621_1035#" "m1_773_1035#" 14.4843
+cap "m1_621_1035#" "vdd" 14.9525
+cap "m1_543_211#" "m1_526_277#" 7.5543
+cap "m1_773_1035#" "vdd" 7.5543
+cap "m1_697_1035#" "m1_543_333#" 21.4141
+cap "m1_588_277#" "m1_540_513#" 17.4586
+cap "m1_621_1035#" "m1_849_1035#" 14.6404
+cap "gnd" "A3_reg" 7.57474
+cap "m1_849_1035#" "vdd" 7.5543
+cap "m1_773_1035#" "m1_849_1035#" 14.6404
+cap "gnd" "m1_543_211#" 7.5543
+cap "S3_comb" "CLK" 7.39823
+cap "A1_reg" "gnd" 7.57474
+cap "A1_reg" "B0_reg" 62.3404
+cap "B1_reg" "m1_621_1035#" 81.871
+cap "m1_621_1035#" "m1_543_333#" 21.4141
+cap "B1_reg" "vdd" 7.65098
+cap "vdd" "m1_543_333#" 7.5543
+cap "m1_773_1035#" "m1_543_333#" 480.977
+cap "C0_reg" "m1_543_211#" 14.6402
+cap "gnd" "m1_697_1035#" 7.5543
+cap "S2_comb" "CLK" 7.39823
+cap "A2_reg" "gnd" 7.57474
+cap "B3_reg" "A3_reg" 279.444
+cap "C4_comb" "vdd" 7.39823
+cap "A1_reg" "A0_reg" 14.9525
+cap "C0_reg" "m1_697_1035#" 7.39823
+cap "m1_849_1035#" "m1_543_333#" 501.545
+cap "S2_comb" "S0_comb" 7.39823
+cap "gnd" "m1_773_1035#" 7.5543
+cap "vdd" "B0_reg" 7.5543
+cap "m1_481_333#" "m1_543_211#" 105.132
+cap "S1_comb" "OUT_S0" 0.0069345
+cap "S2_comb" "S1_comb" 116.469
+cap "m1_621_1035#" "C0_reg" 7.39823
+cap "m1_543_333#" "m1_526_277#" 7.5543
+cap "B1_reg" "IN_A2" 0.0069345
+cap "C0_reg" "vdd" 7.5543
+cap "m1_773_1035#" "C0_reg" 7.39823
+cap "IN_C0" "B3_reg" 0.0069345
+cap "m1_543_211#" "m1_481_211#" 136.206
+cap "gnd" "m1_849_1035#" 7.5543
+cap "IN_A3" "B2_reg" 0.0069345
+cap "S3_comb" "vdd" 7.39823
+cap "m1_481_333#" "m1_697_1035#" 468.257
+cap "A2_reg" "IN_B2" 0.0069345
+cap "m1_849_1035#" "C0_reg" 7.39823
+cap "B1_reg" "gnd" 7.57474
+cap "gnd" "m1_543_333#" 7.5543
+cap "S2_comb" "vdd" 14.9525
+cap "m1_697_1035#" "m1_481_211#" 14.4843
+cap "m1_773_1035#" "B3_reg" 81.871
+cap "gnd" "m1_526_277#" 7.5543
+cap "IN_B3" "A3_reg" 0.0069345
+cap "m1_481_333#" "m1_621_1035#" 21.4141
+cap "C4_comb" "gnd" 15.1086
+cap "m1_481_333#" "vdd" 7.5543
+cap "B2_reg" "A3_reg" 145.002
+cap "C0_reg" "m1_543_333#" 14.6402
+cap "m1_481_333#" "m1_773_1035#" 488.669
+cap "C0_reg" "m1_526_277#" 83.5085
+cap "m1_621_1035#" "m1_481_211#" 463.229
+cap "vdd" "m1_481_211#" 15.1086
+cap "m1_773_1035#" "m1_481_211#" 14.4843
+cap "m1_481_333#" "m1_849_1035#" 14.6404
+cap "gnd" "B0_reg" 7.57474
+cap "IN_B0" "A0_reg" 0.0069345
+cap "A1_reg" "IN_B1" 0.0069345
+cap "m1_697_1035#" "B2_reg" 81.871
+cap "S2_comb" "OUT_S1" 0.0069345
+cap "S2_comb" "m1_526_277#" 7.5543
+cap "A2_reg" "B2_reg" 85.4643
+cap "gnd" "C0_reg" 15.1086
+cap "m1_481_333#" "m1_543_333#" 78.9662
+cap "m1_849_1035#" "m1_481_211#" 14.6404
+cap "gnd" "S3_comb" 7.5543
+cap "B0_reg" "A0_reg" 182.454
+cap "gnd" "A0_reg" 7.57474
+cap "m1_481_333#" "m1_526_277#" 7.5543
+cap "m1_481_211#" "m1_543_333#" 21.4141
+cap "gnd" "B3_reg" 7.57474
+cap "FF_OUT_S0/gnd" "FF_OUT_S0/X2" 0.082243
+cap "FF_OUT_S0/vdd" "FF_OUT_S0/CLK" 7.60062
+cap "FF_OUT_S0/gnd" "FF_OUT_S0/D" 0.00251652
+cap "FF_OUT_S0/CLK" "FF_OUT_S0/X1" 0.077298
+cap "FF_OUT_S0/vdd" "FF_OUT_S0/D" 0.0110304
+cap "FF_OUT_S0/gnd" "FF_OUT_S0/X1" 0.0798193
+cap "FF_OUT_S0/CLK" "FF_OUT_S0/a_22_50#" 0.00493996
+cap "FF_OUT_S0/gnd" "FF_OUT_S0/a_54_8#" 0.00988044
+cap "FF_OUT_S0/CLK" "FF_OUT_S0/X2" 0.039884
+cap "FF_OUT_S0/CLK" "FF_OUT_S0/gnd" 0.00251652
+cap "FF_OUT_S0/CLK" "FF_OUT_S0/D" 0.00167765
+cap "FF_OUT_S0/X2" "FF_OUT_S1/CLK" 0.00335529
+cap "FF_OUT_S1/vdd" "FF_OUT_S1/D" 0.0110304
+cap "FF_OUT_S1/gnd" "FF_OUT_S0/Q" 0.0797729
+cap "FF_OUT_S1/vdd" "FF_OUT_S1/CLK" 5.10763
+cap "FF_OUT_S1/D" "FF_OUT_S0/vdd" 0.0060681
+cap "FF_OUT_S1/CLK" "FF_OUT_S0/vdd" 5.26142
+cap "FF_OUT_S0/X2" "FF_OUT_S1/gnd" 0.00251652
+cap "FF_OUT_S1/gnd" "FF_OUT_S0/gnd" 33.5668
+cap "FF_OUT_S0/Qb" "FF_OUT_S1/CLK" 0.0823312
+cap "FF_OUT_S0/vdd" "FF_OUT_S1/D" 9.69928
+cap "FF_OUT_S0/vdd" "FF_OUT_S1/CLK" 19.0008
+cap "FF_OUT_S1/CLK" "FF_OUT_S0/CLK" 4.6409
+cap "FF_OUT_S1/vdd" "FF_OUT_S0/vdd" 33.487
+cap "FF_OUT_S1/D" "FF_OUT_S0/Q" 0.00866878
+cap "FF_OUT_S0/Qb" "FF_OUT_S1/gnd" 0.0847595
+cap "FF_OUT_S1/CLK" "FF_OUT_S0/Q" 0.194505
+cap "FF_OUT_S0/a_90_8#" "FF_OUT_S1/gnd" 0.00988044
+cap "FF_OUT_S1/vdd" "FF_OUT_S0/CLK" 0.101389
+cap "FF_OUT_S1/gnd" "FF_OUT_S0/CLK" 0.00796911
+cap "FF_OUT_S0/vdd" "FF_OUT_S1/vdd" 1.28676
+cap "gnd" "FF_OUT_S1/a_54_8#" 0.00988044
+cap "FF_OUT_S1/Qb" "gnd" 0.082243
+cap "FF_OUT_S1/X2" "gnd" 0.0847595
+cap "CLK" "FF_OUT_S1/vdd" 9.59919
+cap "FF_OUT_S1/CLK" "CLK" 79.1851
+cap "FF_OUT_S1/vdd" "CLK" 2.94066
+cap "CLK" "FF_OUT_S1/a_22_50#" 0.00493996
+cap "gnd" "FF_OUT_S1/X1" 0.0798193
+cap "CLK" "FF_OUT_S1/D" 0.00167765
+cap "gnd" "FF_OUT_S1/gnd" 45.7042
+cap "FF_OUT_S1/Qb" "CLK" 0.077298
+cap "FF_OUT_S1/CLK" "gnd" 0.0104856
+cap "FF_OUT_S1/X2" "CLK" 0.0432393
+cap "vdd" "FF_OUT_S1/vdd" 0.195032
+cap "gnd" "FF_OUT_S1/D" 0.00251652
+cap "FF_OUT_S1/a_90_8#" "gnd" 0.00988044
+cap "vdd" "FF_OUT_S1/vdd" 45.6126
+cap "vdd" "FF_OUT_S1/CLK" 2.13168
+cap "CLK" "FF_OUT_S1/X1" 0.077298
+cap "FF_OUT_S1/vdd" "FF_OUT_S2/vdd" 15.2307
+cap "FF_OUT_S1/Qb" "FF_OUT_S2/CLK" 0.00503315
+cap "FF_OUT_S1/vdd" "FF_OUT_S2/D" 0.0060681
+cap "FF_OUT_S1/Qb" "FF_OUT_S1/vdd" -3.55271e-15
+cap "FF_OUT_S2/CLK" "FF_OUT_S2/a_22_50#" 0.00493996
+cap "FF_OUT_S2/CLK" "FF_OUT_S1/Q" 0.194505
+cap "FF_OUT_S2/vdd" "FF_OUT_S2/D" 0.0110304
+cap "FF_OUT_S2/CLK" "FF_OUT_S1/vdd" 9.53439
+cap "FF_OUT_S2/X1" "FF_OUT_S2/gnd" 0.0773028
+cap "FF_OUT_S2/D" "FF_OUT_S2/gnd" 0.00251652
+cap "FF_OUT_S2/gnd" "FF_OUT_S2/a_54_8#" 0.00370517
+cap "FF_OUT_S1/vdd" "FF_OUT_S2/CLK" 2.65065
+cap "FF_OUT_S1/Qb" "FF_OUT_S2/gnd" 0.00251652
+cap "FF_OUT_S2/CLK" "FF_OUT_S2/X2" 0.0105885
+cap "FF_OUT_S2/vdd" "FF_OUT_S2/CLK" 6.87207
+cap "FF_OUT_S1/Q" "FF_OUT_S2/D" 0.00866878
+cap "FF_OUT_S2/vdd" "FF_OUT_S1/vdd" 1.20825
+cap "FF_OUT_S2/CLK" "FF_OUT_S2/X1" 0.077298
+cap "FF_OUT_S2/CLK" "FF_OUT_S2/D" 0.00167765
+cap "FF_OUT_S1/Q" "FF_OUT_S2/gnd" 0.0797729
+cap "FF_OUT_S2/D" "FF_OUT_S1/vdd" 9.69928
+cap "FF_OUT_S1/gnd" "FF_OUT_S2/gnd" 15.2706
+cap "FF_OUT_S2/CLK" "FF_OUT_S2/gnd" 0.00251652
+cap "FF_OUT_S2/a_54_8#" "gnd" 0.00617528
+cap "FF_OUT_S2/X1" "gnd" 0.00251652
+cap "FF_OUT_S2/Q" "FF_OUT_S3/D" 0.00866878
+cap "FF_OUT_S3/CLK" "FF_OUT_S2/Q" 0.194505
+cap "vdd" "FF_OUT_S2/vdd" 42.559
+cap "FF_OUT_S2/X2" "gnd" 0.0847595
+cap "gnd" "FF_OUT_S2/Q" 0.0797729
+cap "FF_OUT_S3/CLK" "FF_OUT_S2/CLK" 29.5528
+cap "FF_OUT_S2/CLK" "gnd" 0.00796911
+cap "FF_OUT_S3/CLK" "FF_OUT_S2/vdd" 18.9708
+cap "FF_OUT_S3/CLK" "FF_OUT_S2/Qb" 0.0823312
+cap "FF_OUT_S2/vdd" "FF_OUT_S3/D" 9.69928
+cap "FF_OUT_S3/CLK" "FF_OUT_S2/vdd" 5.26142
+cap "FF_OUT_S2/vdd" "FF_OUT_S3/D" 0.0060681
+cap "FF_OUT_S2/Qb" "gnd" 0.0847595
+cap "FF_OUT_S2/a_90_8#" "gnd" 0.00988044
+cap "FF_OUT_S2/gnd" "gnd" 42.6388
+cap "FF_OUT_S3/vdd" "FF_OUT_S3/D" 0.0110304
+cap "vdd" "FF_OUT_S2/CLK" 0.778151
+cap "FF_OUT_S3/CLK" "FF_OUT_S2/X2" 0.0326508
+cap "vdd" "FF_OUT_S2/vdd" 1.32769
+cap "FF_OUT_S3/a_22_50#" "FF_OUT_S3/CLK" 0.00493996
+cap "FF_OUT_S2/vdd" "FF_OUT_S3/CLK" 0.0817886
+cap "FF_OUT_S3/D" "FF_OUT_S3/CLK" 0.00167765
+cap "FF_OUT_S3/vdd" "FF_OUT_S3/CLK" 13.854
+cap "FF_OUT_S3/D" "FF_OUT_S3/gnd" 0.00251652
+cap "FF_OUT_S3/gnd" "FF_OUT_S3/CLK" 0.0104856
+cap "FF_OUT_S3/gnd" "FF_OUT_S3/a_90_8#" 0.00864539
+cap "FF_OUT_S3/gnd" "FF_OUT_S3/X2" 0.082243
+cap "FF_OUT_S3/CLK" "FF_OUT_S3/X2" 0.0432393
+cap "FF_OUT_S3/CLK" "FF_OUT_S3/X1" 0.077298
+cap "FF_OUT_S3/Qb" "FF_OUT_S3/CLK" 0.0766805
+cap "FF_OUT_S3/gnd" "FF_OUT_S3/X1" 0.0798193
+cap "FF_OUT_S3/gnd" "FF_OUT_S3/a_54_8#" 0.00988044
+cap "FF_OUT_C4/vdd" "FF_OUT_S3/vdd" 24.3027
+cap "FF_OUT_S3/Qb" "FF_OUT_C4/CLK" 0.00565065
+cap "FF_OUT_S3/X2" "FF_OUT_C4/gnd" 0.00251652
+cap "FF_OUT_C4/gnd" "FF_OUT_S3/a_90_8#" 0.00123506
+cap "FF_OUT_C4/CLK" "FF_OUT_S3/Q" 0.194505
+cap "FF_OUT_C4/CLK" "FF_OUT_S3/vdd" 15.2724
+cap "FF_OUT_S3/Q" "FF_OUT_C4/D" 0.00866878
+cap "FF_OUT_C4/D" "FF_OUT_S3/vdd" 9.69928
+cap "FF_OUT_C4/vdd" "FF_OUT_C4/CLK" 5.24149
+cap "FF_OUT_S3/Qb" "FF_OUT_C4/gnd" 0.0847595
+cap "FF_OUT_C4/CLK" "FF_OUT_S3/vdd" 2.83772
+cap "FF_OUT_C4/gnd" "FF_OUT_S3/Q" 0.0797729
+cap "FF_OUT_C4/vdd" "FF_OUT_S3/vdd" 1.25001
+cap "FF_OUT_C4/gnd" "FF_OUT_S3/gnd" 24.3426
+cap "FF_OUT_C4/gnd" "FF_OUT_C4/X1" 0.0773028
+cap "FF_OUT_C4/vdd" "FF_OUT_C4/D" 0.0110304
+cap "FF_OUT_C4/gnd" "FF_OUT_C4/D" 0.00251652
+cap "FF_OUT_S3/vdd" "FF_OUT_C4/D" 0.0060681
+cap "FF_OUT_C4/X1" "gnd" 0.00251652
+cap "FF_OUT_C4/a_54_8#" "gnd" 0.00988044
+cap "FF_OUT_C4/gnd" "gnd" 45.8164
+cap "FF_OUT_C4/X2" "gnd" 0.0847595
+cap "FF_OUT_C4/CLK" "gnd" 0.00796911
+cap "FF_OUT_C4/CLK" "gnd" 0.00251652
+cap "FF_OUT_C4/Qb" "gnd" 0.0847595
+cap "FF_OUT_C4/Q" "gnd" 0.0797729
+cap "FF_OUT_C4/a_90_8#" "gnd" 0.00988044
+cap "gnd" "FF_OUT_C4/gnd" 6.04648
+cap "SUM/S1" "SUM/gnd" 2.70149
+cap "SUM/gnd" "SUM/S0" 1.22188
+cap "SUM/C1" "SUM/C1b" 0.00215319
+cap "SUM/gnd" "SUM/C1" 1.20943
+cap "SUM/S1" "SUM/vdd" 0.246266
+cap "SUM/vdd" "SUM/C1" 0.388133
+cap "SUM/C0b" "SUM/S0" 1.74917
+cap "SUM/P0" "SUM/S0" 2.12741
+cap "SUM/P1" "SUM/S1" 0.00765143
+cap "SUM/vdd" "SUM/S0" 0.25439
+cap "SUM/C0b" "vdd" 2.33253
+cap "C0_reg" "SUM/vdd" 5.03215
+cap "SUM/C2b" "S2_comb" 3.14951
+cap "S2_comb" "SUM/vdd" 6.37589
+cap "SUM/C0" "vdd" 3.11646
+cap "m1_526_277#" "SUM/vdd" 5.03215
+cap "S2_comb" "SUM/C2" 0.574711
+cap "vdd" "SUM/vdd" 6.68433
+cap "SUM/C2" "S2_comb" 2.54746
+cap "SUM/vdd" "m1_543_211#" 12.3338
+cap "SUM/P2" "SUM/vdd" 0.936605
+cap "SUM/C3b" "SUM/P1" 0.0073678
+cap "SUM/vdd" "SUM/P0" 1.51132
+cap "m1_543_211#" "SUM/C1" 1.70467
+cap "S2_comb" "SUM/vdd" 0.04414
+cap "SUM/vdd" "SUM/S0" 3.20625
+cap "SUM/C3" "m1_543_211#" 0.00882287
+cap "SUM/C3" "SUM/P1" 7.75135
+cap "SUM/P3" "SUM/vdd" 6.65004
+cap "SUM/C3b" "m1_543_211#" 0.00695289
+cap "SUM/P1" "SUM/vdd" 3.09296
+cap "SUM/vdd" "SUM/P0" 0.899138
+cap "SUM/P2" "SUM/vdd" 0.899138
+cap "SUM/gnd" "SUM/P3" 2.41311
+cap "SUM/vdd" "SUM/P1" 11.1055
+cap "m1_543_211#" "SUM/C1b" 0.00981584
+cap "S2_comb" "SUM/C2" 2.15633
+cap "S2_comb" "SUM/P2" 1.34807
+cap "SUM/S1" "SUM/P1" 0.0598004
+cap "SUM/P1" "SUM/C1" 0.0185096
+cap "SUM/vdd" "SUM/vdd" 0.576561
+cap "SUM/vdd" "SUM/C0" 1.48529
+cap "S2_comb" "SUM/S2" 1.27497
+cap "SUM/P3" "SUM/P1" -13.3705
+cap "SUM/S3" "SUM/P3" 0.0498297
+cap "SUM/P2" "SUM/P0" -13.7389
+cap "m1_543_211#" "SUM/vdd" 10.2099
+cap "SUM/S3" "SUM/P1" 0.0637938
+cap "SUM/C3b" "SUM/C3" 5.20851
+cap "SUM/S3" "SUM/P3" 0.00765143
+cap "SUM/C3" "SUM/gnd" 4.25132
+cap "m1_543_211#" "SUM/vdd" 0.727722
+cap "m1_540_513#" "SUM/C3b" 5.86401
+cap "m1_540_513#" "SUM/gnd" 1.21408
+cap "m1_540_513#" "SUM/C3" 3.9266
+cap "SUM/vdd" "m1_543_211#" 1.78327
+cap "SUM/vdd" "SUM/C3" 0.00401434
+cap "SUM/S3" "SUM/gnd" 2.70149
+cap "m1_543_211#" "SUM/C3b" 0.0065439
+cap "m1_540_513#" "SUM/vdd" 0.589237
+cap "m1_540_513#" "SUM/S3" 0.0777605
+cap "SUM/P2" "SUM/S2" 2.45909
+cap "m1_543_211#" "SUM/gnd" 3.65655
+cap "SUM/S3" "SUM/vdd" 0.246266
+cap "SUM/C2" "SUM/S2" 0.868607
+cap "m1_543_211#" "SUM/C3" 4.12102
+cap "SUM/C2b" "SUM/S2" 0.647178
+cap "SUM/vdd" "SUM/S2" 0.838994
+cap "m1_540_513#" "SUM/P3" 0.0197472
+cap "CLA/a_22_10#" "CLA/gnd" 0.039884
+cap "CLA/a_46_10#" "CLA/gnd" 0.00493996
+cap "CLA/gnd" "CLA/a_22_10#" 0.122569
+cap "CLA/G0" "CLA/gnd" 0.00621989
+cap "CLA/P0" "CLA/gnd" 0.00167765
+cap "CLA/C0" "CLA/gnd" 0.00167765
+cap "gnd" "CLA/gnd" 45.8171
+cap "CLA/C1" "CLA/gnd" 0.329363
+cap "CLA/G0" "gnd" 0.00167765
+cap "gnd" "CLA/G1" 0.00167765
+cap "gnd" "CLA/C1" 0.039884
+cap "gnd" "CLA/a_142_10#" 0.00493996
+cap "gnd" "CLA/P1" 0.00167765
+cap "CLA/C1" "CLA/a_22_10#" 0.0147127
+cap "gnd" "CLA/a_118_10#" 0.039884
+cap "gnd" "CLA/a_22_10#" 0.00167765
+cap "gnd" "CLA/a_118_10#" 0.039884
+cap "CLA/gnd" "CLA/C2" 5.88265
+cap "gnd" "CLA/a_258_10#" 0.039884
+cap "gnd" "CLA/P0" 0.00167765
+cap "gnd" "CLA/C2" 0.039884
+cap "gnd" "CLA/P1" 0.00167765
+cap "gnd" "CLA/a_186_10#" 0.00493996
+cap "gnd" "CLA/a_176_10#" 0.00493996
+cap "gnd" "CLA/a_118_10#" 0.039884
+cap "gnd" "CLA/C0" 0.00167765
+cap "gnd" "CLA/G2" 0.00167765
+cap "gnd" "CLA/a_118_10#" 0.00167765
+cap "gnd" "CLA/gnd" 45.8158
+cap "CLA/a_118_10#" "CLA/C2" 0.625131
+cap "gnd" "CLA/a_316_10#" 0.00493996
+cap "gnd" "CLA/a_258_10#" 0.039884
+cap "gnd" "CLA/a_326_10#" 0.00493996
+cap "gnd" "CLA/P2" 0.00167765
+cap "gnd" "CLA/a_282_10#" 0.00493996
+cap "gnd" "CLA/a_258_10#" 0.039884
+cap "gnd" "CLA/G1" 0.00167765
+cap "gnd" "CLA/P2" 0.00167765
+cap "gnd" "CLA/G0" 0.00167765
+cap "gnd" "CLA/P1" 0.00167765
+cap "gnd" "CLA/a_360_10#" 0.00432246
+cap "gnd" "CLA/P2" 0.00167765
+cap "gnd" "CLA/gnd" 45.8164
+cap "CLA/gnd" "gnd" 45.6649
+cap "gnd" "CLA/G3" 0.00167765
+cap "CLA/a_258_10#" "CLA/C3" 0.62345
+cap "CLA/a_258_10#" "gnd" 0.039884
+cap "gnd" "CLA/a_380_10#" 0.00493996
+cap "CLA/a_370_10#" "gnd" 0.00493996
+cap "CLA/a_258_10#" "gnd" 0.00167765
+cap "gnd" "CLA/C3" 0.039884
+cap "CLA/a_452_10#" "gnd" 0.039884
+cap "CLA/a_360_10#" "gnd" 0.000617495
+cap "CLA/P1" "gnd" 0.00167765
+cap "CLA/gnd" "CLA/C3" 6.46912
+cap "gnd" "CLA/P0" 0.00167765
+cap "CLA/C0" "gnd" 0.00167765
+cap "CLA/P2" "gnd" 0.00167765
+cap "CLA/P2" "gnd" 0.00167765
+cap "gnd" "CLA/a_554_10#" 0.00493996
+cap "gnd" "CLA/a_510_10#" 0.00493996
+cap "gnd" "CLA/a_452_10#" 0.039884
+cap "gnd" "CLA/a_452_10#" 0.039884
+cap "CLA/gnd" "gnd" 45.8158
+cap "gnd" "CLA/a_476_10#" 0.00493996
+cap "CLA/P3" "gnd" 0.00167765
+cap "gnd" "CLA/P3" 0.00167765
+cap "CLA/a_520_10#" "gnd" 0.00493996
+cap "gnd" "CLA/P3" 0.00167765
+cap "CLA/a_564_10#" "gnd" 0.00185248
+cap "gnd" "CLA/G2" 0.00167765
+cap "gnd" "CLA/G1" 0.00167765
+cap "CLA/a_452_10#" "gnd" 0.039884
+cap "CLA/a_618_10#" "gnd" 0.00493996
+cap "CLA/a_638_10#" "gnd" 0.00493996
+cap "gnd" "CLA/G0" 0.00167765
+cap "CLA/P1" "gnd" 0.00167765
+cap "CLA/a_564_10#" "gnd" 0.00308747
+cap "CLA/gnd" "gnd" 45.5121
+cap "CLA/P3" "gnd" 0.00167765
+cap "CLA/a_628_10#" "gnd" 0.00493996
+cap "CLA/C0" "gnd" 0.00167765
+cap "CLA/P2" "gnd" 0.00167765
+cap "CLA/P0" "gnd" 0.00167765
+cap "CLA/a_452_10#" "gnd" 0.039884
+cap "CLA/P1" "gnd" 0.00167765
+cap "CLA/a_608_10#" "gnd" 0.00493996
+cap "CLA/a_574_10#" "gnd" 0.00493996
+cap "gnd" "CLA/C4" 0.039884
+cap "CLA/C4" "CLA/a_452_10#" 0.620089
+cap "gnd" "CLA/a_452_10#" 0.00167765
+cap "CLA/C4" "CLA/gnd" 7.64206
+cap "gnd" "CLA/gnd" 13.4562
+cap "CLA/P2" "CLA/G1" -5.22
+cap "CLA/G3" "CLA/P3" -2.61
+cap "CLA/G2" "CLA/P2" -5.22
+cap "CLA/C0" "CLA/P0" -5.22
+cap "CLA/G2" "CLA/P3" -5.22
+cap "CLA/G0" "CLA/P0" -5.22
+cap "CLA/G0" "CLA/P1" -5.22
+cap "CLA/G1" "CLA/P1" -5.22
+cap "CLA/P3" "CLA/G3" -2.61
+cap "PG/gnd" "PG/B0" 0.502787
+cap "PG/P0" "PG/gnd" 1.22188
+cap "PG/gnd" "m1_697_1035#" 0.0277397
+cap "PG/gnd" "PG/Bb1" 0.714407
+cap "PG/gnd" "PG/A1" 0.0033554
+cap "PG/gnd" "m1_621_1035#" 1.22188
+cap "PG/gnd" "PG/B1" 0.515228
+cap "PG/gnd" "PG/P1" 0.143699
+cap "PG/B2" "gnd" 0.0033554
+cap "PG/P2" "gnd" 0.11596
+cap "PG/B3" "gnd" 0.0033554
+cap "PG/gnd" "gnd" 45.6742
+cap "m1_773_1035#" "PG/gnd" 0.0277397
+cap "PG/B2" "PG/gnd" 0.500577
+cap "PG/P2" "PG/gnd" 0.0277397
+cap "PG/gnd" "PG/B3" 0.502787
+cap "PG/A2" "gnd" 0.0033554
+cap "PG/Bb3" "gnd" 0.11596
+cap "PG/Bb2" "gnd" 0.235625
+cap "PG/Bb3" "gnd" 0.119665
+cap "PG/P3" "PG/gnd" 0.0667468
+cap "PG/gnd" "gnd" 21.6186
+cap "PG/A3" "gnd" 0.0033554
+cap "PG/P3" "gnd" 0.11596
+cap "m1_849_1035#" "PG/gnd" 1.13598
+cap "PG/B0" "vdd" 8.24735
+cap "PG/vdd" "vdd" 12.5942
+cap "PG/A0" "PG/P0" 0.00227088
+cap "PG/A0" "PG/B0" 0.0130242
+cap "PG/A0" "PG/vdd" 9.30619
+cap "PG/vdd" "PG/P0" 0.246684
+cap "PG/vdd" "PG/B0" 14.8591
+cap "PG/A0" "PG/a_22_94#" 6.18132
+cap "PG/Bb0" "vdd" 0.0380302
+cap "PG/A0" "vdd" 0.583099
+cap "PG/P0" "vdd" 0.939838
+cap "PG/vdd" "m1_697_1035#" 2.42642
+cap "PG/Bb1" "PG/vdd" 0.000617476
+cap "PG/A1" "PG/P1" 0.00227088
+cap "PG/B1" "PG/vdd" 21.9598
+cap "PG/vdd" "PG/A1" 9.18874
+cap "PG/vdd" "m1_621_1035#" 2.41949
+cap "PG/vdd" "PG/P1" 0.246684
+cap "PG/B1" "PG/A1" 0.0130242
+cap "PG/B2" "m1_697_1035#" 1.6737
+cap "PG/A1" "PG/a_98_94#" 6.18132
+cap "PG/B1" "m1_621_1035#" 3.3014
+cap "PG/a_174_94#" "PG/A2" 6.18132
+cap "A3_reg" "PG/vdd" 2.22095
+cap "m1_697_1035#" "PG/B2" 1.75867
+cap "PG/A2" "PG/B2" 0.0130242
+cap "m1_773_1035#" "PG/vdd" 2.42642
+cap "PG/P2" "PG/vdd" 0.246684
+cap "PG/a_250_94#" "A3_reg" 4.04532
+cap "A3_reg" "PG/B3" 0.0130242
+cap "PG/A2" "PG/vdd" 9.30619
+cap "PG/A2" "PG/P2" 0.00227088
+cap "PG/vdd" "PG/B3" 15.4629
+cap "m1_773_1035#" "PG/B3" 3.43237
+cap "PG/vdd" "PG/B2" 15.4629
+cap "PG/A3" "PG/a_250_94#" 2.136
+cap "PG/A3" "PG/P3" 0.00227088
+cap "PG/A3" "PG/vdd" 2.30906
+cap "PG/P3" "PG/gnd" 0.130449
+cap "PG/vdd" "PG/A3" 3.32263
+cap "PG/vdd" "PG/A3" 1.45355
+cap "PG/gnd" "m1_849_1035#" 7.55007
+cap "PG/vdd" "PG/P3" 0.246684
+cap "A0_reg" "PG/vdd" 0.489266
+cap "A0_reg" "PG/a_22_94#" 2.54776
+cap "B0_reg" "PG/vdd" 0.678618
+cap "A0_reg" "PG/a_22_144#" 6.45709
+cap "A0_reg" "PG/gnd" 1.2317
+cap "A0_reg" "PG/A0" 2.62103
+cap "PG/B0" "A0_reg" 0.0329806
+cap "B0_reg" "PG/gnd" 3.45148
+cap "PG/B0" "B0_reg" 2.35342
+cap "PG/B1" "PG/G0" 0.301609
+cap "A1_reg" "PG/a_98_94#" 2.54776
+cap "A1_reg" "PG/gnd" 1.2317
+cap "A1_reg" "PG/B1" 0.0329806
+cap "A1_reg" "PG/vdd" 0.489266
+cap "A1_reg" "PG/a_98_144#" 6.45709
+cap "PG/a_98_94#" "PG/G1" 0.00227088
+cap "PG/B2" "PG/G1" 0.126291
+cap "PG/a_22_94#" "PG/G0" 0.00227088
+cap "B1_reg" "PG/gnd" 3.46362
+cap "A1_reg" "PG/A1" 2.62103
+cap "B1_reg" "PG/vdd" 0.678618
+cap "PG/B1" "B1_reg" 2.35342
+cap "B3_reg" "PG/B3" 2.35342
+cap "PG/a_250_144#" "A3_reg" 4.32109
+cap "B3_reg" "PG/gnd" 3.46362
+cap "A3_reg" "PG/B3" 0.0329806
+cap "A3_reg" "PG/gnd" 0.620756
+cap "B2_reg" "PG/B2" 2.35342
+cap "m1_697_1035#" "PG/B2" 0.175318
+cap "PG/G2" "PG/B3" 0.301609
+cap "PG/gnd" "A2_reg" 1.2317
+cap "A2_reg" "PG/A2" 2.62103
+cap "A2_reg" "PG/vdd" 0.489266
+cap "PG/a_250_94#" "A3_reg" 1.80681
+cap "B2_reg" "PG/gnd" 3.46362
+cap "B2_reg" "PG/vdd" 0.678618
+cap "B3_reg" "PG/vdd" 0.678618
+cap "A3_reg" "PG/vdd" 0.243309
+cap "PG/a_174_144#" "A2_reg" 6.45709
+cap "A2_reg" "PG/a_174_94#" 2.54776
+cap "PG/B2" "A2_reg" 0.0329806
+cap "PG/G2" "PG/a_174_94#" 0.00227088
+cap "A3_reg" "PG/vdd" 0.245957
+cap "A3_reg" "PG/a_250_144#" 2.136
+cap "PG/G3" "PG/a_250_94#" 0.00227088
+cap "A3_reg" "PG/a_250_94#" 0.740946
+cap "PG/gnd" "PG/G3" 4.0973
+cap "A3_reg" "PG/gnd" 0.61094
+cap "A3_reg" "PG/A3" 2.62103
+cap "FF_IN_A0/X1" "FF_IN_A0/gnd" 0.0798193
+cap "CLK" "FF_IN_A0/vdd" 0.00397098
+cap "FF_IN_A0/X2" "FF_IN_A0/gnd" 0.082243
+cap "FF_IN_A0/gnd" "FF_IN_A0/D" 0.00251652
+cap "FF_IN_A0/a_54_8#" "FF_IN_A0/gnd" 0.00988044
+cap "FF_IN_A0/CLK" "FF_IN_A0/gnd" 0.00251652
+cap "CLK" "FF_IN_A0/D" 0.0069345
+cap "FF_IN_B0/gnd" "FF_IN_A0/Qb" 0.0847595
+cap "FF_IN_B0/gnd" "FF_IN_A0/a_90_8#" 0.00988044
+cap "FF_IN_A0/Q" "FF_IN_A0/vdd" 0.626138
+cap "FF_IN_A0/Q" "FF_IN_B0/D" 0.00866878
+cap "FF_IN_B0/gnd" "FF_IN_A0/Q" 0.0797729
+cap "FF_IN_B0/gnd" "FF_IN_A0/X2" 0.00251652
+cap "FF_IN_B0/gnd" "FF_IN_A0/CLK" 0.00796911
+cap "FF_IN_B0/gnd" "FF_IN_A0/gnd" 33.5668
+cap "FF_IN_B0/Qb" "gnd" 0.082243
+cap "FF_IN_B0/X2" "gnd" 0.0847595
+cap "FF_IN_B0/gnd" "gnd" 45.7042
+cap "gnd" "FF_IN_B0/a_54_8#" 0.00988044
+cap "gnd" "FF_IN_B0/CLK" 0.00251652
+cap "gnd" "FF_IN_B0/D" 0.00251652
+cap "gnd" "FF_IN_B0/CLK" 0.00796911
+cap "gnd" "FF_IN_B0/a_90_8#" 0.00988044
+cap "gnd" "FF_IN_B0/X1" 0.0798193
+cap "FF_IN_A1/X1" "FF_IN_A1/gnd" 0.0773028
+cap "FF_IN_B0/vdd" "FF_IN_B0/Q" 0.626138
+cap "FF_IN_B0/gnd" "FF_IN_A1/gnd" 15.2706
+cap "FF_IN_B0/Q" "FF_IN_A1/D" 0.00866878
+cap "FF_IN_A1/CLK" "FF_IN_A1/gnd" 0.00251652
+cap "FF_IN_A1/gnd" "FF_IN_A1/D" 0.00251652
+cap "FF_IN_B0/Q" "FF_IN_A1/gnd" 0.0797729
+cap "FF_IN_A1/a_54_8#" "FF_IN_A1/gnd" 0.00370517
+cap "FF_IN_B0/Qb" "FF_IN_A1/gnd" 0.00251652
+cap "FF_IN_A1/vdd" "FF_IN_A1/Q" 0.626138
+cap "FF_IN_A1/X2" "gnd" 0.0847595
+cap "gnd" "FF_IN_A1/a_90_8#" 0.00988044
+cap "gnd" "FF_IN_A1/Qb" 0.0847595
+cap "FF_IN_A1/Q" "gnd" 0.0797729
+cap "FF_IN_A1/gnd" "gnd" 42.6388
+cap "gnd" "FF_IN_A1/a_54_8#" 0.00617528
+cap "FF_IN_A1/CLK" "gnd" 0.00796911
+cap "FF_IN_A1/X1" "gnd" 0.00251652
+cap "FF_IN_B1/gnd" "FF_IN_B1/X1" 0.0798193
+cap "FF_IN_B1/gnd" "FF_IN_B1/a_90_8#" 0.00864539
+cap "A1_reg" "FF_IN_B1/D" 0.00346759
+cap "FF_IN_B1/gnd" "FF_IN_B1/X2" 0.082243
+cap "FF_IN_B1/gnd" "FF_IN_B1/CLK" 0.00796911
+cap "FF_IN_B1/gnd" "FF_IN_B1/a_54_8#" 0.00988044
+cap "FF_IN_B1/gnd" "FF_IN_B1/D" 0.00251652
+cap "FF_IN_B1/gnd" "FF_IN_B1/CLK" 0.00251652
+cap "FF_IN_A2/gnd" "FF_IN_B1/Qb" 0.0847595
+cap "FF_IN_A2/X1" "FF_IN_A2/gnd" 0.0773028
+cap "FF_IN_A2/gnd" "FF_IN_B1/a_90_8#" 0.00123506
+cap "FF_IN_B1/X2" "FF_IN_A2/gnd" 0.00251652
+cap "FF_IN_A2/D" "FF_IN_A2/gnd" 0.00251652
+cap "FF_IN_B1/Q" "FF_IN_A2/gnd" 0.0797729
+cap "FF_IN_B1/Q" "FF_IN_B1/vdd" 0.626138
+cap "FF_IN_A2/D" "FF_IN_B1/Q" 0.00866878
+cap "FF_IN_B1/gnd" "FF_IN_A2/gnd" 24.3426
+cap "gnd" "FF_IN_A2/CLK" 0.00796911
+cap "gnd" "FF_IN_A2/Qb" 0.0847595
+cap "gnd" "FF_IN_A2/a_54_8#" 0.00988044
+cap "gnd" "FF_IN_A2/X1" 0.00251652
+cap "gnd" "FF_IN_A2/a_90_8#" 0.00988044
+cap "gnd" "FF_IN_A2/gnd" 45.8164
+cap "gnd" "FF_IN_A2/CLK" 0.00251652
+cap "gnd" "FF_IN_A2/Q" 0.0797729
+cap "gnd" "FF_IN_A2/X2" 0.0847595
+cap "FF_IN_A2/vdd" "FF_IN_A2/Q" 0.626138
+cap "FF_IN_B2/gnd" "FF_IN_B2/a_54_8#" 0.00988044
+cap "FF_IN_B2/D" "FF_IN_B2/gnd" 0.00251652
+cap "FF_IN_B2/X2" "FF_IN_B2/gnd" 0.082243
+cap "FF_IN_B2/D" "FF_IN_A2/Q" 0.00866878
+cap "FF_IN_B2/CLK" "FF_IN_B2/gnd" 0.00251652
+cap "FF_IN_A2/gnd" "FF_IN_B2/gnd" 6.04648
+cap "FF_IN_B2/gnd" "FF_IN_B2/X1" 0.0798193
+cap "FF_IN_B2/Q" "FF_IN_A3/gnd" 0.0797729
+cap "FF_IN_A3/gnd" "FF_IN_B2/CLK" 0.00796911
+cap "FF_IN_B2/Q" "FF_IN_A3/D" 0.00866878
+cap "FF_IN_B2/X2" "FF_IN_A3/gnd" 0.00251652
+cap "FF_IN_B2/a_90_8#" "FF_IN_A3/gnd" 0.00988044
+cap "FF_IN_A3/gnd" "FF_IN_B2/gnd" 33.5668
+cap "FF_IN_A3/gnd" "FF_IN_B2/Qb" 0.0847595
+cap "FF_IN_B2/Q" "FF_IN_B2/vdd" 0.626138
+cap "gnd" "FF_IN_A3/CLK" 0.00251652
+cap "gnd" "FF_IN_A3/CLK" 0.00796911
+cap "gnd" "FF_IN_A3/Qb" 0.082243
+cap "gnd" "FF_IN_A3/gnd" 45.7042
+cap "gnd" "FF_IN_A3/D" 0.00251652
+cap "gnd" "FF_IN_A3/X1" 0.0798193
+cap "gnd" "FF_IN_A3/X2" 0.0847595
+cap "gnd" "FF_IN_A3/a_54_8#" 0.00988044
+cap "gnd" "FF_IN_A3/a_90_8#" 0.00988044
+cap "FF_IN_A3/Q" "FF_IN_B3/gnd" 0.0797729
+cap "FF_IN_B3/gnd" "FF_IN_B3/CLK" 0.00251652
+cap "FF_IN_B3/gnd" "FF_IN_B3/D" 0.00251652
+cap "FF_IN_A3/gnd" "FF_IN_B3/gnd" 15.2706
+cap "FF_IN_A3/Q" "FF_IN_B3/D" 0.00866878
+cap "FF_IN_B3/gnd" "FF_IN_B3/X1" 0.0773028
+cap "FF_IN_B3/gnd" "FF_IN_A3/Qb" 0.00251652
+cap "FF_IN_B3/a_54_8#" "FF_IN_B3/gnd" 0.00370517
+cap "FF_IN_A3/vdd" "FF_IN_A3/Q" 0.626138
+cap "gnd" "FF_IN_B3/CLK" 0.00796911
+cap "FF_IN_B3/vdd" "FF_IN_B3/Q" 0.626138
+cap "FF_IN_B3/a_90_8#" "gnd" 0.00988044
+cap "gnd" "FF_IN_B3/X1" 0.00251652
+cap "gnd" "FF_IN_B3/X2" 0.0847595
+cap "FF_IN_B3/a_54_8#" "gnd" 0.00617528
+cap "gnd" "FF_IN_B3/gnd" 42.6388
+cap "gnd" "FF_IN_B3/Q" 0.0797729
+cap "gnd" "FF_IN_B3/Qb" 0.0847595
+cap "FF_IN_C0/CLK" "FF_IN_C0/gnd" 0.00251652
+cap "FF_IN_C0/a_90_8#" "FF_IN_C0/gnd" 0.00864539
+cap "FF_IN_C0/CLK" "FF_IN_C0/gnd" 0.00796911
+cap "FF_IN_C0/a_54_8#" "FF_IN_C0/gnd" 0.00988044
+cap "FF_IN_C0/X1" "FF_IN_C0/gnd" 0.0798193
+cap "B3_reg" "FF_IN_C0/D" 0.00346759
+cap "FF_IN_C0/X2" "FF_IN_C0/gnd" 0.082243
+cap "FF_IN_C0/D" "FF_IN_C0/gnd" 0.00251652
+cap "gnd" "FF_IN_C0/a_90_8#" 0.00123506
+cap "gnd" "FF_IN_C0/gnd" 24.3426
+cap "FF_IN_C0/Q" "FF_IN_C0/vdd" 0.626138
+cap "FF_IN_C0/Q" "gnd" 0.0797729
+cap "gnd" "FF_IN_C0/X2" 0.00251652
+cap "gnd" "FF_IN_C0/Qb" 0.0847595
+cap "FF_IN_A0/CLK" "FF_IN_A0/vdd" 7.61606
+cap "FF_IN_A0/a_22_50#" "FF_IN_A0/CLK" 0.00493996
+cap "FF_IN_A0/X1" "FF_IN_A0/CLK" 0.077298
+cap "FF_IN_A0/CLK" "FF_IN_A0/D" 0.00167765
+cap "FF_IN_A0/CLK" "FF_IN_A0/X2" 0.039884
+cap "FF_IN_A0/Qb" "FF_IN_B0/CLK" 0.00503315
+cap "FF_IN_A0/Qb" "FF_IN_B0/CLK" 0.077298
+cap "FF_IN_A0/vdd" "FF_IN_B0/vdd" 1.28676
+cap "FF_IN_A0/vdd" "FF_IN_B0/CLK" 19.0008
+cap "FF_IN_B0/vdd" "FF_IN_B0/CLK" 5.10763
+cap "FF_IN_A0/Q" "FF_IN_B0/CLK" 0.194505
+cap "FF_IN_B0/vdd" "FF_IN_A0/vdd" 33.487
+cap "FF_IN_A0/vdd" "FF_IN_B0/CLK" 5.26142
+cap "FF_IN_B0/vdd" "FF_IN_A0/CLK" 0.101389
+cap "FF_IN_B0/CLK" "FF_IN_A0/X2" 0.00335529
+cap "FF_IN_A0/CLK" "FF_IN_B0/CLK" 4.6409
+cap "FF_IN_B0/Qb" "CLK" 0.077298
+cap "FF_IN_B0/CLK" "vdd" 2.13168
+cap "vdd" "FF_IN_B0/vdd" 0.195032
+cap "FF_IN_B0/X1" "CLK" 0.077298
+cap "CLK" "FF_IN_B0/vdd" 2.94066
+cap "FF_IN_B0/D" "CLK" 0.00167765
+cap "FF_IN_B0/X2" "CLK" 0.0432393
+cap "vdd" "FF_IN_B0/vdd" 45.6126
+cap "FF_IN_B0/a_22_50#" "CLK" 0.00493996
+cap "FF_IN_B0/CLK" "CLK" 79.1851
+cap "CLK" "FF_IN_B0/vdd" 9.59919
+cap "FF_IN_B0/Q" "FF_IN_A1/CLK" 0.194505
+cap "FF_IN_A1/CLK" "FF_IN_A1/vdd" 6.87207
+cap "FF_IN_B0/vdd" "FF_IN_A1/vdd" 15.2307
+cap "FF_IN_A1/CLK" "FF_IN_A1/D" 0.00167765
+cap "FF_IN_B0/vdd" "FF_IN_A1/vdd" 1.20825
+cap "FF_IN_A1/X2" "FF_IN_A1/CLK" 0.0105885
+cap "FF_IN_A1/CLK" "FF_IN_B0/Qb" 0.00503315
+cap "FF_IN_A1/CLK" "FF_IN_B0/vdd" 2.65065
+cap "FF_IN_A1/CLK" "FF_IN_A1/a_22_50#" 0.00493996
+cap "FF_IN_A1/X1" "FF_IN_A1/CLK" 0.077298
+cap "FF_IN_B0/vdd" "FF_IN_A1/CLK" 9.53439
+cap "vdd" "FF_IN_A1/vdd" 42.559
+cap "FF_IN_B1/CLK" "FF_IN_A1/CLK" 29.5528
+cap "FF_IN_B1/CLK" "FF_IN_A1/X2" 0.0326508
+cap "FF_IN_B1/CLK" "FF_IN_A1/Qb" 0.00503315
+cap "FF_IN_A1/Qb" "FF_IN_B1/CLK" 0.077298
+cap "FF_IN_B1/CLK" "FF_IN_A1/vdd" 5.26142
+cap "vdd" "FF_IN_A1/vdd" 1.32769
+cap "vdd" "FF_IN_A1/CLK" 0.778151
+cap "FF_IN_B1/CLK" "FF_IN_A1/vdd" 18.9708
+cap "FF_IN_A1/Q" "FF_IN_B1/CLK" 0.194505
+cap "FF_IN_B1/Qb" "FF_IN_B1/CLK" 0.0766805
+cap "FF_IN_B1/CLK" "FF_IN_B1/D" 0.00167765
+cap "FF_IN_B1/CLK" "FF_IN_B1/X1" 0.077298
+cap "FF_IN_B1/CLK" "FF_IN_B1/X2" 0.0432393
+cap "FF_IN_B1/CLK" "FF_IN_B1/a_22_50#" 0.00493996
+cap "FF_IN_B1/CLK" "FF_IN_A1/vdd" 0.0817886
+cap "FF_IN_B1/CLK" "FF_IN_B1/vdd" 13.854
+cap "FF_IN_B1/vdd" "FF_IN_A2/CLK" 2.83772
+cap "FF_IN_A2/CLK" "FF_IN_B1/Qb" 0.00503315
+cap "FF_IN_A2/CLK" "FF_IN_A2/D" 0.00167765
+cap "FF_IN_A2/CLK" "FF_IN_B1/Qb" 0.000617495
+cap "FF_IN_A2/CLK" "FF_IN_B1/Q" 0.194505
+cap "FF_IN_A2/vdd" "FF_IN_A2/CLK" 5.89371
+cap "FF_IN_A2/vdd" "FF_IN_B1/vdd" 1.25001
+cap "FF_IN_A2/CLK" "FF_IN_A2/a_22_50#" 0.00493996
+cap "FF_IN_A2/CLK" "FF_IN_B1/vdd" 15.2724
+cap "FF_IN_B1/vdd" "FF_IN_A2/vdd" 24.3027
+cap "FF_IN_A2/X1" "FF_IN_A2/CLK" 0.057356
+cap "FF_IN_A2/X1" "CLK" 0.019942
+cap "FF_IN_A2/Q" "CLK" 0.194505
+cap "FF_IN_A2/Qb" "CLK" 0.077298
+cap "FF_IN_A2/Qb" "CLK" 0.00503315
+cap "vdd" "FF_IN_A2/vdd" 45.6968
+cap "FF_IN_A2/vdd" "vdd" 0.192526
+cap "CLK" "FF_IN_A2/vdd" 5.403
+cap "FF_IN_A2/X2" "CLK" 0.0432393
+cap "FF_IN_A2/CLK" "vdd" 1.45449
+cap "FF_IN_A2/vdd" "CLK" 14.1319
+cap "FF_IN_A2/CLK" "CLK" 54.2563
+cap "FF_IN_B2/CLK" "FF_IN_B2/vdd" 7.60062
+cap "FF_IN_B2/a_22_50#" "FF_IN_B2/CLK" 0.00493996
+cap "FF_IN_B2/CLK" "FF_IN_B2/X2" 0.039884
+cap "FF_IN_B2/CLK" "FF_IN_B2/X1" 0.077298
+cap "FF_IN_B2/CLK" "FF_IN_A2/vdd" 4.95949
+cap "FF_IN_B2/vdd" "FF_IN_A2/vdd" 1.1715
+cap "FF_IN_A2/vdd" "FF_IN_B2/CLK" 0.121596
+cap "FF_IN_B2/CLK" "FF_IN_B2/D" 0.00167765
+cap "FF_IN_A2/vdd" "FF_IN_B2/vdd" 6.04648
+cap "FF_IN_B2/vdd" "FF_IN_A3/vdd" 33.487
+cap "FF_IN_B2/CLK" "FF_IN_A3/CLK" 4.6409
+cap "FF_IN_A3/CLK" "FF_IN_B2/Q" 0.194505
+cap "FF_IN_B2/vdd" "FF_IN_A3/CLK" 19.0008
+cap "FF_IN_B2/X2" "FF_IN_A3/CLK" 0.00335529
+cap "FF_IN_B2/Qb" "FF_IN_A3/CLK" 0.00503315
+cap "FF_IN_B2/vdd" "FF_IN_A3/CLK" 5.26142
+cap "FF_IN_B2/Qb" "FF_IN_A3/CLK" 0.077298
+cap "FF_IN_B2/CLK" "FF_IN_A3/vdd" 0.101389
+cap "FF_IN_A3/vdd" "FF_IN_A3/CLK" 5.10763
+cap "FF_IN_B2/vdd" "FF_IN_A3/vdd" 1.28676
+cap "CLK" "FF_IN_A3/vdd" 9.59919
+cap "vdd" "FF_IN_A3/vdd" 45.6126
+cap "CLK" "FF_IN_A3/Qb" 0.077298
+cap "CLK" "FF_IN_A3/X2" 0.0432393
+cap "FF_IN_A3/CLK" "vdd" 2.13168
+cap "CLK" "FF_IN_A3/a_22_50#" 0.00493996
+cap "vdd" "FF_IN_A3/vdd" 0.195032
+cap "CLK" "FF_IN_A3/vdd" 2.94066
+cap "CLK" "FF_IN_A3/D" 0.00167765
+cap "CLK" "FF_IN_A3/CLK" 79.1851
+cap "CLK" "FF_IN_A3/X1" 0.077298
+cap "FF_IN_B3/X2" "FF_IN_B3/CLK" 0.0105885
+cap "FF_IN_A3/vdd" "FF_IN_B3/CLK" 9.53439
+cap "FF_IN_A3/vdd" "FF_IN_B3/CLK" 2.65065
+cap "FF_IN_B3/X1" "FF_IN_B3/CLK" 0.077298
+cap "FF_IN_A3/Q" "FF_IN_B3/CLK" 0.194505
+cap "FF_IN_B3/D" "FF_IN_B3/CLK" 0.00167765
+cap "FF_IN_A3/vdd" "FF_IN_B3/vdd" 1.20825
+cap "FF_IN_A3/Qb" "FF_IN_B3/CLK" 0.00503315
+cap "FF_IN_A3/vdd" "FF_IN_B3/vdd" 15.2307
+cap "FF_IN_B3/a_22_50#" "FF_IN_B3/CLK" 0.00493996
+cap "FF_IN_B3/vdd" "FF_IN_B3/CLK" 6.87207
+cap "vdd" "FF_IN_B3/vdd" 1.32769
+cap "FF_IN_B3/vdd" "FF_IN_C0/CLK" 18.9708
+cap "FF_IN_B3/vdd" "vdd" 42.559
+cap "FF_IN_B3/vdd" "FF_IN_C0/CLK" 5.26142
+cap "FF_IN_B3/CLK" "vdd" 0.778151
+cap "FF_IN_B3/Q" "FF_IN_C0/CLK" 0.194505
+cap "FF_IN_B3/CLK" "FF_IN_C0/CLK" 29.5528
+cap "FF_IN_B3/Qb" "FF_IN_C0/CLK" 0.00503315
+cap "FF_IN_B3/Qb" "FF_IN_C0/CLK" 0.077298
+cap "FF_IN_B3/X2" "FF_IN_C0/CLK" 0.0326508
+cap "FF_IN_C0/vdd" "FF_IN_C0/CLK" 5.24149
+cap "FF_IN_B3/vdd" "FF_IN_C0/CLK" 0.0817886
+merge "FF_IN_A3/D" "IN_A3" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "CLA/C1" "SUM/P1" -129.427 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 0 0 -192 -100 0 0 0 0
+merge "SUM/P1" "m1_540_513#"
+merge "FF_IN_C0/vdd" "FF_IN_B3/vdd" -1694.55 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -272 -272 0 0 -3248 -1632 0 0 0 0 0 0
+merge "FF_IN_B3/vdd" "FF_IN_A3/vdd"
+merge "FF_IN_A3/vdd" "FF_IN_B2/vdd"
+merge "FF_IN_B2/vdd" "FF_IN_A2/vdd"
+merge "FF_IN_A2/vdd" "FF_IN_B1/vdd"
+merge "FF_IN_B1/vdd" "FF_IN_A1/vdd"
+merge "FF_IN_A1/vdd" "FF_IN_B0/vdd"
+merge "FF_IN_B0/vdd" "FF_IN_A0/vdd"
+merge "FF_IN_A0/vdd" "PG/vdd"
+merge "PG/vdd" "CLA/vdd"
+merge "CLA/vdd" "SUM/vdd"
+merge "SUM/vdd" "FF_OUT_C4/vdd"
+merge "FF_OUT_C4/vdd" "FF_OUT_S3/vdd"
+merge "FF_OUT_S3/vdd" "FF_OUT_S2/vdd"
+merge "FF_OUT_S2/vdd" "FF_OUT_S1/vdd"
+merge "FF_OUT_S1/vdd" "FF_OUT_S0/vdd"
+merge "FF_OUT_S0/vdd" "vdd"
+merge "FF_IN_C0/CLK" "FF_IN_B3/CLK" -2549.33 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -224 -224 -1600 -800 -174 -119 0 0 0 0
+merge "FF_IN_B3/CLK" "FF_IN_A3/CLK"
+merge "FF_IN_A3/CLK" "FF_IN_B2/CLK"
+merge "FF_IN_B2/CLK" "FF_IN_A2/CLK"
+merge "FF_IN_A2/CLK" "FF_IN_B1/CLK"
+merge "FF_IN_B1/CLK" "FF_IN_A1/CLK"
+merge "FF_IN_A1/CLK" "FF_IN_B0/CLK"
+merge "FF_IN_B0/CLK" "FF_IN_A0/CLK"
+merge "FF_IN_A0/CLK" "FF_OUT_C4/CLK"
+merge "FF_OUT_C4/CLK" "FF_OUT_S3/CLK"
+merge "FF_OUT_S3/CLK" "FF_OUT_S2/CLK"
+merge "FF_OUT_S2/CLK" "FF_OUT_S1/CLK"
+merge "FF_OUT_S1/CLK" "FF_OUT_S0/CLK"
+merge "FF_OUT_S0/CLK" "CLK"
+merge "CLA/C2" "SUM/P2" -71.2817 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 0 0 0 0 0 0 0 0
+merge "SUM/P2" "m1_526_277#"
+merge "CLA/C3" "SUM/P3" -72.8659 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 0 0 0 0 0 0 0 0
+merge "SUM/P3" "m1_588_277#"
+merge "FF_IN_B2/D" "IN_B2" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "SUM/S3" "FF_OUT_S3/D" -224.146 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 -268 -142 -416 -216 0 0 0 0
+merge "FF_OUT_S3/D" "S3_comb"
+merge "FF_IN_A2/Q" "PG/A2" -286.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 -312 -160 -404 -206 0 0 0 0
+merge "PG/A2" "A2_reg"
+merge "CLA/C4" "FF_OUT_C4/D" -84.5515 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 -16 -16 -32 -20 0 0 0 0
+merge "FF_OUT_C4/D" "C4_comb"
+merge "PG/P0" "CLA/P0" -131.958 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 -16 -16 0 0 0 0 0 0 0 0
+merge "CLA/P0" "SUM/C0"
+merge "SUM/C0" "m1_481_211#"
+merge "FF_OUT_S3/Q" "OUT_S3" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "PG/P1" "CLA/P1" -279.209 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 -16 -16 0 0 -592 -300 0 0 0 0
+merge "CLA/P1" "SUM/C1"
+merge "SUM/C1" "m1_543_211#"
+merge "FF_OUT_C4/Q" "OUT_C4" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "FF_IN_B0/D" "IN_B0" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "PG/P2" "CLA/P2" -130.903 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 -16 -16 0 0 0 0 0 0 0 0
+merge "CLA/P2" "SUM/C2"
+merge "SUM/C2" "m1_481_333#"
+merge "FF_IN_C0/gnd" "FF_IN_B3/gnd" -2470.04 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -272 -272 0 0 -6744 -3388 0 0 0 0 0 0
+merge "FF_IN_B3/gnd" "FF_IN_A3/gnd"
+merge "FF_IN_A3/gnd" "FF_IN_B2/gnd"
+merge "FF_IN_B2/gnd" "FF_IN_A2/gnd"
+merge "FF_IN_A2/gnd" "FF_IN_B1/gnd"
+merge "FF_IN_B1/gnd" "FF_IN_A1/gnd"
+merge "FF_IN_A1/gnd" "FF_IN_B0/gnd"
+merge "FF_IN_B0/gnd" "FF_IN_A0/gnd"
+merge "FF_IN_A0/gnd" "PG/gnd"
+merge "PG/gnd" "CLA/gnd"
+merge "CLA/gnd" "SUM/gnd"
+merge "SUM/gnd" "FF_OUT_C4/gnd"
+merge "FF_OUT_C4/gnd" "FF_OUT_S3/gnd"
+merge "FF_OUT_S3/gnd" "FF_OUT_S2/gnd"
+merge "FF_OUT_S2/gnd" "FF_OUT_S1/gnd"
+merge "FF_OUT_S1/gnd" "FF_OUT_S0/gnd"
+merge "FF_OUT_S0/gnd" "gnd"
+merge "FF_IN_A0/Q" "PG/A0" -434.345 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 -1096 -552 -360 -192 0 0 0 0
+merge "PG/A0" "A0_reg"
+merge "FF_IN_B0/Q" "PG/B0" -282.437 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 -624 -316 -320 -172 0 0 0 0
+merge "PG/B0" "B0_reg"
+merge "PG/P3" "CLA/P3" -139.178 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 -16 -16 0 0 0 0 0 0 0 0
+merge "CLA/P3" "SUM/C3"
+merge "SUM/C3" "m1_543_333#"
+merge "FF_IN_A1/Q" "PG/A1" -354.255 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 -600 -308 -320 -244 0 0 0 0
+merge "PG/A1" "A1_reg"
+merge "FF_OUT_S1/Q" "OUT_S1" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "FF_IN_B3/Q" "PG/B3" -250.12 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 -304 -164 -284 -193 0 0 0 0
+merge "PG/B3" "B3_reg"
+merge "FF_IN_A1/D" "IN_A1" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "SUM/S2" "FF_OUT_S2/D" -286.546 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 -752 -388 -391 -172 0 0 0 0
+merge "FF_OUT_S2/D" "S2_comb"
+merge "PG/G0" "CLA/G0" -155.102 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 -16 -16 0 0 -512 -260 0 0 0 0
+merge "CLA/G0" "m1_621_1035#"
+merge "PG/G3" "CLA/G3" -217.394 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 -16 -16 0 0 -512 -260 0 0 0 0
+merge "CLA/G3" "m1_849_1035#"
+merge "PG/G1" "CLA/G1" -155.099 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 -16 -16 0 0 -512 -260 0 0 0 0
+merge "CLA/G1" "m1_697_1035#"
+merge "PG/G2" "CLA/G2" -155.099 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 -16 -16 0 0 -512 -260 0 0 0 0
+merge "CLA/G2" "m1_773_1035#"
+merge "SUM/S0" "FF_OUT_S0/D" -214.981 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 -800 -400 -16 -18 0 0 0 0
+merge "FF_OUT_S0/D" "S0_comb"
+merge "FF_OUT_S0/Q" "OUT_S0" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "FF_IN_B2/Q" "PG/B2" -284.238 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -36 0 0 -608 -312 -364 -186 0 0 0 0
+merge "PG/B2" "B2_reg"
+merge "FF_OUT_S2/Q" "OUT_S2" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "FF_IN_C0/D" "IN_C0" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "FF_IN_B1/Q" "PG/B1" -171.645 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 0 0 -264 -136 0 0 0 0
+merge "PG/B1" "B1_reg"
+merge "FF_IN_B3/D" "IN_B3" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "FF_IN_A3/Q" "PG/A3" -235.447 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 -232 -124 -324 -166 0 0 0 0
+merge "PG/A3" "A3_reg"
+merge "FF_IN_B1/D" "IN_B1" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "SUM/S1" "FF_OUT_S1/D" -200.003 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 -440 -228 -348 -186 0 0 0 0
+merge "FF_OUT_S1/D" "S1_comb"
+merge "FF_IN_A2/D" "IN_A2" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "FF_IN_A0/D" "IN_A0" -21.0864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 0 0 0 0 0 0
+merge "FF_IN_C0/Q" "CLA/C0" -135.336 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 -16 -16 -16 -16 0 0 0 0 0 0
+merge "CLA/C0" "SUM/P0"
+merge "SUM/P0" "C0_reg"

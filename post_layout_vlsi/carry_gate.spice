@@ -1,0 +1,46 @@
+* SPICE3 file created from carry_gate.ext - technology: scmos
+
+.option scale=90n
+
+M1000 a_16_14# SIMD_MODE vdd vdd pfet w=24 l=2
++  ad=0.192n pd=64u as=0.192n ps=64u
+M1001 a_42_14# a_16_14# gnd Gnd nfet w=24 l=2
++  ad=96p pd=32u as=0.192n ps=64u
+M1002 a_42_74# a_16_14# vdd vdd pfet w=24 l=2
++  ad=96p pd=32u as=0.192n ps=64u
+M1003 a_42_74# CIN a_42_14# Gnd nfet w=24 l=2
++  ad=0.264n pd=70u as=96p ps=32u
+M1004 COUT a_42_74# gnd Gnd nfet w=20 l=2
++  ad=0.16n pd=56u as=0.16n ps=56u
+M1005 a_16_14# SIMD_MODE gnd Gnd nfet w=12 l=2
++  ad=96p pd=40u as=96p ps=40u
+M1006 vdd CIN a_42_74# vdd pfet w=24 l=2
++  ad=0.264n pd=70u as=96p ps=32u
+M1007 COUT a_42_74# vdd vdd pfet w=40 l=2
++  ad=0.32n pd=96u as=0.32n ps=96u
+C0 vdd CIN 0.05819f
+C1 a_42_74# CIN 0.03855f
+C2 a_42_14# gnd 0
+C3 gnd COUT 0.05544f
+C4 a_16_14# CIN 0.0213f
+C5 SIMD_MODE vdd 0.05901f
+C6 vdd a_42_74# 0.14607f
+C7 vdd a_16_14# 0.16099f
+C8 a_42_14# CIN 0
+C9 SIMD_MODE a_16_14# 0.01485f
+C10 a_42_74# a_16_14# 0.005f
+C11 gnd CIN 0
+C12 vdd COUT 0.13739f
+C13 a_42_14# a_42_74# 0
+C14 a_42_74# COUT 0.02691f
+C15 a_42_14# a_16_14# 0
+C16 SIMD_MODE gnd 0.00202f
+C17 a_42_74# gnd 0.00266f
+C18 a_16_14# gnd 0.03084f
+C19 gnd 0 0.42297f **FLOATING
+C20 COUT 0 0.13021f **FLOATING
+C21 a_42_74# 0 0.44053f **FLOATING
+C22 CIN 0 0.23274f **FLOATING
+C23 a_16_14# 0 0.4515f **FLOATING
+C24 SIMD_MODE 0 0.35408f **FLOATING
+C25 vdd 0 7.24553f **FLOATING

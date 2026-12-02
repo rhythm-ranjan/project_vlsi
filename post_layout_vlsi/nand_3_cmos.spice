@@ -1,0 +1,38 @@
+* SPICE3 file created from nand_3_cmos.ext - technology: scmos
+
+.option scale=90n
+
+M1000 Y B vdd w_n6_n6# pfet w=50 l=2
++  ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1001 Y C vdd w_n6_n6# pfet w=50 l=2
++  ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1002 Y C a_23_n81# Gnd nfet w=60 l=2
++  ad=0.3n pd=0.13m as=0.3n ps=0.13m
+M1003 a_23_n81# B a_7_n81# Gnd nfet w=60 l=2
++  ad=0.3n pd=0.13m as=0.3n ps=0.13m
+M1004 Y A vdd w_n6_n6# pfet w=50 l=2
++  ad=0.25n pd=0.11m as=0.25n ps=0.11m
+M1005 a_7_n81# A gnd Gnd nfet w=60 l=2
++  ad=0.3n pd=0.13m as=0.3n ps=0.13m
+C0 B w_n6_n6# 0.0188f
+C1 a_23_n81# Y 0.30997f
+C2 vdd w_n6_n6# 0.0373f
+C3 a_7_n81# gnd 0.30997f
+C4 a_23_n81# C 0.05359f
+C5 Y B 0.06945f
+C6 A w_n6_n6# 0.01962f
+C7 gnd A 0.00558f
+C8 vdd Y 1.34699f
+C9 C B 0
+C10 vdd C 0.00477f
+C11 a_23_n81# B 0.00485f
+C12 Y A 0.03468f
+C13 a_7_n81# a_23_n81# 0.30997f
+C14 vdd B 0.00557f
+C15 a_7_n81# B 0.05359f
+C16 Y w_n6_n6# 0.02972f
+C17 C w_n6_n6# 0.0188f
+C18 B A 0
+C19 vdd A 0.01748f
+C20 a_7_n81# A 0.00485f
+C21 Y C 0.10373f

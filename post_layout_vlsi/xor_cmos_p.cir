@@ -1,0 +1,78 @@
+* Post-Layout NGSPICE Testbench for 4T PTL XOR Gate (180nm SCMOS)
+
+.include TSMC_180nm.txt
+.option scale=90n
+
+.param VDD=1.8
+
+* ---------------------------------------------------------
+* Extracted Subcircuit from xor_gate.ext
+* ---------------------------------------------------------
+.subckt xor_gate A B Y vdd gnd
+M1000 Y A Bb gnd CMOSN w=16 l=2
++  ad=96p pd=44u as=0.128n ps=48u
+M1001 Y A B vdd CMOSP w=32 l=2
++  ad=0.192n pd=76u as=0.256n ps=80u
+M1002 Bb B gnd gnd CMOSN w=12 l=2
++  ad=72p pd=36u as=96p ps=40u
+M1003 Bb B vdd vdd CMOSP w=24 l=2
++  ad=0.144n pd=60u as=0.192n ps=64u
+
+* Extracted Coupling & Substrate Parasitic Capacitances
+C0 Y gnd 0.04131f
+C1 Y Bb 0.06909f
+C2 gnd Bb 0.12419f
+C3 B vdd 0.06969f
+C4 Y B 0.12459f
+C5 gnd B 0.02443f
+C6 A vdd 0.11539f
+C7 Bb B 0.16515f
+C8 Y A 0.00662f
+C9 gnd A 0
+C10 Bb A 0.00258f
+C11 Y vdd 0.0267f
+C12 B A 0.00356f
+C13 Bb vdd 0.09241f
+C15 Y 0 0.08319f
+C16 Bb 0 0.0508f
+C17 B 0 0.62872f
+C18 A 0 0.21904f
+C19 vdd 0 2.31013f
+.ends xor_gate
+
+* ---------------------------------------------------------
+* Supply, Instance & Load (gnd is globally node 0)
+* ---------------------------------------------------------
+Vdd vdd 0 DC {VDD}
+
+X1 A B Y vdd 0 xor_gate
+Cload Y 0 10f
+
+* ---------------------------------------------------------
+* Input Stimulus (00 -> 01 -> 10 -> 11)
+* ---------------------------------------------------------
+VA A 0 PULSE(0 {VDD} 20n 0.1n 0.1n 19.9n 40n)
+VB B 0 PULSE(0 {VDD} 10n 0.1n 0.1n 9.9n 20n)
+
+* ---------------------------------------------------------
+* Transient Analysis & Propagation Delay Measurements
+* ---------------------------------------------------------
+.tran 0.05n 80n
+
+* t = 10ns: A=0, B: 0 -> 1 => Y rises (~0.45V -> 1.8V)
+.measure tran t_rise TRIG V(B) VAL={0.5*VDD} RISE=1 TARG V(Y) VAL={0.5*VDD} RISE=1
+
+* t = 30ns: A=1, B: 0 -> 1 => Y falls (~1.35V -> 0V)
+.measure tran t_fall TRIG V(B) VAL={0.5*VDD} RISE=2 TARG V(Y) VAL={0.5*VDD} FALL=1
+
+* Average propagation delay
+.measure tran t_delay PARAM='(t_rise + t_fall)/2'
+
+.control
+run
+set color0=white
+set color1=black
+plot V(A)+4 V(B)+2 V(Y)
+.endc
+
+.end

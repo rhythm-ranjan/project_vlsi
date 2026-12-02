@@ -1,0 +1,77 @@
+* SPICE3 file created from nor_5_cmos.ext - technology: scmos
+
+.option scale=90n
+
+M1000 a_23_0# B a_7_0# w_n6_n6# pfet w=250 l=2
++  ad=1.25n pd=0.51m as=1.25n ps=0.51m
+M1001 Y A gnd Gnd nfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1002 a_39_0# C a_23_0# w_n6_n6# pfet w=250 l=2
++  ad=1.25n pd=0.51m as=1.25n ps=0.51m
+M1003 Y D gnd Gnd nfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1004 a_55_0# D a_39_0# w_n6_n6# pfet w=250 l=2
++  ad=1.25n pd=0.51m as=1.25n ps=0.51m
+M1005 Y C gnd Gnd nfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1006 Y E a_55_0# w_n6_n6# pfet w=250 l=2
++  ad=1.25n pd=0.51m as=1.25n ps=0.51m
+M1007 a_7_0# A vdd w_n6_n6# pfet w=250 l=2
++  ad=1.25n pd=0.51m as=1.25n ps=0.51m
+M1008 Y B gnd Gnd nfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1009 Y E gnd Gnd nfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+C0 C Y 0.06606f
+C1 Y gnd 1.10512f
+C2 w_n6_n6# a_39_0# 0.02165f
+C3 a_7_0# vdd 1.29153f
+C4 D a_39_0# 0.03211f
+C5 w_n6_n6# E 0.01962f
+C6 D w_n6_n6# 0.01962f
+C7 B a_23_0# 0.0202f
+C8 B A 0
+C9 A a_7_0# 0.0202f
+C10 a_7_0# a_23_0# 1.29153f
+C11 D E 0
+C12 C a_23_0# 0.03211f
+C13 A gnd 0.03127f
+C14 Y a_55_0# 1.29153f
+C15 B w_n6_n6# 0.01962f
+C16 w_n6_n6# a_7_0# 0.02165f
+C17 C a_39_0# 0.0202f
+C18 C w_n6_n6# 0.01962f
+C19 A Y 0.03129f
+C20 D C 0
+C21 gnd E 0.00234f
+C22 D gnd 0.00315f
+C23 B a_7_0# 0.03211f
+C24 w_n6_n6# Y 0.01804f
+C25 B C 0
+C26 B gnd 0.00315f
+C27 Y E 0.11666f
+C28 D Y 0.06606f
+C29 A vdd 0.02093f
+C30 a_55_0# a_39_0# 1.29153f
+C31 C gnd 0.00315f
+C32 w_n6_n6# a_55_0# 0.02165f
+C33 a_55_0# E 0.03211f
+C34 D a_55_0# 0.0202f
+C35 B Y 0.06606f
+C36 w_n6_n6# vdd 0.01806f
+C37 a_39_0# a_23_0# 1.29153f
+C38 w_n6_n6# a_23_0# 0.02165f
+C39 A w_n6_n6# 0.0188f
+C40 gnd 0 0.29731f **FLOATING
+C41 Y 0 0.5006f **FLOATING
+C42 a_55_0# 0 0.01954f **FLOATING
+C43 a_39_0# 0 0.01954f **FLOATING
+C44 a_23_0# 0 0.01954f **FLOATING
+C45 a_7_0# 0 0.01954f **FLOATING
+C46 vdd 0 0.27387f **FLOATING
+C47 E 0 0.20531f **FLOATING
+C48 D 0 0.20927f **FLOATING
+C49 C 0 0.20927f **FLOATING
+C50 B 0 0.20927f **FLOATING
+C51 A 0 0.214f **FLOATING
+C52 w_n6_n6# 0 23.1574f **FLOATING

@@ -1,0 +1,63 @@
+* SPICE3 file created from nor_4_cmos.ext - technology: scmos
+
+.option scale=90n
+
+M1000 a_23_0# B a_7_0# w_n6_n6# pfet w=200 l=2
++  ad=1n pd=0.41m as=1n ps=0.41m
+M1001 a_39_0# C a_23_0# w_n6_n6# pfet w=200 l=2
++  ad=1n pd=0.41m as=1n ps=0.41m
+M1002 Y D a_39_0# w_n6_n6# pfet w=200 l=2
++  ad=1n pd=0.41m as=1n ps=0.41m
+M1003 Y A gnd Gnd nfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1004 Y D gnd Gnd nfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1005 a_7_0# A vdd w_n6_n6# pfet w=200 l=2
++  ad=1n pd=0.41m as=1n ps=0.41m
+M1006 Y C gnd Gnd nfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1007 Y B gnd Gnd nfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+C0 C B 0
+C1 a_39_0# a_23_0# 1.03322f
+C2 a_39_0# w_n6_n6# 0.01843f
+C3 C a_23_0# 0.01616f
+C4 C w_n6_n6# 0.01952f
+C5 D a_39_0# 0.01616f
+C6 Y a_39_0# 1.03322f
+C7 B a_23_0# 0.01616f
+C8 B w_n6_n6# 0.01952f
+C9 a_7_0# B 0.01616f
+C10 D C 0
+C11 C Y 0.06606f
+C12 a_7_0# a_23_0# 1.03322f
+C13 w_n6_n6# a_23_0# 0.01843f
+C14 a_7_0# w_n6_n6# 0.01843f
+C15 gnd C 0.00315f
+C16 B Y 0.06606f
+C17 D w_n6_n6# 0.01952f
+C18 Y w_n6_n6# 0.01603f
+C19 gnd B 0.00315f
+C20 a_7_0# vdd 1.03322f
+C21 vdd w_n6_n6# 0.01605f
+C22 A B 0
+C23 a_7_0# A 0.01616f
+C24 A w_n6_n6# 0.0188f
+C25 D Y 0.11286f
+C26 gnd D 0.00234f
+C27 gnd Y 0.85467f
+C28 C a_39_0# 0.01616f
+C29 A Y 0.03129f
+C30 gnd A 0.03127f
+C31 A vdd 0.01689f
+C32 gnd 0 0.23635f **FLOATING
+C33 Y 0 0.41108f **FLOATING
+C34 a_39_0# 0 0.02344f **FLOATING
+C35 a_23_0# 0 0.02344f **FLOATING
+C36 a_7_0# 0 0.02344f **FLOATING
+C37 vdd 0 0.22497f **FLOATING
+C38 D 0 0.21512f **FLOATING
+C39 C 0 0.21908f **FLOATING
+C40 B 0 0.21908f **FLOATING
+C41 A 0 0.21981f **FLOATING
+C42 w_n6_n6# 0 15.3312f **FLOATING

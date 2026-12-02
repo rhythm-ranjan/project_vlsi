@@ -1,0 +1,108 @@
+* Post-Layout Simulation of 4-Input CMOS NOR Gate (Part-I Q5)
+.include ../../TSMC_180nm.txt
+
+.option scale=90n
+.param SUPPLY=1.8
+.global gnd vdd
+
+* --- Power Supply & Well Tie ---
+VDD vdd 0 DC SUPPLY
+* Tie extracted N-well (w_n6_n6#) to VDD
+Vwell w_n6_n6# vdd DC 0
+
+* --- 4-Input Stimulus (All 16 Combinations) ---
+vinA A gnd PULSE(0 SUPPLY   10ns 1ps 1ps   10ns  20ns)
+vinB B gnd PULSE(0 SUPPLY    5ns 1ps 1ps    5ns  10ns)
+vinC C gnd PULSE(0 SUPPLY  2.5ns 1ps 1ps  2.5ns   5ns)
+vinD D gnd PULSE(0 SUPPLY 1.25ns 1ps 1ps 1.25ns 2.5ns)
+
+* --- MAGIC Extracted Circuit (nor_4_cmos.ext) ---
+* pfet -> CMOSP, nfet -> CMOSN to match TSMC_180nm.txt
+M1000 a_23_0# B a_7_0# w_n6_n6# CMOSP w=200 l=2
++ ad=1n pd=0.41m as=1n ps=0.41m
+M1001 a_39_0# C a_23_0# w_n6_n6# CMOSP w=200 l=2
++ ad=1n pd=0.41m as=1n ps=0.41m
+M1002 Y D a_39_0# w_n6_n6# CMOSP w=200 l=2
++ ad=1n pd=0.41m as=1n ps=0.41m
+M1003 Y A gnd Gnd CMOSN w=20 l=2
++ ad=100p pd=50u as=100p ps=50u
+M1004 Y D gnd Gnd CMOSN w=20 l=2
++ ad=100p pd=50u as=100p ps=50u
+M1005 a_7_0# A vdd w_n6_n6# CMOSP w=200 l=2
++ ad=1n pd=0.41m as=1n ps=0.41m
+M1006 Y C gnd Gnd CMOSN w=20 l=2
++ ad=100p pd=50u as=100p ps=50u
+M1007 Y B gnd Gnd CMOSN w=20 l=2
++ ad=100p pd=50u as=100p ps=50u
+
+* --- Extracted Parasitic Capacitances ---
+* C0 C B 0 (removed 0F parasitic)
+C1 a_39_0# a_23_0# 1.03322f
+C2 a_39_0# w_n6_n6# 0.01843f
+C3 C a_23_0# 0.01616f
+C4 C w_n6_n6# 0.01952f
+C5 D a_39_0# 0.01616f
+C6 Y a_39_0# 1.03322f
+C7 B a_23_0# 0.01616f
+C8 B w_n6_n6# 0.01952f
+C9 a_7_0# B 0.01616f
+* C10 D C 0 (removed 0F parasitic)
+C11 C Y 0.06606f
+C12 a_7_0# a_23_0# 1.03322f
+C13 w_n6_n6# a_23_0# 0.01843f
+C14 a_7_0# w_n6_n6# 0.01843f
+C15 gnd C 0.00315f
+C16 B Y 0.06606f
+C17 D w_n6_n6# 0.01952f
+C18 Y w_n6_n6# 0.01603f
+C19 gnd B 0.00315f
+C20 a_7_0# vdd 1.03322f
+C21 vdd w_n6_n6# 0.01605f
+* C22 A B 0 (removed 0F parasitic)
+C23 a_7_0# A 0.01616f
+C24 A w_n6_n6# 0.0188f
+C25 D Y 0.11286f
+C26 gnd D 0.00234f
+C27 gnd Y 0.85467f
+C28 C a_39_0# 0.01616f
+C29 A Y 0.03129f
+C30 gnd A 0.03127f
+C31 A vdd 0.01689f
+C32 gnd 0 0.23635f
+C33 Y 0 0.41108f
+C34 a_39_0# 0 0.02344f
+C35 a_23_0# 0 0.02344f
+C36 a_7_0# 0 0.02344f
+C37 vdd 0 0.22497f
+C38 D 0 0.21512f
+C39 C 0 0.21908f
+C40 B 0 0.21908f
+C41 A 0 0.21981f
+C42 w_n6_n6# 0 15.3312f
+
+* --- Transient Analysis & Delay Measurements ---
+.tran 10p 20n
+
+.measure tran t_in_fall WHEN v(D)=0.5*SUPPLY RISE=1
+.measure tran t_out_fall WHEN v(Y)=0.5*SUPPLY FALL=1
+.measure tran t_pHL PARAM='t_out_fall - t_in_fall'
+
+.measure tran t_in_rise WHEN v(A)=0.5*SUPPLY FALL=1
+.measure tran t_out_rise WHEN v(Y)=0.5*SUPPLY RISE=1
+.measure tran t_pLH PARAM='t_out_rise - t_in_rise'
+
+.control
+    set hcopypscolor = 1
+    set color0=beige
+    set color1=black
+    set color2=blue
+    set color3=darkgreen
+    set color4=darkred
+    set color5=darkviolet
+
+    run
+    set curplottitle = "Rhythm-Ranjan-2025102057-Q5-part1"
+    plot v(A)+4 v(B)+2 v(C) v(D)-2 v(Y)-4
+    hardcopy nor_4_cmos_postlayout.eps v(A)+4 v(B)+2 v(C) v(D)-2 v(Y)-4
+.endc
+.end
